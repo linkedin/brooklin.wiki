@@ -8,7 +8,7 @@
 
 ## Building, testing and publishing brooklin
 
-Clone the brooklinrepository into /path/to/brooklin/localrepo and run the following commands
+Clone the brooklin repository into /path/to/brooklin/localrepo and run the following commands
 
 ```shell
 cd /path/to/brooklin/localrepo
