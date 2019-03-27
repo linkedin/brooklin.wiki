@@ -1,4 +1,4 @@
-Brooklin is a Java server application that is typically deployed to a cluster of machines. You can have multiple instances of Brooklin deployed on each machine or just a single one per machine. All instances of Brooklin offer the exact same set of capabilities.
+Brooklin is a Java server application that is typically deployed to a cluster of machines. You can have multiple instances of Brooklin deployed on each machine or just a single instance per machine. All instances of Brooklin offer the exact same set of capabilities.
 
 # Key Concepts
 ### [`Datastream`](https://github.com/linkedin/Brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc)
