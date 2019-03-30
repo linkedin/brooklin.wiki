@@ -49,9 +49,9 @@ The figure below illustrates the main steps involved in `Datastream` creation.
 
 4. The leader `Coordinator` gets notified of the new `Datastream` znode creation.
 
-5. The leader `Coordinator` reads the metadata of the newly created `Datastream` and breaks it down into one or more `DatastreamTasks`. It also uses the `AssignmentStrategy` of the `Connector` specified in the `Datastream` to assign the different `DatastreamTasks` to the available instances of Brooklin, by writing it to ZooKeeper.
+5. The leader `Coordinator` reads the metadata of the newly created `Datastream` and breaks it down into one or more `DatastreamTasks`. It also uses the `AssignmentStrategy` of the `Connector` specified in the `Datastream` to assign the different `DatastreamTasks` to the available instances of Brooklin, by writing the breakdown and assignment info to ZooKeeper.
 
-6. The affected `Coordinators` get notified of the new `DatastreamTask` assignments created under their respective znodes, which they read and start processing immediately.
+6. The affected `Coordinators` get notified of the new `DatastreamTask` assignments created under their respective znodes, which they read and start processing immediately (i.e. consume from source, produce to destination).
 
 ## ZooKeeper
 
