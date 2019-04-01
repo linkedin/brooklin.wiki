@@ -1,4 +1,4 @@
 * [[Home]]
-* [[Developer Guide | Quickstart-developer-guide]]
+* [[Developer Guide | developer-guide]]
 * [[Brooklin Architecture | brooklin-architecture]]
 
