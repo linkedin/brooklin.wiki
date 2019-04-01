@@ -1,67 +1,60 @@
-# Setup development environment on Linux
+# Development Environment Setup
 
-* Install intellij community edition from [here] (https://www.jetbrains.com/idea/download/#section=linux)
-* Install gradle from [here] (https://gradle.org/post-download-gradle/)
-* Install jdk from [here] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+## Dependencies
 
-# Setup development environment on Mac
+To develop Brooklin, you need to have the following depenencies installed:  
+1. Gradle (https://docs.gradle.org/4.10.3/userguide/installation.html)
+2. JDK 8+ (https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+3. Git (https://git-scm.com/downloads)
+4. Python 2.3+ (https://www.python.org/downloads/)
 
-* Install intellij community edition from [here] (https://www.jetbrains.com/idea/download/#)
-* Install java 8 by running `brew cask install java`
-* Install gradle by running `brew install gradle`
+## IDE
+If you do not have a Java IDE set up, you can download and install the latest version of IntelliJ IDEA Community Edition for your platform at https://www.jetbrains.com/idea/download/.
 
-# Setup development environment on Windows
+# Building, Testing, and Publishing Brooklin
 
-* Install intellij community edition from [here] (https://www.jetbrains.com/idea/download/#section=windows)
-* Install Java by running `choco install jdk8`. If you don't have chocolatey. You can install it from [here] (https://chocolatey.org/install)
-* Install gradle by running `choco install gradle` 
+- To clone the Brooklin repository, run the following command from termina/command line:
+   ```bash
+   git clone https://github.com/linkedin/Brooklin.git
+   ```
 
-# Building
+`Note: If you are on Windows, please replace gradlew with gradlew.bat`
 
-`If you are using windows, please replace gradlew with gradlew.bat`
+- To build Brooklin and run all tests:
 
-## Building, testing and publishing brooklin
+  ```bash
+  cd /path/to/brooklin/localrepo
+  ./gradlew clean build
+  ```
 
-Clone the brooklin repository into /path/to/brooklin/localrepo and run the following commands
+- To run unit tests:
 
-```shell
-cd /path/to/brooklin/localrepo
-gradle wrapper
-gradlew clean assemble
-```
+   ```bash
+   cd /path/to/brooklin/localrepo
+   ./gradlew test
+   ```
 
-To run unit tests:
+- To release the Brooklin binaries into local Maven repository: 
 
-```shell
-cd /path/to/brooklin/localrepo
-gradlew test
-```
+   ```bash
+   ./gradlew publishToMavenLocal
+   ```
 
-You can release the brooklin binaries into local maven repository by running 
+- To build the Brooklin tarball:
+   ```bash
+   ./gradlew releaseTarGz
+   ```
 
-```shell
-gradlew publishToMavenLocal
-```
+- To generate IntelliJ project (ipr) files:
 
-You can build the brooklin tar ball by running
-```shell
-gradlew releaseTarGz
-```
+   ```bash
+   ./gradlew idea
+   ```
 
-### Developing using Idea
+# Contributing to Brooklin
 
-You can use intellij for developing brooklin. You can build the intellij project files by running
+- Contributions are accepted in the form of [Pull Requests](https://help.github.com/articles/using-pull-requests/). 
 
-```shell
-gradlew idea
-```
+- Before submitting a Pull Request, please, make sure your changes are building and passing all tests with the latest code in the `master` branch of the Brooklin upstream repo. Please, follow the instructions on [this page](https://help.github.com/articles/syncing-a-fork/) to learn how to sync a fork with an upstream repository.
 
-Once the intellij project files (*.ipr) are created, You can open them using Intellij and Start developing.
-
-### Contributing and submitting patches
-
-Contributions are accepted in the form of pull requests, please use this <https://help.github.com/articles/using-pull-requests/> on how to submit the pull request. 
-
-Before you submit the pull request, ensure that your changes in your fork builds and tests run with the latest changes from upstream. To sync the changes from the main repository into your fork you can follow the instructions here <https://help.github.com/articles/syncing-a-fork/>
-
-
+- Please, take a moment to read our [Contributions guidelines](https://github.com/linkedin/Brooklin/blob/master/CONTRIBUTING.md) before submitting patches or opening issues.
