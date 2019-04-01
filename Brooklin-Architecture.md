@@ -39,7 +39,7 @@ A good way to understand the architecture of Brooklin is to go through the workf
 ## `Datastream` Creation Workflow
 The figure below illustrates the main steps involved in `Datastream` creation.
 
-![alt text](./images/Brooklin-Architecture.svg "Datastream Creation Workflow")
+![Brooklin Datastream Creation Workflow](./images/Brooklin-Architecture.svg "Datastream Creation Workflow")
 
 1. A Brooklin client sends a `Datastream` creation request to a Brooklin cluster.
 
@@ -64,7 +64,7 @@ In addition to leader `Coordinator` election, Brooklin maintains the following p
 
 The figure below illustrates the overall structure of the data Brooklin maintains in ZooKeeper.
 
-![alt test](./images/Brooklin-ZooKeeper-Data.svg "Brooklin Data Structure in ZooKeeper")
+![Brooklin Data Structure in ZooKeeper](./images/Brooklin-ZooKeeper-Data.svg "Brooklin Data Structure in ZooKeeper")
 
 ### Structure
 - Each Brooklin cluster is mapped to one top-level znode.
