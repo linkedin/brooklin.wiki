@@ -1,6 +1,6 @@
-# Development Environment Setup
+## Development Environment Setup
 
-## Dependencies
+### Dependencies
 
 To develop Brooklin, you need to have the following depenencies installed:  
 1. Gradle (https://docs.gradle.org/4.10.3/userguide/installation.html)
@@ -8,17 +8,17 @@ To develop Brooklin, you need to have the following depenencies installed:
 3. Git (https://git-scm.com/downloads)
 4. Python 2.3+ (https://www.python.org/downloads/)
 
-## IDE
+### IDE
 If you do not have a Java IDE set up, you can download and install the latest version of IntelliJ IDEA Community Edition for your platform at https://www.jetbrains.com/idea/download/.
 
-# Building, Testing, and Publishing Brooklin
+## Building, Testing, and Publishing Brooklin
 
 - To clone the Brooklin repository, run the following command from termina/command line:
    ```bash
    git clone https://github.com/linkedin/Brooklin.git
    ```
 
-`Note: If you are on Windows, please replace gradlew with gradlew.bat`
+> Note: If you are on Windows, please replace gradlew with gradlew.bat
 
 - To build Brooklin and run all tests:
 
@@ -51,7 +51,7 @@ If you do not have a Java IDE set up, you can download and install the latest ve
    ./gradlew idea
    ```
 
-# Contributing to Brooklin
+## Contributing to Brooklin
 
 - Contributions are accepted in the form of [Pull Requests](https://help.github.com/articles/using-pull-requests/). 
 
