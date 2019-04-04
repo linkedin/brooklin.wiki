@@ -2,7 +2,7 @@
 
 ### Dependencies
 
-To develop Brooklin, you need to have the following depenencies installed:  
+To develop Brooklin, you need to have the following dependencies installed:  
 1. Gradle (https://docs.gradle.org/4.10.3/userguide/installation.html)
 2. JDK 8+ (https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 3. Git (https://git-scm.com/downloads)
