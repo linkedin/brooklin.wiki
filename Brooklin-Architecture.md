@@ -4,9 +4,9 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 ### [`Datastream`](https://github.com/linkedin/Brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc)
 - The most fundamental concept in Brooklin is `Datastreams`. 
 - A [`Datastream`](https://github.com/linkedin/Brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc) is a description of a data pipe between 2 systems; a source system from which data is consumed and a destination system to which this data is produced.
-- Brooklin allows us to create as many `Datastreams` as we need to set up independent data pipes between various source and destination systems.
+- Brooklin allows us to create as many `Datastreams` as we need to set up different data pipes between various source and destination systems.
 - To support high scalability, Brooklin expects the data streamed between source and destination systems to be partitioned. If the data is not partitioned, however, it is treated as a stream with a single partition.
-- For the same purposes, Brooklin breaks every `Datastream` whose data is partitioned into multiple `DatastreamTasks`, each of which limited to a subset of the total partitions, that are all processed concurrently for higher throughput.
+- For the same purposes, Brooklin breaks every `Datastream` whose data is partitioned into multiple `DatastreamTasks`, each of which is limited to a subset of the total partitions, that are all processed concurrently for higher throughput.
 
 ### [`Connector`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java)
 - [`Connector`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java) is the abstraction that represents modules that consume data from source systems.
@@ -32,7 +32,7 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 # Architecture
 - Brooklin server application is typically deployed to one or more machines, all using ZooKeeper as the source of truth for `Datastream` and `DatastreamTask` metadata.
 - Information about the different instances of Brooklin server app as well as their `DatastreamTask` assignments is also stored in ZooKeeper.
-- Every Brooklin instance exposes a REST endpoint — aka `Datastream Management Service (DMS)` — that enables CRUD operations on `Datastreams` over HTTP.
+- Every Brooklin instance exposes a REST endpoint — aka `Datastream Management Service (DMS)` — that offers CRUD operations on `Datastreams` over HTTP.
 
 A good way to understand the architecture of Brooklin is to go through the workflow of creating a new `Datastream`.
 
