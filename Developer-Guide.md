@@ -23,14 +23,12 @@ If you do not have a Java IDE set up, you can download and install the latest ve
 - To build Brooklin and run all tests:
 
   ```bash
-  cd /path/to/brooklin/localrepo
   ./gradlew clean build
   ```
 
 - To run unit tests:
 
    ```bash
-   cd /path/to/brooklin/localrepo
    ./gradlew test
    ```
 
