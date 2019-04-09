@@ -57,4 +57,4 @@ If you do not have a Java IDE set up, you can download and install the latest ve
 
 - Before submitting a Pull Request, please, make sure your changes are building and passing all tests with the latest code in the `master` branch of the Brooklin upstream repo. Please, follow the instructions on [this page](https://help.github.com/articles/syncing-a-fork/) to learn how to sync a fork with an upstream repository.
 
-- Please, take a moment to read our [Contributions guidelines](https://github.com/linkedin/Brooklin/blob/master/CONTRIBUTING.md) before submitting patches or opening issues.
+- Please, take a moment to read our [Contribution Guidelines](https://github.com/linkedin/Brooklin/blob/master/CONTRIBUTING.md) before submitting patches or opening issues.
