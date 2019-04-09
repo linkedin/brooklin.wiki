@@ -27,13 +27,11 @@ If you do not have a Java IDE set up, you can download and install the latest ve
   ```
 
 - To run unit tests:
-
    ```bash
    ./gradlew test
    ```
 
 - To release the Brooklin binaries into local Maven repository: 
-
    ```bash
    ./gradlew publishToMavenLocal
    ```
@@ -44,7 +42,6 @@ If you do not have a Java IDE set up, you can download and install the latest ve
    ```
 
 - To generate IntelliJ project (ipr) files:
-
    ```bash
    ./gradlew idea
    ```
