@@ -1,4 +1,13 @@
-* [[Home]]
-* [[Developer Guide | developer-guide]]
-* [[Brooklin Architecture | brooklin-architecture]]
+- [[Home]]
+- [[Developer Guide | developer-guide]]
+- [[Trying Out Brooklin | trying-out-brooklin]]
+  - [[Copying a Text File to Kafka | copying-text-file-to-kafka]]
+  - [[Propagating Changes from One Directory to Another | propagating-changes-between-directories]]
+- [[Brooklin Architecture | brooklin-architecture]]
+- Connectors
+  - [[FileConnector | file-connector]]
+  - [[KafkaConnector | kafka-connector]]
+  - [[KafkaMirrorMakerConnector | kafka-mirrormaker-connector]]
+- Transport Providers
+  - [[KafkaTransportProvider | kafka-transport-provider]]
 
