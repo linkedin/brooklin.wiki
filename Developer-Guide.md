@@ -15,7 +15,7 @@ If you do not have a Java IDE set up, you can download and install the latest ve
 
 - To clone the Brooklin repository, run the following command from termina/command line:
    ```bash
-   git clone https://github.com/linkedin/Brooklin.git
+   git clone https://github.com/linkedin/brooklin.git
    ```
 
 > Note: If you are on Windows, please replace gradlew with gradlew.bat
