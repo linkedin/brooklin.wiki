@@ -46,6 +46,11 @@ If you do not have a Java IDE set up, you can download and install the latest ve
    ./gradlew idea
    ```
 
+- To generate Eclipse project files:
+   ```bash
+   ./gradlew eclipse
+   ```
+
 ## Contributing to Brooklin
 
 - Contributions are accepted in the form of [Pull Requests](https://help.github.com/articles/using-pull-requests/). 
