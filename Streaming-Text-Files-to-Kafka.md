@@ -31,6 +31,18 @@ Follow the instructions on the [Apache Kafka Quickstart page](https://kafka.apac
     bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-file-datastream -s NOTICE -c file -p 1 -t kafka -m '{"owner":"test-user"}'
     ```
 
+    Here are the options we used to create this datastream:
+    ```
+    -o CREATE                      The operation is datastream creation
+    -u http://localhost:32311/     Datstream Management Service URI
+    -n first-file-datastream       Datastream name
+    -s NOTICE                      Datastream source URI (source file path in this case)
+    -c file                        Connector name ("file" refers to FileConnector)
+    -p 1                           Number of source partitions
+    -t kafka                       Transport provider name ("kafka" refers to KafkaTransportProvider)
+    -m '{"owner":"test-user"}'     Datastream metadata (specifying datastream owner is mandatory)
+    ```
+
 2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
     ```bash
     bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
