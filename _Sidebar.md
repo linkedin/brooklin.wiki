@@ -4,6 +4,7 @@
   - [[Streaming Text Files to Kafka | streaming-text-files-to-kafka]]
   - [[Propagating Changes from One Directory to Another | propagating-changes-between-directories]]
 - [[Brooklin Architecture | brooklin-architecture]]
+- [[Brooklin Configuration] | brooklin-configuration]
 - Connectors
   - [[FileConnector | file-connector]]
   - [[KafkaConnector | kafka-connector]]
