@@ -11,7 +11,7 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 ### [`Connector`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java)
 - `Connector` is the abstraction representing modules that consume data from source systems.
 - Different `Connector` implementations can be written to support consuming data from different source systems.
-- To support producing data to different destinations, `Connectors` employ a different abstraction — `TransportProviders`.
+- Every `Connector` is associated with an [`AssignmentStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java) that determines (a) how `Datastream`s are broken into `DatastreamTasks` and (b) how these `DatastreamTasks` are distributed among the different instances of Brooklin server app.
 - An example `Connector` implementation is [`KafkaConnector`](https://github.com/linkedin/Brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConnector.java), which is intended for consuming data from Kafka.
 
 ### [`TransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProvider.java)
@@ -23,11 +23,11 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 - Brooklin `Coordinator` is the module responsible for managing the different `Connector` implementations.
 - There is only a **single** `Coordinator` object in every Brooklin server app instance.
 - A `Coordinator` can either be a leader or non-leader.
-- In a Brooklin cluster, only **one** `Coordinator` is designated as leader while the rest are non-leaders.
+- In a Brooklin cluster, only **one** `Coordinator` is designated as the leader while the rest are non-leaders.
 - Brooklin employs the [ZooKeeper election recipe](https://zookeeper.apache.org/doc/current/recipes.html#sc_leaderElection) for electing the leader `Coordinator`.
-- In addition to managing `Connectors`, the leader `Coordinator` is responsible for dividing the work among all the `Coordinators` in the cluster (including itself) by assigning `DatastreamTasks` to them.
-- The leader `Coordinator` can be configured to do `DatastreamTask` assignment using different strategies (implementations of [`AssignmentStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java)). 
-- An example [`AssignmentStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java) offered by Brooklin is the [`LoadbalancingStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadbalancingStrategy.java), which causes the leader `Coordinator` to evenly distribute all the available `DatastreamTasks` across all `Coordinator` instances.
+- In addition to managing `Connectors`, the leader `Coordinator` is responsible for dividing the work among all the `Coordinators` in the cluster (including itself).
+- The leader `Coordinator` uses the `AssignmentStrategy` implementation specified in the relevant `Connector` to break down the work required for every `Datastream` into one or more `DatastreamTasks`.
+- An example `AssignmentStrategy` offered by Brooklin is the [`LoadbalancingStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadbalancingStrategy.java), which evenly distributes all the available `DatastreamTasks` across all `Coordinator` instances.
 
 # Architecture
 - Brooklin server application is typically deployed to one or more machines, all using ZooKeeper as the source of truth for `Datastream` and `DatastreamTask` metadata.
@@ -49,7 +49,7 @@ The figure below illustrates the main steps involved in `Datastream` creation.
 
 4. The leader `Coordinator` gets notified of the new `Datastream` znode creation.
 
-5. The leader `Coordinator` reads the metadata of the newly created `Datastream` and breaks it down into one or more `DatastreamTasks`. It also uses the `AssignmentStrategy` of the `Connector` specified in the `Datastream` to assign the different `DatastreamTasks` to the available `Coordinator` instances, by writing the breakdown and assignment info to ZooKeeper.
+5. The leader `Coordinator` reads the metadata of the newly created `Datastream`, and uses the `AssignmentStrategy` associated with the relevant `Connector` to break down the `Datastream` into one or more `DatastreamTasks`. It assigns these `DatastreamTasks` to the available `Coordinator` instances by writing the breakdown and assignment info to ZooKeeper.
 
 6. The affected `Coordinators` get notified of the new `DatastreamTask` assignments created under their respective znodes, which they read and process immediately using the relevant `Connectors` (i.e. consume from source, produce to destination).
 
@@ -58,7 +58,7 @@ The figure below illustrates the main steps involved in `Datastream` creation.
 In addition to leader `Coordinator` election, Brooklin maintains the following pieces of info in ZooKeeper:
 - Registered `Connector` types
 - `Datastream` and `DatastreamTasks` metadata
-- `DatastreamTask` progress information (e.g. offsets/checkpoints)
+- `DatastreamTask` state information (e.g. offsets/checkpoints, processing errors)
 - Brooklin app instances
 - `DatastreamTask` assignments of Brooklin app instances
 
