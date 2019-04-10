@@ -24,12 +24,18 @@ Follow the instructions on the [Apache Kafka Quickstart page](https://kafka.apac
     bin/brooklin-server-start.sh config/server.properties
     ```
 ### 3. Create a Datastream
-Create a datastream to stream the contents of any file of your choice to Kafka  
-```bash
-# Replace NOTICE below with a file path of your choice or leave it as 
-# is if you would like to use the NOTICE file as an example text file
-bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-file-datastream -s NOTICE -c file -p 1 -t kafka -m '{"owner":"test-user"}'
-```
+1. Create a datastream to stream the contents of any file of your choice to Kafka.  
+    ```bash
+    # Replace NOTICE below with a file path of your choice or leave it as 
+    # is if you would like to use the NOTICE file as an example text file
+    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-file-datastream -s NOTICE -c file -p 1 -t kafka -m '{"owner":"test-user"}'
+    ```
+
+2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
+    ```bash
+    bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
+    ```
+
 ### 4. Verify the Data Transfer to Kafka
 1. Verify a Kafka topic has been created to hold the data of your newly created datastream. The topic name will have the datastream name (i.e. `first-file-datastream`) as a prefix.
     ```bash
