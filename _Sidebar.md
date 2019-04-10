@@ -1,7 +1,7 @@
 - [[Home]]
 - [[Developer Guide | developer-guide]]
-- [[Trying Out Brooklin | trying-out-brooklin]]
-  - [[Copying a Text File to Kafka | copying-text-file-to-kafka]]
+- [[Example Use Cases | trying-out-brooklin]]
+  - [[Streaming Text Files to Kafka | streaming-text-files-to-kafka]]
   - [[Propagating Changes from One Directory to Another | propagating-changes-between-directories]]
 - [[Brooklin Architecture | brooklin-architecture]]
 - Connectors
