@@ -9,18 +9,18 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 - Likewise, Brooklin breaks every partitioned `Datastream` into multiple `DatastreamTasks`, each of which is limited to a subset of the total partitions, that are all processed concurrently for higher throughput.
 
 ### [`Connector`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java)
-- [`Connector`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java) is the abstraction representing modules that consume data from source systems.
+- `Connector` is the abstraction representing modules that consume data from source systems.
 - Different `Connector` implementations can be written to support consuming data from different source systems.
 - To support producing data to different destinations, `Connectors` employ a different abstraction — `TransportProviders`.
 - An example `Connector` implementation is [`KafkaConnector`](https://github.com/linkedin/Brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConnector.java), which is intended for consuming data from Kafka.
 
 ### [`TransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProvider.java)
-- [`TransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProvider.java) is the abstraction representing modules that produce data to destination systems.
+- `TransportProvider` is the abstraction representing modules that produce data to destination systems.
 - Different `TransportProvider` implementations can be written to support producing data to different source systems.
 - An example `TransportProvider` implementation is [`KafkaTransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProvider.java), which is intended for producing data to Kafka.
 
 ### [`Coordinator`](https://github.com/linkedin/Brooklin/blob/master/datastream-server/src/main/java/com/linkedin/datastream/server/Coordinator.java)
-- Brooklin [`Coordinator`](https://github.com/linkedin/Brooklin/blob/master/datastream-server/src/main/java/com/linkedin/datastream/server/Coordinator.java) is the module responsible for managing the different `Connector` implementations.
+- Brooklin `Coordinator` is the module responsible for managing the different `Connector` implementations.
 - There is only a **single** `Coordinator` object in every Brooklin server app instance.
 - A `Coordinator` can either be a leader or non-leader.
 - In a Brooklin cluster, only **one** `Coordinator` is designated as leader while the rest are non-leaders.
