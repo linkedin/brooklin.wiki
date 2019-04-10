@@ -3,7 +3,7 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 # Key Concepts
 ### [`Datastream`](https://github.com/linkedin/Brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc)
 - The most fundamental concept in Brooklin is a `Datastream`. 
-- A `Datastream` is a description of a data pipe between 2 systems; a source system from which data is consumed and a destination system to which this data is produced.
+- A `Datastream` is a description of a data pipe between two systems; a source system from which data is consumed and a destination system to which this data is produced.
 - Brooklin allows you to create as many `Datastreams` as you need to set up different data pipes between various source and destination systems.
 - To support high scalability, Brooklin expects the data streamed between source and destination systems to be partitioned. If the data is not partitioned, it is treated as a stream with a **single** partition.
 - Likewise, Brooklin breaks every partitioned `Datastream` into multiple `DatastreamTasks`, each of which is limited to a subset of the total partitions, that are all processed concurrently for higher throughput.
