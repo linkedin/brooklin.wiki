@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="https://github.com/linkedin/brooklin/blob/master/images/brooklin-logo.svg" alt="Brooklin logo" width="300">
+</p>
 
-#What is Brooklin?
- Brooklin is a **pluggable** framework for **streaming data ingest system** used to ingest data from any source into pub sub systems like Apache kafka, Microsoft event hub, AWS Kinesis in streaming manner. Some of it's use cases are
+Brooklin is a distributed system intended for streaming data between various heterogeneous source and destination systems with high reliability and throughput at scale. It features an extensible API that enables writing new extensions (Connectors) to support consuming/producing data from/to new systems.
 
-* Change data capture system to stream the databases changes.
-* Move the data from cloud to on-prem and vice versa in real time.
-* Make the cold data from hadoop available as adjunct data for real time stream processing.
+Some of its common use cases are:
+- Streaming database change events in [Change Data Capture](https://en.wikipedia.org/wiki/Change_data_capture) scenarios
+- Mirroring Kafka clusters
+- Moving data from between cloud and on-prem services in real time
+- Making cold data from Apache Hadoop available as adjunct data for real-time stream processing
 
