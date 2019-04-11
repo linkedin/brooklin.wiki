@@ -3,6 +3,7 @@
 - [[Example Use Cases | trying-out-brooklin]]
   - [[Streaming Text Files to Kafka | streaming-text-files-to-kafka]]
   - [[Propagating Changes from One Directory to Another | propagating-changes-between-directories]]
+  - [[Mirroring Kafka clusters | mirroring-kafka-clusters]]
 - [[Brooklin Architecture | brooklin-architecture]]
 - [[Brooklin Configuration | brooklin-configuration]]
 - Connectors
