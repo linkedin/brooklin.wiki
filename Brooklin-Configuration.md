@@ -9,6 +9,7 @@
 #### `brooklin.server.connector.<connectorName>.factoryClassName`
   - **Required**
   - Fully-qualified `Connector` factory class name
+  - Factory class must implement the [`ConnectorFactory`](https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/ConnectorFactory.java) interface.
   - `<connectorName>` must match one of the names specified in `brooklin.server.connectorNames`
   - One such property is required for every `Connector` name specified in `brooklin.server.connectorNames`
   - Please refer to individual `Connector` wiki pages for specific config properties
@@ -53,6 +54,7 @@
 
 #### `brooklin.server.serde.<serdeName>.factoryClassName`
   - Fully-qualified `SerDe` factory class name
+  - Factory class must implement the [`SerdeAdminFactory`](https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/serde/SerdeAdminFactory.java) interface
   - Not required unless `brooklin.server.serdeNames` is non-empty
   - `<serdeName>` must match one of the names specified in `brooklin.server.serdeNames`
   - One such property is required for every `SerDe` name specified in `brooklin.server.serdeNames`
@@ -66,6 +68,7 @@
 #### `brooklin.server.transportProvider.<transportProviderName>.factoryClassName`
   - **Required**
   - Fully-qualified `TransportProvider` factory class name
+  - Factory class must implement the [`TransportProviderAdminFactory`](https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProviderAdminFactory.java) interface
   - `<transportProviderName>` must match one of the names specified in `brooklin.server.transportProviderNames`
   - One such property is required for every `Connector` name specified in `brooklin.server.transportProviderNames`
   - Please refer to individual `TransportProvider` wiki pages for specific config properties
