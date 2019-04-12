@@ -1,4 +1,4 @@
-- [[Home]]
+- [[Homepage | homepage]]
 - [[Brooklin Architecture | brooklin-architecture]]
 - [[Brooklin Configuration | brooklin-configuration]]
 - [[Example Use Cases | example-use-cases]]
