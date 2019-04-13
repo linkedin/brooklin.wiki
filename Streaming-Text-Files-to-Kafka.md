@@ -10,7 +10,19 @@ In this use case, we use Brooklin to create datastreams to publish text file con
 ## Instructions
 
 ### 1. Set up Kafka  
-Follow the instructions on the [Apache Kafka Quickstart page](https://kafka.apache.org/quickstart#quickstart_download) to download the Kafka tarball and start a Kafka server locally.
+1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
+   ```bash
+   tar -xzf kafka_2.12-2.2.0.tgz
+   cd kafka_2.12-2.2.0
+   ```
+2. Start a ZooKeeper server
+   ```bash
+   bin/zookeeper-server-start.sh config/zookeeper.properties
+   ```
+3. Start a Kafka server
+   ```bash
+   bin/kafka-server-start.sh config/server.properties
+   ```
 
 ### 2. Set up Brooklin
 1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/) to a convenient location on your computer.
