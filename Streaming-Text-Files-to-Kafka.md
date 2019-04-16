@@ -86,7 +86,7 @@ In this use case, we use Brooklin to create datastreams to publish text file con
 ### 5. Create More Datastreams
 Feel free to create more datastreams to publish more files to Kafka.
 
-### 6. Stop Brooklin and Kafka
+### 6. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
 # Replace <brooklin-dir> and <kafka-dir> with Brooklin and Kafka directories, respectively
