@@ -58,8 +58,11 @@ In this use case, we use Brooklin to create datastreams to publish text file con
 2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
     ```bash
     bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
-    ```
 
+3. You can also view the streaming progress by querying the diagnostics REST endpoint of the Datastream Management Service.
+    ```bash
+    curl -s "http://localhost:32311/diag?scope=file&type=connector&q=status&content=position?"
+    ```
 ### 4. Verify the Data Transfer to Kafka
 1. Verify a Kafka topic has been created to hold the data of your newly created datastream. The topic name will have the datastream name (i.e. `first-file-datastream`) as a prefix.
     ```bash
