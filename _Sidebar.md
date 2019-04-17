@@ -4,12 +4,14 @@
 - [[Example Use Cases | example-use-cases]]
   - [[Mirroring Kafka Clusters | mirroring-kafka-clusters]]
 - [[Developer Guide | developer-guide]]
-- Connectors
-  - [[FileConnector | file-connector]]
-  - [[KafkaConnector | kafka-connector]]
-  - [[KafkaMirrorMakerConnector | kafka-mirrormaker-connector]]
-- Transport Providers
-  - [[KafkaTransportProvider | kafka-transport-provider]]
+- Documentation
+  - [[Datastream Management Service | datastream-management-service]]
+  - Connectors
+    - [[FileConnector | file-connector]]
+    - [[KafkaConnector | kafka-connector]]
+    - [[KafkaMirrorMakerConnector | kafka-mirrormaker-connector]]
+  - Transport Providers
+    - [[KafkaTransportProvider | kafka-transport-provider]]
 - [[Test Driving Brooklin | test-driving-brooklin]]
   - [[Streaming Text Files to Kafka | streaming-text-files-to-kafka]]
   - [[Propagating Changes from One Directory to Another | propagating-changes-between-directories]]
