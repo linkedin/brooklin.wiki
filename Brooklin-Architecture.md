@@ -89,17 +89,17 @@ The figure below illustrates the overall structure of the data Brooklin maintain
 - Leader or not, every `Coorindator` watches its corresponding znode under `/instances` in order to get notified when changes are made to its `assignments` child znode.
 - The leader `Coordinator` assigns `DatastreamTasks` to individual Brooklin instances by changing the `assignment` znode under `/instances/<instance-name>`.
 
-## Datastream Management Service (DMS)
-The `Datastream Management Service` is one of Brooklin server application components. With the help of [Rest.li](https://github.com/linkedin/rest.li), it exposes 3 REST endpoints:
+## REST Endpoints
+Brooklin uses [Rest.li](https://github.com/linkedin/rest.li) to expose 3 REST endpoints:
 
-1. Datastream Management endpoint 
+1. `Datastream Management Service` (DMS) 
 
-   In addition to basic CRUD operations, the DMS offers some advanced operations on `Datastreams` through this endpoint. Example operations include:
+   In addition to basic CRUD operations, this endpoint offers some advanced operations on `Datastreams`, e.g.
 
    - batch operations (e.g. `get_all`, `batch_update`)
-   - `pause` and `resume` operations on entire `Datastreams` as well as individual partitions in case of partitioned `Datastreams`
+   - `pause` and `resume` operations on entire `Datastreams` as well as individual partitions (in case of partitioned `Datastreams`)
 
-2. Health Monitoring endpoint  
+2. Health Monitoring  
 
    This endpoint offers information about the overall health of a single Brooklin instance, e.g.
    - Instance name
@@ -110,13 +110,13 @@ The `Datastream Management Service` is one of Brooklin server application compon
    - Source and Destination info for all `DatastreamTasks` assigned to the instance
    - The number of partitions of every `DatastreamTask`
    
-3. Diagnostics endpoint
+3. Diagnostics  
    
-   - This endpoint offers a greater level of detail about individual Brooklin components. For example, it can be queried about detailed status of an individual `Connector` or `Datastream`.
+   - This endpoint offers a greater level of detail about individual Brooklin components. For example, it can be queried for detailed status of an individual `Connector` or `Datastream`.
 
    - Furthermore, this endpoint can provide a diagnostic digest aggregated from all Brooklin instances in the same cluster, sparing administrators the trouble of querying every instance individually and aggregating the stats externally.
 
-Please refer to the [`Datastream Service Management` wiki page](https://github.com/linkedin/brooklin/wiki/datastream-management-service) for more information.
+Please refer to the [REST Endpoints](https://github.com/linkedin/brooklin/wiki/rest-endpoints) wiki page for detailed information about the options offered by these endpoints.
 
 ## Metrics
-Brooklin uses the [Metrics library](https://github.com/dropwizard/metrics) to emit metrics about various aspects of operation. These metrics are emitted through JMX (using [`JmxReporter`](https://metrics.dropwizard.io/4.0.0/getting-started.html#reporting-via-jmx)), and exported to CSV files (using [`CsvReporter`](https://metrics.dropwizard.io/4.0.0/manual/core.html#man-core-reporters-csv)) if a valid file path is provided to Brooklin through [configuration](https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservercsvmetricsdir).
+Brooklin uses the [Metrics library](https://github.com/dropwizard/metrics) to emit metrics about various aspects of its operation. These metrics are emitted through JMX (using [`JmxReporter`](https://metrics.dropwizard.io/4.0.0/getting-started.html#reporting-via-jmx)), and exported to CSV files (using [`CsvReporter`](https://metrics.dropwizard.io/4.0.0/manual/core.html#man-core-reporters-csv)) if a valid file path is provided to Brooklin through [configuration](https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservercsvmetricsdir).
