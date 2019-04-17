@@ -89,3 +89,34 @@ The figure below illustrates the overall structure of the data Brooklin maintain
 - Leader or not, every `Coorindator` watches its corresponding znode under `/instances` in order to get notified when changes are made to its `assignments` child znode.
 - The leader `Coordinator` assigns `DatastreamTasks` to individual Brooklin instances by changing the `assignment` znode under `/instances/<instance-name>`.
 
+## Datastream Management Service (DMS)
+The `Datastream Management Service` is one of Brooklin server application components. With the help of [Rest.li](https://github.com/linkedin/rest.li), it exposes 3 REST endpoints:
+
+1. Datastream Management endpoint 
+
+   In addition to basic CRUD operations, the DMS offers some advanced operations on `Datastreams` through this endpoint. Example operations include:
+
+   - batch operations (e.g. `get_all`, `batch_update`)
+   - `pause` and `resume` operations on entire `Datastreams` as well as individual partitions in case of partitioned `Datastreams`
+
+2. Health Monitoring endpoint  
+
+   This endpoint offers information about the overall health of a single Brooklin instance, e.g.
+   - Instance name
+   - Brooklin cluster name
+   - All `Connectors` registered on the instance
+   - All `DatastreamTasks` assigned to the instance
+   - All `DatastreamTask` status (e.g. good, faulty, paused ... etc.)
+   - Source and Destination info for all `DatastreamTasks` assigned to the instance
+   - The number of partitions of every `DatastreamTask`
+   
+3. Diagnostics endpoint
+   
+   - This endpoint offers a greater level of detail about individual Brooklin components. For example, it can be queried about detailed status of an individual `Connector` or `Datastream`.
+
+   - Furthermore, this endpoint can provide a diagnostic digest aggregated from all Brooklin instances in the same cluster, sparing administrators the trouble of querying every instance individually and aggregating the stats externally.
+
+Please refer to the [`Datastream Service Management` wiki page](https://github.com/linkedin/brooklin/wiki/datastream-management-service) for more information.
+
+## Metrics
+Brooklin uses the [Metrics](https://github.com/dropwizard/metrics) library to emit metrics about various aspects of operation. These metrics are emitted through JMX (using [`JmxReporter`](https://metrics.dropwizard.io/4.0.0/getting-started.html#reporting-via-jmx)), and exported to CSV files (using [`CsvReporter`](https://metrics.dropwizard.io/4.0.0/manual/core.html#man-core-reporters-csv)) if a valid file path is provided to `DatastreamServer` through [configuration](https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservercsvmetricsdir).
