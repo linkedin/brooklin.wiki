@@ -4,7 +4,7 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
 ## Use Case Summary
 - Source: Kafka
 - Destination: Kafka
-- Connector: [`KafkaMirrorMakerConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-file-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/KafkaMirrorMakerConnector.java)
+- Connector: [`KafkaMirrorMakerConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/KafkaMirrorMakerConnectorTask.java)
 - Transport Provider: [`KafkaTransportProvider`](https://github.com/linkedin/brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProvider.java)
 
 ## Instructions
