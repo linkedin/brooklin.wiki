@@ -5,7 +5,7 @@
   - [[Mirroring Kafka Clusters | mirroring-kafka-clusters]]
 - [[Developer Guide | developer-guide]]
 - Documentation
-  - [[Datastream Management Service | datastream-management-service]]
+  - [[REST Endpoints | rest-endpoints]]
   - Connectors
     - [[FileConnector | file-connector]]
     - [[KafkaConnector | kafka-connector]]
