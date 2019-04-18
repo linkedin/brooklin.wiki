@@ -45,7 +45,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     ```bash
     # Replace NOTICE below with a file path of your choice or leave it as 
     # is if you would like to use the NOTICE file as an example text file
-      bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA_CLUSTER}:9092/test -c kafka -p 1 -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+      bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA}:9092/test -c kafka -p 1 -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
 
 
     ```
@@ -55,13 +55,13 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     -o CREATE                                       The operation is datastream creation
     -u http://localhost:32311/                      Datstream Management Service URI
     -n first-file-datastream                        Datastream name
-    -s kafka://${SOURCE_KAFKA_CLUSTER}:9092/test    Datastream source URI
+    -s kafka://${SOURCE_KAFKA}:9092/test            Datastream source URI
     -c kafka                                        Connector name ("file" refers to FileConnector)
     -p 1                                            Number of source partitions
     -t kafka                                        Transport provider name ("kafka" refers to KafkaTransportProvider)
     -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' Datastream metadata
     ```
-   For source, it's required to have URI started with kafka:// or kafkassl://. The topic name or regex should be put in the URI, too. The URI format will be kafka://${SOURCE}:9092/${TOPIC_REGEX}   
+   For source, it's required to have URI started with kafka:// or kafkassl://. The topic name or regex should be put in the URI, too. The URI format is kafka://${SOURCE}:9092/${TOPIC_REGEX}   
 
    For Datastream metadata, specifying the owner is mandatory. It's also required to specify system.reuseExistingDestination to be false in the case for Kafka mirroring so that datastream won't dedup the datastream based on the existing destination.
 
