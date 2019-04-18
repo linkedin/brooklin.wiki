@@ -45,7 +45,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     ```bash
     # Replace NOTICE below with a file path of your choice or leave it as 
     # is if you would like to use the NOTICE file as an example text file
-      bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA}:9092/test -c kafka -p 1 -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+      bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA}:9092/test -c kafka -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
 
 
     ```
@@ -57,7 +57,6 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     -n first-file-datastream                        Datastream name
     -s kafka://${SOURCE_KAFKA}:9092/test            Datastream source URI
     -c kafka                                        Connector name ("file" refers to FileConnector)
-    -p 1                                            Number of source partitions
     -t kafka                                        Transport provider name ("kafka" refers to KafkaTransportProvider)
     -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' Datastream metadata
     ```
@@ -70,12 +69,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
    bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
    ```
 
-3. You can also view the streaming progress by querying the diagnostics REST endpoint of the Datastream Management Service.
-    ```bash
-    curl -s "http://localhost:32311/diag?scope=file&type=connector&q=status&content=position?"
-    ```
-
-4. Additionally, you can view some more information about the different `Datastreams` and `DatastreamTasks` by querying the health monitoring REST endpoint of the Datastream Management Service.
+3. Additionally, you can view some more information about the different `Datastreams` and `DatastreamTasks` by querying the health monitoring REST endpoint of the Datastream Management Service.
    ```bash
    curl -s "http://localhost:32311/health"
    ```
@@ -96,7 +90,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     You should be see Kafka events popping up in your consumer
 
 ### 5. Subscribe multiple topics
-You can replace test with some sorts of regex, ex: kafka://${SOURCE_KAFKA_CLUSTER}:9092/^t. to subscribe multiple topics
+You can replace test with some sorts of regex, ex: kafka://${SOURCE_KAFKA}:9092/^t. to subscribe multiple topics
 
 ### 6. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
