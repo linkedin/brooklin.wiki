@@ -90,7 +90,6 @@ a|
 +
 https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
 
-
 |source.connectionString 
 |Connection string representing source to consume from
 
@@ -146,12 +145,18 @@ be updated together (no partial group updates).
 * In the case of updating multiple datastreams, they must
 +
 all have identical `source` and `destination` properties.
-* Updating any of the following fields of a datastream is prohibited:
+* Updating any of the following fields of a datastream 
++
+is prohibited:
+
  ** Connector
  ** Transport Provider
  ** Destination
  ** Status
 
+* Updating datastreams is subject to the approval of the 
++
+relevant Connector.
 
 |Request Body
 a|   
