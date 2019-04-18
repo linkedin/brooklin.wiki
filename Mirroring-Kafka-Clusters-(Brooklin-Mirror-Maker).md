@@ -74,7 +74,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
    curl -s "http://localhost:32311/health"
    ```
 
-### 4. Verify the Data Transfer to Kafka
+### 4. Verify the data transfer to Kafka
 1. Verify a Kafka topic has been created in the dest machine(your local box), hook up the Kafka console consumer
     ```bash    
     cd <kafka-dir>  # Replace with Kafka directory
