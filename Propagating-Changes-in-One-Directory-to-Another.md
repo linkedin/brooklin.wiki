@@ -2,8 +2,8 @@
 In this use case, we create Brooklin datastreams to reflect changes in one file system directory to another.
 
 ## Use Case Summary
-- Source: File System
-- Destination: File System
+- Source: File System (Directory)
+- Destination: File System (Directory)
 - Connector: [`DirectoryConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-directory/src/main/java/com/linkedin/datastream/connectors/directory/DirectoryConnector.java)
 - Transport Provider: [`DirectoryTransportProvider`](https://github.com/linkedin/brooklin/blob/master/datastream-directory/src/main/java/com/linkedin/datastream/server/DirectoryTransportProvider.java)
 
