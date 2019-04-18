@@ -131,7 +131,7 @@ a|
 |URL
 |`PUT /datastream?ids=List(:datastreamName1,:datastreamName2,...)`
 
-|URL Params
+|Query Params
 a| 
 Constraints::  
 * At least one datastream has to be specified
