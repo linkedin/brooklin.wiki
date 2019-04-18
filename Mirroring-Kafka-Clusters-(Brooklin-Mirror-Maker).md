@@ -1,5 +1,5 @@
 ## Overview
-In this use case, we use Brooklin to create a datastream to mirror data between two Kafka brokers. We will remote consume from the Kafka source and local produce to the Kafka in your machine.
+In this use case, we use Brooklin to create a datastream to mirror data between two Kafka servers. We will setup a  pipeline which remotely consumes from the Kafka source and locally produce to the Kafka server in your machine.
 
 ## Use Case Summary
 - Source: Kafka
