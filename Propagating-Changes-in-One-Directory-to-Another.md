@@ -73,6 +73,16 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
 
 3. You can also observe the log statements produced to stdout by Brooklin whenever you make changes. 
 
+4. If you wish to delete the datastream you created, you can do so by running:
+   ```bash
+   bin/brooklin-rest-client.sh -o DELETE -u http://localhost:32311/ -n first-dir-datastream
+   ```
+
+5. Feel free to explore the various operations you can perform on datastreams using the REST client utility.
+   ```bash
+   bin/brooklin-rest-client.sh --help
+   ```
+
 ### 5. Stop Brooklin and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
