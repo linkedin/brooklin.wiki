@@ -56,7 +56,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     -u http://localhost:32311/                      Datstream Management Service URI
     -n first-file-datastream                        Datastream name
     -s kafka://${SOURCE_KAFKA}:9092/test            Datastream source URI
-    -c kafka                                        Connector name ("Kafka" refers to KafkaMirrorConnector)
+    -c kafka                                        Connector name ("kafka" refers to KafkaMirrorConnector)
     -t kafka                                        Transport provider name ("kafka" refers to KafkaTransportProvider)
     -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' Datastream metadata
     ```
