@@ -83,8 +83,18 @@ In this use case, we create Brooklin datastreams to publish text file contents t
     bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic <topic-name> --from-beginning
     ```
 
-### 5. Create More Datastreams
+### 5. Create More datastreams
 Feel free to create more datastreams to publish more files to Kafka.
+
+- If you wish to delete the datastream you created, you can do so by running:
+   ```bash
+   bin/brooklin-rest-client.sh -o DELETE -u http://localhost:32311/ -n first-dir-datastream
+   ```
+
+- You can also explore the various operations you can perform on datastreams using the REST client utility.
+   ```bash
+   bin/brooklin-rest-client.sh --help
+   ```
 
 ### 6. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
