@@ -154,9 +154,9 @@ is prohibited:
  ** Destination
  ** Status
 
-* Updating datastreams is subject to the approval of the 
+* Updating any datastream is subject to the approval 
 +
-relevant Connector.
+of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L76[disallowed] by default).
 
 |Request Body
 a|   
