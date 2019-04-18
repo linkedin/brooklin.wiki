@@ -23,7 +23,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
    ```bash
    bin/kafka-server-start.sh config/server.properties
    ```
-4. Create a kafka test topic
+4. Create a kafka topic 'test'
    ```
    bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic test
    ```
