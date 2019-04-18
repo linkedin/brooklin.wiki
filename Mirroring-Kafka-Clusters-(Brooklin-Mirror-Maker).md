@@ -97,7 +97,7 @@ bin/brooklin-rest-client.sh -o PAUSE -u http://localhost:32311/ -n first-BMM-str
 Similar, you can resume a paused datastream
 ```
 bin/brooklin-rest-client.sh -o RESUME -u http://localhost:32311/ -n first-BMM-stream
-``
+```
 
 ### 6. Subscribe multiple topics
 To subscribe multiple topics, you can replace the topic "test" with regex in the kafka source string. Ex: kafka://${SOURCE_KAFKA}:9092/^\(.*\). 
