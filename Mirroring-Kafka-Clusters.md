@@ -52,15 +52,17 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
 
     Here are the options we used to create this datastream:
     ```
-    -o CREATE                      The operation is datastream creation
-    -u http://localhost:32311/     Datstream Management Service URI
-    -n first-file-datastream       Datastream name
-    -s kafka://${SOURCE_KAFKA_CLUSTER}:9092/test                      Datastream source URI
-    -c kafka                        Connector name ("file" refers to FileConnector)
-    -p 1                           Number of source partitions
-    -t kafka                       Transport provider name ("kafka" refers to KafkaTransportProvider)
+    -o CREATE                                       The operation is datastream creation
+    -u http://localhost:32311/                      Datstream Management Service URI
+    -n first-file-datastream                        Datastream name
+    -s kafka://${SOURCE_KAFKA_CLUSTER}:9092/test    Datastream source URI
+    -c kafka                                        Connector name ("file" refers to FileConnector)
+    -p 1                                            Number of source partitions
+    -t kafka                                        Transport provider name ("kafka" refers to KafkaTransportProvider)
     -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' Datastream metadata
     ```
+   For source, it's required to have URI started with kafka:// or kafkassl://. The topic name or regex should be put in the URI, too. The URI format will be kafka://${SOURCE}:9092/${TOPIC_REGEX}   
+
    For Datastream metadata, specifying the owner is mandatory. It's also required to specify system.reuseExistingDestination to be false in the case for Kafka mirroring so that datastream won't dedup the datastream based on the existing destination.
 
 2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
@@ -93,8 +95,8 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
     ```
     You should be see Kafka events popping up in your consumer
 
-### 5. Subscribe regex
-Feel free to create more datastreams to publish more files to Kafka.
+### 5. Subscribe multiple topics
+You can replace test with some sorts of regex, ex: kafka://${SOURCE_KAFKA_CLUSTER}:9092/^t. to subscribe multiple topics
 
 ### 6. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
