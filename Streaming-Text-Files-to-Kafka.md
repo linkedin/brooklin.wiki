@@ -1,5 +1,5 @@
 ## Use Case Overview
-In this use case, we use Brooklin to create datastreams to publish text file content to a locally deployed instance of Apache Kafka.
+In this use case, we create Brooklin datastreams to publish text file contents to a locally deployed instance of Apache Kafka.
 
 ## Use Case Summary
 - Source: File System
@@ -25,7 +25,7 @@ In this use case, we use Brooklin to create datastreams to publish text file con
    ```
 
 ### 2. Set up Brooklin
-1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/) to a convenient location on your computer.
+1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/).
 2. Untar the Brooklin tarball
     ```bash
     tar -xzf brooklin-1.0.0.tgz
@@ -55,7 +55,7 @@ In this use case, we use Brooklin to create datastreams to publish text file con
     -m '{"owner":"test-user"}'     Datastream metadata (specifying datastream owner is mandatory)
     ```
 
-2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
+2. Verify the datastream creation by requesting all datastream metadata from Brooklin using the command line REST client.
    ```bash
    bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
    ```
