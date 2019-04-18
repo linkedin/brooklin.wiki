@@ -1,5 +1,5 @@
 ## Use Case Overview
-In this use case, we use Brooklin to create datastreams to mirror data between two Kafka brokers.
+In this use case, we use Brooklin to create datastreams to mirror data between two Kafka brokers. We will do remote consumer from and source broker and local produce to the Kafka producer in your machine.
 
 ## Use Case Summary
 - Source: Kafka
@@ -9,7 +9,7 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
 
 ## Instructions
 
-### 1. Set up Kafka  
+### 1. Set up Kafka in your machine
 1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
    ```bash
    tar -xzf kafka_2.12-2.2.0.tgz
@@ -23,6 +23,11 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
    ```bash
    bin/kafka-server-start.sh config/server.properties
    ```
+4. Create a kafka test topic
+   ```
+   bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic test
+   ```
+5. repeat the above steps to set up the Kafka in source machine
 
 ### 2. Set up Brooklin
 1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/) to a convenient location on your computer.
@@ -40,7 +45,9 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
     ```bash
     # Replace NOTICE below with a file path of your choice or leave it as 
     # is if you would like to use the NOTICE file as an example text file
-    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-file-datastream -s NOTICE -c file -p 1 -t kafka -m '{"owner":"test-user"}'
+      bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA_CLUSTER}:9092/test -c kafka -p 1 -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+
+
     ```
 
     Here are the options we used to create this datastream:
@@ -48,12 +55,13 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
     -o CREATE                      The operation is datastream creation
     -u http://localhost:32311/     Datstream Management Service URI
     -n first-file-datastream       Datastream name
-    -s NOTICE                      Datastream source URI (source file path in this case)
-    -c file                        Connector name ("file" refers to FileConnector)
+    -s kafka://${SOURCE_KAFKA_CLUSTER}:9092/test                      Datastream source URI
+    -c kafka                        Connector name ("file" refers to FileConnector)
     -p 1                           Number of source partitions
     -t kafka                       Transport provider name ("kafka" refers to KafkaTransportProvider)
-    -m '{"owner":"test-user"}'     Datastream metadata (specifying datastream owner is mandatory)
+    -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' Datastream metadata
     ```
+   For Datastream metadata, specifying the owner is mandatory. It's also required to specify system.reuseExistingDestination to be false in the case for Kafka mirroring so that datastream won't dedup the datastream based on the existing destination.
 
 2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
    ```bash
@@ -71,19 +79,21 @@ In this use case, we use Brooklin to create datastreams to mirror data between t
    ```
 
 ### 4. Verify the Data Transfer to Kafka
-1. Verify a Kafka topic has been created to hold the data of your newly created datastream. The topic name will have the datastream name (i.e. `first-file-datastream`) as a prefix.
-    ```bash
+1. Verify a Kafka topic has been created in the dest machine(your local box), hook up the Kafka consumer
+    ```bash    
     cd <kafka-dir>  # Replace with Kafka directory
     bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+    bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
     ```
-
-2. Print the Kafka topic contents
+2. Open another terminal, verify a Kafka topic has been created in the source machine, send some message there.
     ```bash
-    # Replace <topic-name> below with name of Kafka topic
-    bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic <topic-name> --from-beginning
+    cd <kafka-dir>  # Replace with Kafka directory
+    bin/kafka-topics.sh --list --bootstrap-server ${SOURCE_KAFKA_CLUSTER}:9092
+    bin/kafka-console-producer.sh --broker-list ${SOURCE_KAFKA_CLUSTER}:9092 --topic test
     ```
+    You should be see Kafka events popping up in your consumer
 
-### 5. Create More Datastreams
+### 5. Subscribe regex
 Feel free to create more datastreams to publish more files to Kafka.
 
 ### 6. Stop Brooklin, Kafka, and ZooKeeper
