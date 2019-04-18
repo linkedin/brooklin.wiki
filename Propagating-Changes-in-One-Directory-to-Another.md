@@ -32,7 +32,7 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/server.properties
+    bin/brooklin-server-start.sh config/dir-sync-example.properties
     ```
 ### 3. Create a Datastream
 1. Create a datastream to sync changes made in a source directory to a destination directory.  
