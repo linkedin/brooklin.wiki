@@ -1,0 +1,200 @@
+:sectnums:
+
+=== Datastream Management Service (DMS)
+This endpoint offers the following operations on `Datastreams`:
+
+==== Get all datastreams
+[cols="2"]
+|===
+|URL
+|`GET /datastream/`
+|===
+
+==== Get a datastream
+[cols="2"]
+|===
+|URL
+|`GET /datastream/:datastreamName`
+
+|URL Params
+| 
+*Required*  
+
+`datastreamName=[string]`
+|===
+
+==== Create a datastream
+[cols="2"]
+|===
+|URL
+|`POST /datastream/`
+
+|Request Body
+a|   
+Description:: Datastream metadata
+Content-Type:: `application/json`
+Example::
+[source,json]
+----
+{
+  "name" : "[string]",
+  "connectorName" : "[string]",
+  "source": {
+    "connectionString" : "[string]",
+    "partitions": "[int]"
+  },
+  "destination": {
+    "connectionString": "[string]",
+    "partitions": "[int]",
+    "keySerDe": "[string]",
+    "payloadSerDe": "[string]",
+    "envelopeSerDe": "[string]"
+  },
+  "metadata": {
+    "owner": "[string]",
+    "system.taskPrefix": "[string]"
+  }
+}
+----
+Required Fields::
+- `name`
+- `connectorName`
+- `source.connectionString`
+- `metadata.owner`
+
+Constraints::
+- New datastream name cannot match 
++
+that of an existing datastream
+|===
+
+Field Description::
+[cols="m,d"]
+|===
+|Field Name |Description
+
+|name 
+|Datastream name
+
+|connectorName 
+a|
+- Connector to use for consuming data from source
+- Name must match a connector in 
++
+https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`]
+
+|transportProviderName 
+a|
+- TransportProvider to use for producing data to destination
+- Name must match a transport provider in 
++
+https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
+
+
+|source.connectionString 
+|Connection string representing source to consume from
+
+|source.partitions 
+|Number of partitions of source data
+
+|destination.connectionString 
+|Connection string representing destination to produce to
+
+|destination.partitions 
+|Number of partitions of destination data
+
+|destination.keySerDe 
+a| 
+- Fully-qualified class name of serializer/deserializer
+- Used with the key of destination data
+- Must implement https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/serde/SerDe.java[`com.linkedin.datastream.serde.SerDe`]
+
+|destination.payloadSerDe
+a|
+- Same as `destination.keySerDe`
+- Used with the payload of destination data
+
+|destination.envelopeSerDe
+a|
+- Same as `destination.keySerDe`
+- Used with the envelope of destination data
+
+|metadata
+a|
+- Generic datastream metadata
+- User-defined key/value pair
+- Example usages: ownership, expiration ... etc.
+|===
+
+==== Update one or more datastreams
+[cols="2"]
+|===
+|URL
+|`PUT /datastream?ids=List(:datastreamName1,:datastreamName2,...)`
+
+|URL Params
+a| 
+Constraints::  
+* At least one datastream has to be specified
+* Specified datastreams must all exist
+* All specified datastreams must belong to the same group 
++
+(i.e. have identical `metadata.system.taskPrefix` values)
+* All datastreams in the same group must 
++ 
+be updated together (no partial group updates).
+* In the case of updating multiple datastreams, they must
++
+all have identical `source` and `destination` properties.
+* Updating any of the following fields of a datastream is prohibited:
+ ** Connector
+ ** Transport Provider
+ ** Destination
+ ** Status
+
+
+|Request Body
+a|   
+Description:: List of datastream metadata
+Content-Type:: `application/json`
+Example::
+[source,json]
+----
+{
+  "entities": {
+    "datastreamName1": {
+      "key1": "value1",
+      "key2": "value2"
+    },
+    "datastreamName2": {
+      "key1": "value1",
+      "key2": "value2"
+    }
+  }
+}
+----
+Note::
+Keys and values specified in the request body
++
+under `entities.datastreamName1`, 
++
+`entities.datastreamName2` ... etc., have the same 
++ 
+Datastream schema specified in https://github.com/linkedin/brooklin/wiki/rest-endpoints#13-create-a-datastream[Create a Datastream].
+|===
+
+==== Delete a datastream
+[cols="2"]
+|===
+|URL
+|`DELETE /datastream/:datastreamName`
+
+|URL Params
+a|
+*Required*  
+
+`datastreamName=[string]`
+
+Constraints::  
+- Datastream must exist
+|===
