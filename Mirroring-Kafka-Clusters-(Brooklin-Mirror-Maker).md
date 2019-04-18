@@ -75,24 +75,34 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
    ```
 
 ### 4. Verify the Data Transfer to Kafka
-1. Verify a Kafka topic has been created in the dest machine(your local box), hook up the Kafka consumer
+1. Verify a Kafka topic has been created in the dest machine(your local box), hook up the Kafka console consumer
     ```bash    
     cd <kafka-dir>  # Replace with Kafka directory
     bin/kafka-topics.sh --list --bootstrap-server localhost:9092
     bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
     ```
-2. Open another terminal, verify a Kafka topic has been created in the source machine, send some message there.
+2. Open another terminal, verify a Kafka topic has been created in the source Kafka server, send some messages there.
     ```bash
     cd <kafka-dir>  # Replace with Kafka directory
-    bin/kafka-topics.sh --list --bootstrap-server ${SOURCE_KAFKA_CLUSTER}:9092
-    bin/kafka-console-producer.sh --broker-list ${SOURCE_KAFKA_CLUSTER}:9092 --topic test
+    bin/kafka-topics.sh --list --bootstrap-server ${SOURCE_KAFKA}:9092
+    bin/kafka-console-producer.sh --broker-list ${SOURCE_KAFKA}:9092 --topic test
     ```
-    You should be see Kafka events popping up in your consumer
+    You should be able to see Kafka events popping up in your consumer
 
-### 5. Subscribe multiple topics
-You can replace test with some sorts of regex, ex: kafka://${SOURCE_KAFKA}:9092/^t. to subscribe multiple topics
+### 5. Pause and resume
+You can pause the datasteam if want to stop mirroring temporarily
+```
+bin/brooklin-rest-client.sh -o PAUSE -u http://localhost:32311/ -n first-BMM-stream
+```
+Similar, you can resume a paused datastream
+```
+bin/brooklin-rest-client.sh -o RESUME -u http://localhost:32311/ -n first-BMM-stream
+``
 
-### 6. Stop Brooklin, Kafka, and ZooKeeper
+### 6. Subscribe multiple topics
+To subscribe multiple topics, you can replace the topic "test" with regex in the kafka source string. Ex: kafka://${SOURCE_KAFKA}:9092/^\(.*\). 
+
+### 7. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
 # Replace <brooklin-dir> and <kafka-dir> with Brooklin and Kafka directories, respectively
