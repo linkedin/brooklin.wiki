@@ -87,7 +87,7 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     bin/kafka-topics.sh --list --bootstrap-server ${SOURCE_KAFKA}:9092
     bin/kafka-console-producer.sh --broker-list ${SOURCE_KAFKA}:9092 --topic test
     ```
-    You should be able to see Kafka events popping up in your consumer
+    You should be able to see Kafka events popping up in the console consumer
 
 ### 5. Pause and resume
 You can pause the datasteam if want to stop mirroring temporarily
