@@ -14,5 +14,5 @@
     - [[KafkaTransportProvider | kafka-transport-provider]]
 - [[Test Driving Brooklin | test-driving-brooklin]]
   - [[Streaming Text Files to Kafka | streaming-text-files-to-kafka]]
-  - [[Propagating Changes from One Directory to Another | propagating-changes-between-directories]]
+  - [[Propagating Changes in One Directory to Another | propagating-changes-in-one-directory-to-another]]
 
