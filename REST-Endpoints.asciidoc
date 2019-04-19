@@ -1,8 +1,75 @@
 = Contents
 :toc: macro
-
 :toc-title:
+
 toc::[]
+
+== Datastream Data Model
+
+[cols="m,d"]
+|===
+|Field Name |Description
+
+|name 
+|Datastream name
+
+|connectorName 
+a|
+- Connector to use for consuming data from source
+- Name must match a connector in 
++
+https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`]
+
+|transportProviderName 
+a|
+- TransportProvider to use for producing data to destination
+- Name must match a transport provider in 
++
+https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
+
+|DatastreamStatus
+a|
+* Datastream status
+* Can be one of 
+** `"INITIALIZING"`
+** `"READY"`
+** `"PAUSED"`
+** `"DELETING"`
+
+|source.connectionString 
+|Connection string representing source to consume from
+
+|source.partitions 
+|Number of partitions of source data
+
+|destination.connectionString 
+|Connection string representing destination to produce to
+
+|destination.partitions 
+|Number of partitions of destination data
+
+|destination.keySerDe 
+a| 
+- Fully-qualified class name of serializer/deserializer
+- Used with the key of destination data
+- Must implement https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/serde/SerDe.java[`com.linkedin.datastream.serde.SerDe`]
+
+|destination.payloadSerDe
+a|
+- Same as `destination.keySerDe`
+- Used with the payload of destination data
+
+|destination.envelopeSerDe
+a|
+- Same as `destination.keySerDe`
+- Used with the envelope of destination data
+
+|metadata
+a|
+- Generic datastream metadata
+- User-defined key/value pair
+- Example usages: ownership, expiration ... etc.
+|===
 
 == Datastream Management Service (DMS)
 The definitive reference of this endpoints is:
@@ -11,13 +78,6 @@ The definitive reference of this endpoints is:
 - https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamResources.java[`com.linkedin.datastream.server.dms.DatastreamResources`]
 
 This endpoint offers the following operations on `Datastreams`:
-
-=== Get all datastreams
-[cols="h,d"]
-|===
-|URL
-|`GET /datastream/`
-|===
 
 === Get a datastream
 [cols="h,d"]
@@ -30,6 +90,22 @@ This endpoint offers the following operations on `Datastreams`:
 *Required*  
 
 `datastreamName=[string]`
+
+|Response
+a|
+Description:: <<Datastream Data Model,Datastream metadata>>
+Content-Type:: application/json
+|===
+
+=== Get all datastreams
+[cols="h,d"]
+|===
+|URL
+|`GET /datastream/`
+|Response
+a|
+Description:: List of <<Datastream Data Model,datastream metadata>>
+Content-Type:: application/json
 |===
 
 === Create a datastream
@@ -75,63 +151,9 @@ Constraints::
 - New datastream name cannot match 
 +
 that of an existing datastream
-|===
 
-Field Description::
-[cols="m,d"]
-|===
-|Field Name |Description
-
-|name 
-|Datastream name
-
-|connectorName 
-a|
-- Connector to use for consuming data from source
-- Name must match a connector in 
-+
-https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`]
-
-|transportProviderName 
-a|
-- TransportProvider to use for producing data to destination
-- Name must match a transport provider in 
-+
-https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
-
-|source.connectionString 
-|Connection string representing source to consume from
-
-|source.partitions 
-|Number of partitions of source data
-
-|destination.connectionString 
-|Connection string representing destination to produce to
-
-|destination.partitions 
-|Number of partitions of destination data
-
-|destination.keySerDe 
-a| 
-- Fully-qualified class name of serializer/deserializer
-- Used with the key of destination data
-- Must implement https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/serde/SerDe.java[`com.linkedin.datastream.serde.SerDe`]
-
-|destination.payloadSerDe
-a|
-- Same as `destination.keySerDe`
-- Used with the payload of destination data
-
-|destination.envelopeSerDe
-a|
-- Same as `destination.keySerDe`
-- Used with the envelope of destination data
-
-|metadata
-a|
-- Generic datastream metadata
-- User-defined key/value pair
-- Example usages: ownership, expiration ... etc.
+|Success Response
+m|201 Created
 |===
 
 === Update one or more datastreams
@@ -195,6 +217,9 @@ under `entities.datastreamName1`,
 `entities.datastreamName2` ... etc., have the same 
 + 
 Datastream schema specified in https://github.com/linkedin/brooklin/wiki/rest-endpoints#13-create-a-datastream[Create a Datastream].
+
+|Success Response
+m|200 OK
 |===
 
 === Delete a datastream
@@ -211,6 +236,9 @@ a|
 
 Constraints::  
 - Datastream must exist
+
+|Success Response
+m|200 OK
 |===
 
 === Pause a datastream
@@ -243,6 +271,9 @@ Definition::
   "force" : "[boolean]"
 }
 ----
+
+|Success Response
+m|200 OK
 |===
 
 === Resume a datastream
@@ -275,6 +306,9 @@ Definition::
   "force" : "[boolean]"
 }
 ----
+
+|Success Response
+m|200 OK
 |===
 
 === Pause source partitions
@@ -317,6 +351,9 @@ are expected to be of type `string`
 * Value can either be:
 ** a comma-separated list of partitions (e.g. `"0,4,6"`)
 ** an asterisk `"*"` (indicating all partitions)
+
+|Success Response
+m|200 OK
 |===
 
 === Resume source partitions
@@ -359,4 +396,21 @@ are expected to be of type `string`
 * Value can either be:
 ** a comma-separated list of partitions (e.g. `"0,4,6"`)
 ** an asterisk `"*"` (indicating all partitions)
+
+|Success Response
+m|200 OK
 |===
+
+== Health Monitoring
+The definitive reference of this endpoints is https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerComponentHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerComponentHealthResources`].
+
+This endpoints offers the following operations:
+
+=== Get status
+[cols="h,d"]
+|===
+|URL
+|`GET /health/`
+|=== 
+
+=== Get all status
