@@ -20,7 +20,9 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |connectorName 
 |string
 a|
-- Connector to use for consuming data from source
+- Connector to use for consuming 
++
+data from source
 - Name must match a connector in 
 +
 https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`]
@@ -28,8 +30,12 @@ https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverc
 |transportProviderName 
 |string
 a|
-- TransportProvider to use for producing data to destination
-- Name must match a transport provider in 
+- TransportProvider to use for 
++
+producing data to destination
+- Name must match a transport 
++
+provider in 
 +
 https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
 
@@ -45,18 +51,26 @@ a|
 
 |source
 |<<DatastreamSource>>
-|Source from which the Connector consumes 
+|
+Source from which the Connector
+ 
+consumes 
 
 |destination
 |<<DatastreamDestination>>
-|Destination to which the Transport Provider will produce
+|
+Destination to which the Transport 
+
+Provider produces
 
 |metadata
 |map
 a|
 - Generic datastream metadata
 - User-defined key/value pair
-- Example usages: ownership, expiration ... etc.
+- Example usages: ownership, 
++
+expiration ... etc.
 |===
 
 === DatastreamSource
@@ -123,7 +137,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Brooklin instance name
 
 |connectors
-|array of <<Connector Health>>
+|array of <<ConnectorHealth>>
 |Connectors loaded in Brooklin instance
 |===
 
@@ -142,7 +156,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Name of https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java[`AssignmentStrategy`] impl used by the Connector
 
 |tasks
-|array of <<Task Health>>
+|array of <<TaskHealth>>
 |Tasks assigned to the Connector instance
 |===
 
@@ -158,11 +172,16 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 
 |datastreams 
 |string
-|Comma-separated list of datastream names associated with the task
+|
+Comma-separated list of datastream
+
+names associated with the task
 
 |partitions
 |string
-|Array literal of partitions associated with the task (e.g. `[0, 1, 5]`)
+|Array literal of partitions associated 
+
+with the task (e.g. `[0, 1, 5]`)
 
 |source
 |string
