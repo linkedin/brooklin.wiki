@@ -1,19 +1,24 @@
+
 = Contents
 :toc: macro
 :toc-title:
+:toclevels: 3
 
 toc::[]
 
-== Datastream Data Model
-
-[cols="m,d"]
+== Data Models
+=== Datastream
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc[`com.linkedin.datastream.common.Datastream`] 
+[cols="m,m,d"]
 |===
-|Field Name |Description
+|Field Name |Type |Description
 
 |name 
+|string
 |Datastream name
 
 |connectorName 
+|string
 a|
 - Connector to use for consuming data from source
 - Name must match a connector in 
@@ -21,6 +26,7 @@ a|
 https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`]
 
 |transportProviderName 
+|string
 a|
 - TransportProvider to use for producing data to destination
 - Name must match a transport provider in 
@@ -28,6 +34,7 @@ a|
 https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
 
 |DatastreamStatus
+|string (enum)
 a|
 * Datastream status
 * Can be one of 
@@ -36,42 +43,156 @@ a|
 ** `"PAUSED"`
 ** `"DELETING"`
 
-|source.connectionString 
-|Connection string representing source to consume from
+|source
+|<<DatastreamSource>>
+|Source from which the Connector consumes 
 
-|source.partitions 
-|Number of partitions of source data
-
-|destination.connectionString 
-|Connection string representing destination to produce to
-
-|destination.partitions 
-|Number of partitions of destination data
-
-|destination.keySerDe 
-a| 
-- Fully-qualified class name of serializer/deserializer
-- Used with the key of destination data
-- Must implement https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/serde/SerDe.java[`com.linkedin.datastream.serde.SerDe`]
-
-|destination.payloadSerDe
-a|
-- Same as `destination.keySerDe`
-- Used with the payload of destination data
-
-|destination.envelopeSerDe
-a|
-- Same as `destination.keySerDe`
-- Used with the envelope of destination data
+|destination
+|<<DatastreamDestination>>
+|Destination to which the Transport Provider will produce
 
 |metadata
+|map
 a|
 - Generic datastream metadata
 - User-defined key/value pair
 - Example usages: ownership, expiration ... etc.
 |===
 
-== Datastream Management Service (DMS)
+=== DatastreamSource
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc[`com.linkedin.datastream.common.Datastream`] 
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|connectionString 
+|string
+|Connection string representing source to consume from
+
+|partitions 
+|int
+|Number of partitions of source data
+|===
+
+=== DatastreamDestination
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc[`com.linkedin.datastream.common.Datastream`] 
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|connectionString 
+|string
+|Connection string representing destination to produce to
+
+|partitions 
+|int
+|Number of partitions of destination data
+
+|keySerDe 
+|string
+a| 
+- Fully-qualified class name of serializer/deserializer
+- Used with the key of destination data
+- Must implement https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/serde/SerDe.java[`com.linkedin.datastream.serde.SerDe`]
+
+|payloadSerDe
+|string
+a|
+- Same as `keySerDe`
+- Used with the payload of destination data
+
+|envelopeSerDe
+|string
+a|
+- Same as `keySerDe`
+- Used with the envelope of destination data
+|===
+
+=== ServerHealth
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ServerHealth.pdsc[`com.linkedin.datastream.diagnostics.ServerHealth`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|clusterName 
+|string
+|Brooklin cluster name
+
+|instanceName 
+|string
+|Brooklin instance name
+
+|connectors
+|array of <<Connector Health>>
+|Connectors loaded in Brooklin instance
+|===
+
+=== ConnectorHealth
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ConnectorHealth.pdsc[`com.linkedin.datastream.diagnostics.ConnectorHealth`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|connectorName 
+|string
+|Connector name
+
+|strategy 
+|string
+|Name of https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java[`AssignmentStrategy`] impl used by the Connector
+
+|tasks
+|array of <<Task Health>>
+|Tasks assigned to the Connector instance
+|===
+
+=== TaskHealth
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/TaskHealth.pdsc[`com.linkedin.datastream.diagnostics.TaskHealth`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|name 
+|string
+|Task name
+
+|datastreams 
+|string
+|Comma-separated list of datastream names associated with the task
+
+|partitions
+|string
+|Array literal of partitions associated with the task (e.g. `[0, 1, 5]`)
+
+|source
+|string
+|Datastream source connection string
+
+|destination
+|string
+|Datastream destination connection string
+
+|statusCode
+|string (enum)
+a|
+* Datastream task status code
+* Can be one of 
+** `"OK"`
+** `"ERROR"`
+** `"COMPLETE"`
+** `"PAUSED"`
+
+|statusMessage
+|string
+|Datastream task status message
+
+|sourceCheckpoint
+|string
+|Datastream source checkpoint
+|===
+
+== Endpoints
+=== Datastream Management Service (DMS)
 The definitive reference of this endpoints is:
 
 - https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/datastream/DatastreamRestClient.java[`com.linkedin.datastream.DatastreamRestClient`]
@@ -79,7 +200,7 @@ The definitive reference of this endpoints is:
 
 This endpoint offers the following operations on `Datastreams`:
 
-=== Get a datastream
+==== Get a datastream
 [cols="h,d"]
 |===
 |URL
@@ -97,7 +218,7 @@ Description:: <<Datastream Data Model,Datastream metadata>>
 Content-Type:: application/json
 |===
 
-=== Get all datastreams
+==== Get all datastreams
 [cols="h,d"]
 |===
 |URL
@@ -108,7 +229,7 @@ Description:: List of <<Datastream Data Model,datastream metadata>>
 Content-Type:: application/json
 |===
 
-=== Create a datastream
+==== Create a datastream
 [cols="h,d"]
 |===
 |URL
@@ -156,7 +277,7 @@ that of an existing datastream
 m|201 Created
 |===
 
-=== Update one or more datastreams
+==== Update one or more datastreams
 [cols="h,d"]
 |===
 |URL
@@ -180,8 +301,8 @@ all have identical `source` and `destination` properties.
 +
 is prohibited:
 
- ** Connector
- ** Transport Provider
+ ** `connectorName`
+ ** `transportProviderName`
  ** Destination
  ** Status
 
@@ -222,7 +343,7 @@ Datastream schema specified in https://github.com/linkedin/brooklin/wiki/rest-en
 m|200 OK
 |===
 
-=== Delete a datastream
+==== Delete a datastream
 [cols="h,d"]
 |===
 |URL
@@ -241,7 +362,7 @@ Constraints::
 m|200 OK
 |===
 
-=== Pause a datastream
+==== Pause a datastream
 [cols="h,d"]
 |===
 |URL
@@ -276,7 +397,7 @@ Definition::
 m|200 OK
 |===
 
-=== Resume a datastream
+==== Resume a datastream
 [cols="h,d"]
 |===
 |URL
@@ -311,7 +432,7 @@ Definition::
 m|200 OK
 |===
 
-=== Pause source partitions
+==== Pause source partitions
 [cols="h,d"]
 |===
 |URL
@@ -325,7 +446,7 @@ a|
 
 Constraints::  
 - Datastream must exist
-- Datastream state must be `READY`
+- `DatastreamStatus` must be `READY`
 - Datastream must not be part of any datastream group
 - Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
 
@@ -356,7 +477,7 @@ are expected to be of type `string`
 m|200 OK
 |===
 
-=== Resume source partitions
+==== Resume source partitions
 [cols="h,d"]
 |===
 |URL
@@ -370,7 +491,7 @@ a|
 
 Constraints::  
 - Datastream must exist
-- Datastream state must be `READY`
+- `DatastreamStatus` must be `READY`
 - Datastream must not be part of any datastream group
 - Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
 
@@ -401,16 +522,21 @@ are expected to be of type `string`
 m|200 OK
 |===
 
-== Health Monitoring
-The definitive reference of this endpoints is https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerComponentHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerComponentHealthResources`].
+=== Health Monitoring Endpoint
+The definitive reference of this endpoints is https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`].
 
 This endpoints offers the following operations:
 
-=== Get status
+==== Get status
 [cols="h,d"]
 |===
 |URL
 |`GET /health/`
+
+|Response
+a|
+Description:: <<Datastream Data Model,Datastream metadata>>
+Content-Type:: application/json
 |=== 
 
-=== Get all status
+==== Get all status
