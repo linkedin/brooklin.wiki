@@ -531,33 +531,18 @@ are expected to be of type `string`
 m|200 OK
 |===
 
-=== Health
-Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`]
-
-==== Get server health
-[cols="h,d"]
-|===
-|URL
-|`GET /health/`
-
-|Response
-a|
-Content-Type:: `application/json`
-Schema:: <<ServerHealth>>
-|=== 
-
 === Diagnostics
 Reference source files:
 
 - https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerComponentHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerComponentHealthResources`]
 - https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/diagnostics/ServerComponentHealthRestClient.java[`com.linkedin.diagnostics.ServerComponentHealthRestClient.java`]
 
-==== Get server component health
-This API queries a single Brooklin instance for the health status of any sever component.
+==== Get server component health (single instance)
+This API gets the health status of any sever component in a *single* Brooklin instance.
 [cols="h,d"]
 |===
 |URL
-|`GET /diag?q=stat&type=:componentType&scope=:componentScope&content=:componentInput/`
+|`GET /diag?q=status&type=:componentType&scope=:componentScope&content=:componentInput/`
 
 |URL Params
 a|
@@ -585,4 +570,33 @@ to be able to respond to such queries
 a|
 Content-Type:: `application/json`
 Schema:: Array of <<ServerComponentHealth>>
+|=== 
+
+==== Get server component health (all instances)
+This API gets the health status of any sever component in *all* the instances in the same Brooklin cluster.
+[cols="h,d"]
+|===
+|URL
+|`GET /diag?q=allStatus&type=:componentType&scope=:componentScope&content=:componentInput/`
+
+|URL Params
+| Same as <<Get server component health (single instance)>>
+
+|Response
+| Same as <<Get server component health (single instance)>>
+|=== 
+
+=== Health
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`]
+
+==== Get server health
+[cols="h,d"]
+|===
+|URL
+|`GET /health/`
+
+|Response
+a|
+Content-Type:: `application/json`
+Schema:: <<ServerHealth>>
 |=== 
