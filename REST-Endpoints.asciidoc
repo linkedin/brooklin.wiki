@@ -1,6 +1,10 @@
-:sectnums:
+= Contents
+:toc: macro
 
-=== Datastream Management Service (DMS)
+:toc-title:
+toc::[]
+
+== Datastream Management Service (DMS)
 The definitive reference of this endpoints is:
 
 - https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/datastream/DatastreamRestClient.java[`com.linkedin.datastream.DatastreamRestClient`]
@@ -8,15 +12,15 @@ The definitive reference of this endpoints is:
 
 This endpoint offers the following operations on `Datastreams`:
 
-==== Get all datastreams
-[cols="2"]
+=== Get all datastreams
+[cols="h,d"]
 |===
 |URL
 |`GET /datastream/`
 |===
 
-==== Get a datastream
-[cols="2"]
+=== Get a datastream
+[cols="h,d"]
 |===
 |URL
 |`GET /datastream/:datastreamName`
@@ -28,8 +32,8 @@ This endpoint offers the following operations on `Datastreams`:
 `datastreamName=[string]`
 |===
 
-==== Create a datastream
-[cols="2"]
+=== Create a datastream
+[cols="h,d"]
 |===
 |URL
 |`POST /datastream/`
@@ -38,7 +42,7 @@ This endpoint offers the following operations on `Datastreams`:
 a|   
 Description:: Datastream metadata
 Content-Type:: `application/json`
-Example::
+Definition::
 [source,json]
 ----
 {
@@ -130,8 +134,8 @@ a|
 - Example usages: ownership, expiration ... etc.
 |===
 
-==== Update one or more datastreams
-[cols="2"]
+=== Update one or more datastreams
+[cols="h,d"]
 |===
 |URL
 |`PUT /datastream?ids=List(:datastreamName1,:datastreamName2,...)`
@@ -167,7 +171,7 @@ of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datast
 a|   
 Description:: List of datastream metadata
 Content-Type:: `application/json`
-Example::
+Definition::
 [source,json]
 ----
 {
@@ -193,8 +197,8 @@ under `entities.datastreamName1`,
 Datastream schema specified in https://github.com/linkedin/brooklin/wiki/rest-endpoints#13-create-a-datastream[Create a Datastream].
 |===
 
-==== Delete a datastream
-[cols="2"]
+=== Delete a datastream
+[cols="h,d"]
 |===
 |URL
 |`DELETE /datastream/:datastreamName`
@@ -209,8 +213,8 @@ Constraints::
 - Datastream must exist
 |===
 
-==== Pause a datastream
-[cols="2"]
+=== Pause a datastream
+[cols="h,d"]
 |===
 |URL
 |`POST /datastream/:datastreamName?action=pause`
@@ -232,7 +236,7 @@ Description:: Flag indicating if the entire datastream group
 +
 metadata property value) should be paused (optional)
 Content-Type:: `application/json`
-Example::
+Definition::
 [source,json]
 ----
 {
@@ -241,8 +245,8 @@ Example::
 ----
 |===
 
-==== Resume a datastream
-[cols="2"]
+=== Resume a datastream
+[cols="h,d"]
 |===
 |URL
 |`POST /datastream/:datastreamName?action=resume`
@@ -264,11 +268,95 @@ Description:: Flag indicating if the entire datastream group
 +
 metadata property value) should be resumed (optional)
 Content-Type:: `application/json`
-Example::
+Definition::
 [source,json]
 ----
 {
   "force" : "[boolean]"
 }
 ----
+|===
+
+=== Pause source partitions
+[cols="h,d"]
+|===
+|URL
+|`POST datastream/:datastreamName?action=pauseSourcePartitions`
+
+|URL Params
+a|
+*Required*  
+
+`datastreamName=[string]`
+
+Constraints::  
+- Datastream must exist
+- Datastream state must be `READY`
+- Datastream must not be part of any datastream group
+- Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
+
+|Request Body
+a|   
+Description:: 
+Content-Type:: `application/json`
+Definition::
+[source,json]
+----
+{
+  "sourcePartitions" : {
+    "key1": "value1",
+    "key2": "value2"
+  }
+}
+----
+Notes::
+* Keys and values under `sourcePartitions` 
++
+are expected to be of type `string`
+* Key should be datastream source names
+* Value can either be:
+** a comma-separated list of partitions (e.g. `"0,4,6"`)
+** an asterisk `"*"` (indicating all partitions)
+|===
+
+=== Resume source partitions
+[cols="h,d"]
+|===
+|URL
+|`POST datastream/:datastreamName?action=resumeSourcePartitions`
+
+|URL Params
+a|
+*Required*  
+
+`datastreamName=[string]`
+
+Constraints::  
+- Datastream must exist
+- Datastream state must be `READY`
+- Datastream must not be part of any datastream group
+- Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
+
+|Request Body
+a|   
+Description:: 
+Content-Type:: `application/json`
+Definition::
+[source,json]
+----
+{
+  "sourcePartitions" : {
+    "key1": "value1",
+    "key2": "value2"
+  }
+}
+----
+Notes::
+* Keys and values under `sourcePartitions` 
++
+are expected to be of type `string`
+* Key should be datastream source names
+* Value can either be:
+** a comma-separated list of partitions (e.g. `"0,4,6"`)
+** an asterisk `"*"` (indicating all partitions)
 |===
