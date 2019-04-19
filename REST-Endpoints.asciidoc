@@ -1,6 +1,11 @@
 :sectnums:
 
 === Datastream Management Service (DMS)
+The definitive reference of this endpoints is:
+
+- https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/datastream/DatastreamRestClient.java[`com.linkedin.datastream.DatastreamRestClient`]
+- https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamResources.java[`com.linkedin.datastream.server.dms.DatastreamResources`]
+
 This endpoint offers the following operations on `Datastreams`:
 
 ==== Get all datastreams
@@ -131,7 +136,7 @@ a|
 |URL
 |`PUT /datastream?ids=List(:datastreamName1,:datastreamName2,...)`
 
-|Query Params
+|URL Params
 a| 
 Constraints::  
 * At least one datastream has to be specified
@@ -156,7 +161,7 @@ is prohibited:
 
 * Updating any datastream is subject to the approval 
 +
-of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L76[disallowed] by default).
+of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L76[not enabled by default]).
 
 |Request Body
 a|   
@@ -202,4 +207,68 @@ a|
 
 Constraints::  
 - Datastream must exist
+|===
+
+==== Pause a datastream
+[cols="2"]
+|===
+|URL
+|`POST /datastream/:datastreamName?action=pause`
+
+|URL Params
+a|
+*Required*  
+
+`datastreamName=[string]`
+
+Constraints::  
+- Datastream must exist
+
+|Request Body
+a|   
+Description:: Flag indicating if the entire datastream group 
++
+(i.e. all datastreams with the same `system.taskPrefix`
++
+metadata property value) should be paused (optional)
+Content-Type:: `application/json`
+Example::
+[source,json]
+----
+{
+  "force" : "[boolean]"
+}
+----
+|===
+
+==== Resume a datastream
+[cols="2"]
+|===
+|URL
+|`POST /datastream/:datastreamName?action=resume`
+
+|URL Params
+a|
+*Required*  
+
+`datastreamName=[string]`
+
+Constraints::  
+- Datastream must exist
+
+|Request Body
+a|   
+Description:: Flag indicating if the entire datastream group
++
+(i.e. all datastreams with the same `system.taskPrefix`
++
+metadata property value) should be resumed (optional)
+Content-Type:: `application/json`
+Example::
+[source,json]
+----
+{
+  "force" : "[boolean]"
+}
+----
 |===
