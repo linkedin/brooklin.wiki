@@ -9,25 +9,38 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
 
 ## Instructions
 
-### 1. Set up Kafka in your machine
+### 1. Set up 2 independent Kafka servers
 1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
    ```bash
    tar -xzf kafka_2.12-2.2.0.tgz
    cd kafka_2.12-2.2.0
    ```
-2. Start a ZooKeeper server
+
+2. Create 2 different `server.properties` files for the 2 different Kafka servers you want to set up.
    ```bash
-   bin/zookeeper-server-start.sh config/zookeeper.properties
+   # You can use the copy command on Windows instead
+   cp config/server.properties config/server-src.properties
+   cp config/server.properties config/server-dest.properties
    ```
-3. Start a Kafka server
+
+3. Edit these 2 config files to specify different values for the `log.dirs`, `zookeeper.connect`, and `listeners`. You can do that manually or use the commands below.
    ```bash
-   bin/kafka-server-start.sh config/server.properties
+   sed -ie 's/\/tmp\/kafka-logs/\/tmp\/kafka-logs\/src/; s/localhost:2181/localhost:2181\/src/' config/server-src.properties 
+   echo listeners=PLAINTEXT://:9092 >> config/server-src.properties
+
+   sed -ie 's/\/tmp\/kafka-logs/\/tmp\/kafka-logs\/dest/; s/localhost:2181/localhost:2181\/dest/' config/server-dest.properties
+   echo listeners=PLAINTEXT://:9093 >> config/server-dest.properties
    ```
-4. Create a kafka topic 'test'
+
+3. Start a ZooKeeper server
+   ```bash
+   bin/zookeeper-server-start.sh config/zookeeper.properties &
    ```
-   bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic test
+4. Start 2 Kafka servers (we'll call them `source` and `destination`)
+   ```bash
+   bin/kafka-server-start.sh config/server-src.properties &
+   bin/kafka-server-start.sh config/server-dest.properties &
    ```
-5. repeat the above steps to set up the Kafka in source machine
 
 ### 2. Set up Brooklin
 1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/) to a convenient location on your computer.
@@ -40,14 +53,13 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     ```bash
     bin/brooklin-server-start.sh config/server.properties
     ```
+
 ### 3. Create a Datastream
 1. Create a datastream to stream the contents of any file of your choice to Kafka.  
     ```bash
     # Replace NOTICE below with a file path of your choice or leave it as 
     # is if you would like to use the NOTICE file as an example text file
       bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA}:9092/test -c kafka -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
-
-
     ```
 
     Here are the options we used to create this datastream:
