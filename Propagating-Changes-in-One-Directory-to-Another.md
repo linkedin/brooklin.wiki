@@ -20,7 +20,7 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
 
 3. Start a ZooKeeper server
    ```bash
-   bin/zkServer.sh start conf/zoo_sample.cfg
+   bin/zkServer.sh start conf/zoo_sample.cfg &
    ```
 
 ### 2. Set up Brooklin
@@ -32,7 +32,7 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/dir-sync-example.properties
+    bin/brooklin-server-start.sh config/dir-sync-example.properties &
     ```
 ### 3. Create a Datastream
 1. Create a datastream to sync changes made in a source directory to a destination directory.  
