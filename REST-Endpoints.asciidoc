@@ -141,6 +141,29 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Connectors loaded in Brooklin instance
 |===
 
+=== ServerComponentHealth
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ServerComponentHealth.pdsc[`com.linkedin.datastream.diagnostics.ServerComponentHealth`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|succeeded 
+|boolean
+|A flag indicating whether health query succeeded
+
+|status 
+|string
+|Brooklin server component status
+
+|instanceName
+|string
+|Hostname of Brooklin instance that handled the request
+
+|errorMessages
+|string
+|Error messages encountered
+|===
+
 === ConnectorHealth
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ConnectorHealth.pdsc[`com.linkedin.datastream.diagnostics.ConnectorHealth`]
 [cols="m,m,d"]
@@ -232,7 +255,7 @@ Reference source files:
 |Response
 a|
 Schema:: <<Datastream>>
-Content-Type:: application/json
+Content-Type:: `application/json`
 |===
 
 ==== Get all datastreams
@@ -243,7 +266,7 @@ Content-Type:: application/json
 |Response
 a|
 Schema:: Array of <<Datastream,Datastreams>>
-Content-Type:: application/json
+Content-Type:: `application/json`
 |===
 
 ==== Create a datastream
@@ -254,7 +277,6 @@ Content-Type:: application/json
 
 |Request Body
 a|   
-Description:: Datastream metadata
 Content-Type:: `application/json`
 Schema:: <<Datastream>>
 Required Fields::
@@ -307,25 +329,18 @@ of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datast
 
 |Request Body
 a|   
-Description:: Map of datastream name to <<Datastream>>
 Content-Type:: `application/json`
 Schema::
+Map of datastream name to <<Datastream>>
+
+as the value of a literal `entities` key
 [source,json]
 ----
 {
   "entities": {
-    "datastreamName1": {
-
-    },
-    "datastreamName2": {
-
-    }
   }
 }
 ----
-Note::
-Datastream names should have values 
-
 
 |Success Response
 m|200 OK
@@ -366,12 +381,14 @@ Constraints::
 - Datastream must exist
 
 |Request Body
-a|   
+a|
+*Optional*
+
 Description:: Flag indicating if the entire datastream group 
 +
 (i.e. all datastreams with the same `system.taskPrefix`
 +
-metadata property value) should be paused (optional)
+metadata property value) should be paused
 Content-Type:: `application/json`
 Schema::
 [source,json]
@@ -402,11 +419,13 @@ Constraints::
 
 |Request Body
 a|   
+*Optional*
+
 Description:: Flag indicating if the entire datastream group
 +
 (i.e. all datastreams with the same `system.taskPrefix`
 +
-metadata property value) should be resumed (optional)
+metadata property value) should be resumed
 Content-Type:: `application/json`
 Schema::
 [source,json]
@@ -439,10 +458,17 @@ Constraints::
 - Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
 
 |Request Body
-a|   
-Description:: 
+a|    
 Content-Type:: `application/json`
 Schema::
+* Keys and values under `sourcePartitions` 
++
+are expected to be of type `string`
+* Key should be datastream source names
+* Value can either be:
+** a comma-separated list of partitions (e.g. `"0,4,6"`)
+** an asterisk `"*"` (indicating all partitions)
+
 [source,json]
 ----
 {
@@ -452,14 +478,6 @@ Schema::
   }
 }
 ----
-Notes::
-* Keys and values under `sourcePartitions` 
-+
-are expected to be of type `string`
-* Key should be datastream source names
-* Value can either be:
-** a comma-separated list of partitions (e.g. `"0,4,6"`)
-** an asterisk `"*"` (indicating all partitions)
 
 |Success Response
 m|200 OK
@@ -485,9 +503,16 @@ Constraints::
 
 |Request Body
 a|   
-Description:: 
 Content-Type:: `application/json`
 Schema::
+* Keys and values under `sourcePartitions` 
++
+are expected to be of type `string`
+* Key should be datastream source names
+* Value can either be:
+** a comma-separated list of partitions (e.g. `"0,4,6"`)
+** an asterisk `"*"` (indicating all partitions)
+
 [source,json]
 ----
 {
@@ -497,23 +522,15 @@ Schema::
   }
 }
 ----
-Notes::
-* Keys and values under `sourcePartitions` 
-+
-are expected to be of type `string`
-* Key should be datastream source names
-* Value can either be:
-** a comma-separated list of partitions (e.g. `"0,4,6"`)
-** an asterisk `"*"` (indicating all partitions)
 
 |Success Response
 m|200 OK
 |===
 
-=== Health Monitoring Endpoint
+=== Health
 Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`]
 
-==== Get status
+==== Get server health
 [cols="h,d"]
 |===
 |URL
@@ -521,8 +538,47 @@ Reference source file: https://github.com/linkedin/brooklin/blob/master/datastre
 
 |Response
 a|
-Description:: <<Datastream Data Model,Datastream metadata>>
-Content-Type:: application/json
+Content-Type:: `application/json`
+Schema:: <<ServerHealth>>
 |=== 
 
-==== Get all status
+=== Diagnostics
+Reference source files:
+
+- https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerComponentHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerComponentHealthResources`]
+- https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/diagnostics/ServerComponentHealthRestClient.java[`com.linkedin.diagnostics.ServerComponentHealthRestClient.java`]
+
+==== Get server component health
+This API queries a single Brooklin instance for the health status of any sever component.
+[cols="h,d"]
+|===
+|URL
+|`GET /diag?q=stat&type=:componentType&scope=:componentScope&content=:componentInput/`
+
+|URL Params
+a|
+*Required*
+
+- `componentType=[string]`
+- `componentScope=[string]`
+
+*Optional*
+
+- `componentInput=[string]`
+
+*Notes*
+
+- Only currently supported `componentType` is: `"connector"`
+- `componentScope` should be set to Connector name
+- `componentInput` is passed to the Connector in question.
++
+It can be utilized to pass connector-specific queries or filters.
+- The Connector in question must implement https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/DiagnosticsAware.java[`com.linkedin.datastream.common.DiagnosticsAware`] 
++
+to be able to respond to such queries
+
+|Response
+a|
+Content-Type:: `application/json`
+Schema:: Array of <<ServerComponentHealth>>
+|=== 
