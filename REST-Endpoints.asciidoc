@@ -33,8 +33,8 @@ a|
 +
 https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames[`brooklin.server.transportProviderNames`]
 
-|DatastreamStatus
-|string (enum)
+|Status
+|DatastreamStatus (enum)
 a|
 * Datastream status
 * Can be one of 
@@ -193,12 +193,10 @@ a|
 
 == Endpoints
 === Datastream Management Service (DMS)
-The definitive reference of this endpoints is:
+Reference source files:
 
 - https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/datastream/DatastreamRestClient.java[`com.linkedin.datastream.DatastreamRestClient`]
 - https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamResources.java[`com.linkedin.datastream.server.dms.DatastreamResources`]
-
-This endpoint offers the following operations on `Datastreams`:
 
 ==== Get a datastream
 [cols="h,d"]
@@ -214,7 +212,7 @@ This endpoint offers the following operations on `Datastreams`:
 
 |Response
 a|
-Description:: <<Datastream Data Model,Datastream metadata>>
+Schema:: <<Datastream>>
 Content-Type:: application/json
 |===
 
@@ -225,7 +223,7 @@ Content-Type:: application/json
 |`GET /datastream/`
 |Response
 a|
-Description:: List of <<Datastream Data Model,datastream metadata>>
+Schema:: Array of <<Datastream,Datastreams>>
 Content-Type:: application/json
 |===
 
@@ -239,29 +237,7 @@ Content-Type:: application/json
 a|   
 Description:: Datastream metadata
 Content-Type:: `application/json`
-Definition::
-[source,json]
-----
-{
-  "name" : "[string]",
-  "connectorName" : "[string]",
-  "source": {
-    "connectionString" : "[string]",
-    "partitions": "[int]"
-  },
-  "destination": {
-    "connectionString": "[string]",
-    "partitions": "[int]",
-    "keySerDe": "[string]",
-    "payloadSerDe": "[string]",
-    "envelopeSerDe": "[string]"
-  },
-  "metadata": {
-    "owner": "[string]",
-    "system.taskPrefix": "[string]"
-  }
-}
-----
+Schema:: <<Datastream>>
 Required Fields::
 - `name`
 - `connectorName`
@@ -303,8 +279,8 @@ is prohibited:
 
  ** `connectorName`
  ** `transportProviderName`
- ** Destination
- ** Status
+ ** `destination`
+ ** `Status`
 
 * Updating any datastream is subject to the approval 
 +
@@ -312,32 +288,25 @@ of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datast
 
 |Request Body
 a|   
-Description:: List of datastream metadata
+Description:: Map of datastream name to <<Datastream>>
 Content-Type:: `application/json`
-Definition::
+Schema::
 [source,json]
 ----
 {
   "entities": {
     "datastreamName1": {
-      "key1": "value1",
-      "key2": "value2"
+
     },
     "datastreamName2": {
-      "key1": "value1",
-      "key2": "value2"
+
     }
   }
 }
 ----
 Note::
-Keys and values specified in the request body
-+
-under `entities.datastreamName1`, 
-+
-`entities.datastreamName2` ... etc., have the same 
-+ 
-Datastream schema specified in https://github.com/linkedin/brooklin/wiki/rest-endpoints#13-create-a-datastream[Create a Datastream].
+Datastream names should have values 
+
 
 |Success Response
 m|200 OK
@@ -385,7 +354,7 @@ Description:: Flag indicating if the entire datastream group
 +
 metadata property value) should be paused (optional)
 Content-Type:: `application/json`
-Definition::
+Schema::
 [source,json]
 ----
 {
@@ -420,7 +389,7 @@ Description:: Flag indicating if the entire datastream group
 +
 metadata property value) should be resumed (optional)
 Content-Type:: `application/json`
-Definition::
+Schema::
 [source,json]
 ----
 {
@@ -446,7 +415,7 @@ a|
 
 Constraints::  
 - Datastream must exist
-- `DatastreamStatus` must be `READY`
+- Datastream `Status` must be `READY`
 - Datastream must not be part of any datastream group
 - Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
 
@@ -454,7 +423,7 @@ Constraints::
 a|   
 Description:: 
 Content-Type:: `application/json`
-Definition::
+Schema::
 [source,json]
 ----
 {
@@ -491,7 +460,7 @@ a|
 
 Constraints::  
 - Datastream must exist
-- `DatastreamStatus` must be `READY`
+- Datastream `Status` must be `READY`
 - Datastream must not be part of any datastream group
 - Datastream Connector must https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java#L87[support this type of update]
 
@@ -499,7 +468,7 @@ Constraints::
 a|   
 Description:: 
 Content-Type:: `application/json`
-Definition::
+Schema::
 [source,json]
 ----
 {
@@ -523,9 +492,7 @@ m|200 OK
 |===
 
 === Health Monitoring Endpoint
-The definitive reference of this endpoints is https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`].
-
-This endpoints offers the following operations:
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`]
 
 ==== Get status
 [cols="h,d"]
