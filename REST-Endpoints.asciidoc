@@ -138,7 +138,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 
 |connectors
 |array of <<ConnectorHealth>>
-|Connectors loaded in Brooklin instance
+|Connectors loaded in the Brooklin instance
 |===
 
 === ServerComponentHealth
@@ -149,7 +149,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 
 |succeeded 
 |boolean
-|A flag indicating whether health query succeeded
+|A flag indicating whether the health query succeeded
 
 |status 
 |string
@@ -157,11 +157,11 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 
 |instanceName
 |string
-|Hostname of Brooklin instance that handled the request
+|Hostname of the Brooklin instance that handled the request
 
 |errorMessages
 |string
-|Error messages encountered
+|Error messages encountered (if any)
 |===
 
 === ConnectorHealth
@@ -191,7 +191,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 
 |name 
 |string
-|Task name
+|Datastream task name
 
 |datastreams 
 |string
@@ -332,7 +332,7 @@ a|
 Content-Type:: `application/json`
 Schema::
 Map of datastream name to <<Datastream>>
-
++
 as the value of a literal `entities` key
 [source,json]
 ----
@@ -384,7 +384,9 @@ Constraints::
 a|
 *Optional*
 
-Description:: Flag indicating if the entire datastream group 
+`force`
+
+Description:: A flag indicating whether the entire datastream group 
 +
 (i.e. all datastreams with the same `system.taskPrefix`
 +
@@ -421,7 +423,9 @@ Constraints::
 a|   
 *Optional*
 
-Description:: Flag indicating if the entire datastream group
+`force`
+
+Description:: A flag indicating whether the entire datastream group 
 +
 (i.e. all datastreams with the same `system.taskPrefix`
 +
