@@ -17,11 +17,11 @@ In this use case, we create Brooklin datastreams to publish text file contents t
    ```
 2. Start a ZooKeeper server
    ```bash
-   bin/zookeeper-server-start.sh config/zookeeper.properties
+   bin/zookeeper-server-start.sh config/zookeeper.properties &
    ```
 3. Start a Kafka server
    ```bash
-   bin/kafka-server-start.sh config/server.properties
+   bin/kafka-server-start.sh config/server.properties &
    ```
 
 ### 2. Set up Brooklin
@@ -33,7 +33,7 @@ In this use case, we create Brooklin datastreams to publish text file contents t
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/server.properties
+    bin/brooklin-server-start.sh config/server.properties &
     ```
 ### 3. Create a Datastream
 1. Create a datastream to stream the contents of any file of your choice to Kafka.  
