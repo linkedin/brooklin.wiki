@@ -103,9 +103,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
    - For the datastream metadata (`-m`) option
      - Specifying an `owner` is mandatory 
-     - Setting `system.reuseExistingDestination` to `false` keeps Brooklin 
-     
-       from reusing an existing Kafka topic (if any) in the destination Kafka server
+     - Setting `system.reuseExistingDestination` to `false` keeps Brooklin from reusing an existing Kafka topic (if any) in the destination Kafka server
 
    > Check the [`KafkaMirrorConnector`](https://github.com/linkedin/brooklin/wiki/kafka-mirrormaker-connector) wiki page to learn more about its various configuration options.
 
