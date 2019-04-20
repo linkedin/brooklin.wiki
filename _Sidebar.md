@@ -3,6 +3,7 @@
 - [[Brooklin Configuration | brooklin-configuration]]
 - [[Example Use Cases | example-use-cases]]
   - [[Mirroring Kafka Clusters | mirroring-kafka-clusters]]
+  - [[Streaming Changes from MySQL (Under Development)]]
 - [[Developer Guide | developer-guide]]
 - Documentation
   - [[REST Endpoints | rest-endpoints]]
