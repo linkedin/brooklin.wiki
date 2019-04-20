@@ -6,24 +6,24 @@
 
 ## Config Properties
 
-#### `brooklin.server.connector.<connectorName>.factoryClassName` <sup>[Required]</sup>
+#### `brooklin.server.connector.<connectorName>.factoryClassName` <sup>(Required)</sup>
   - Fully-qualified `Connector` factory class name
   - Factory class must implement the [`ConnectorFactory`](https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/ConnectorFactory.java) interface.
   - `<connectorName>` must match one of the names specified in [`brooklin.server.connectorNames`](#brooklinserverconnectornames)
   - One such property is required for every `Connector` name specified in [`brooklin.server.connectorNames`](#brooklinserverconnectornames)
   - Please refer to individual `Connector` wiki pages for specific config properties
 
-#### `brooklin.server.connectorNames` <sup>[Required]</sup>
+#### `brooklin.server.connectorNames` <sup>(Required)</sup>
   - A comma-separated list of `Connector` names 
   - `Connector` names can be arbitrary strings
   - `Connector` names are used to identify them in configuration options and `Datastream` operations 
   - At least one `Connector` name must be provided
 
-#### `brooklin.server.coordinator.cluster` <sup>[Required]</sup>
+#### `brooklin.server.coordinator.cluster` <sup>(Required)</sup>
   - Brooklin cluster name                     
   - Also the name of the top-level znode for a Brooklin cluster in ZooKeeper
 
-#### `brooklin.server.coordinator.zkAddress` <sup>[Required]</sup>
+#### `brooklin.server.coordinator.zkAddress` <sup>(Required)</sup>
   - ZooKeeper URL                             
   - Address of ZooKeeper instance to use for maintaining metadata about `Coordinators`, `Datastreams`, and `DatastreamTasks`
 
@@ -56,14 +56,14 @@
   - `SerDe` names can be arbitrary strings
   - `SerDe` names are used to identify them in configuration options and `Datastream` operations 
 
-#### `brooklin.server.transportProvider.<transportProviderName>.factoryClassName` <sup>[Required]</sup>
+#### `brooklin.server.transportProvider.<transportProviderName>.factoryClassName` <sup>(Required)</sup>
   - Fully-qualified `TransportProvider` factory class name
   - Factory class must implement the [`TransportProviderAdminFactory`](https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProviderAdminFactory.java) interface
   - `<transportProviderName>` must match one of the names specified in [`brooklin.server.transportProviderNames`](#brooklinservertransportprovidernames)
   - One such property is required for every `Connector` name specified in [`brooklin.server.transportProviderNames`](#brooklinservertransportprovidernames)
   - Please refer to individual `TransportProvider` wiki pages for specific config properties
 
-#### `brooklin.server.transportProviderNames` <sup>[Required]</sup>
+#### `brooklin.server.transportProviderNames` <sup>(Required)</sup>
   - A comma-separated list of `TransportProvider` names
   - `TransportProvider` names can be arbitrary strings
   - `TransportProvider` names are used to identify them in configuration options and `Datastream` operations 
