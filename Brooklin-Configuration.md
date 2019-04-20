@@ -2,7 +2,7 @@
 
  - The listing below documents all configuration properties of the Brooklin server application. However, it does not capture properties specific to certain `Connectors` or `TransportProviders`. These can be found on the individual wiki pages of the respective modules.
 
-- These properties are typically provided to Brooklin through a [Java properties](https://docs.oracle.com/javase/7/docs/api/java/util/Properties.html#load(java.io.Reader)) file. An example is located at https://github.com/linkedin/brooklin/blob/master/config/server.properties.
+- These properties are typically provided to Brooklin through a [Java properties](https://docs.oracle.com/javase/7/docs/api/java/util/Properties.html#load(java.io.Reader)) file. An example is located at https://github.com/linkedin/brooklin/blob/master/config/server.properties
 
 ## Config Properties
 
