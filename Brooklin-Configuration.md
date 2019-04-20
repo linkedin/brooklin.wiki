@@ -37,7 +37,7 @@
 
 #### `brooklin.server.diag.port`
   - Datastream Management Service (DMS) health-monitoring REST endpoint port
-  - Default is `brooklin.server.httpPort`
+  - Default is [`brooklin.server.httpPort`](#brooklinserverhttpport)
 
 #### `brooklin.server.httpPort`
   - Datastream Management Service (DMS) port        
