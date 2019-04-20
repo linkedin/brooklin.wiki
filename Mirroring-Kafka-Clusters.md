@@ -90,7 +90,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     -o CREATE                                         The operation is datastream creation
     -u http://localhost:32311/                        Datstream Management Service URI
     -n first-file-datastream                          Datastream name
-    -s kafka://localhost:9092/.+-topic$               Datastream source URI
+    -s kafka://localhost:9092/^(first|second)-topic   Datastream source URI
     -c kafkaConnector                                 Connector name ("kafkaConnector" refers to KafkaMirrorConnector)
     -t kafkaTransportProvider                         Transport provider name ("kafkaTransportProvider" refers to KafkaTransportProvider)
     -m '{"owner":"test-user",
