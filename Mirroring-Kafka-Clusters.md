@@ -9,7 +9,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 ## Instructions
 
-### 1. Set up Two independent Kafka servers
+### 1. Set up Two Independent Kafka Servers
 1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
    ```bash
    tar -xzf kafka_2.12-2.2.0.tgz
@@ -42,7 +42,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    bin/kafka-server-start.sh config/server-dest.properties > /dev/null &
    ```
 
-### 2. Create Kafka topics in the Source Server
+### 2. Create Kafka Topics in the Source Server
 1. Create three topics in the source Kafka server
    ```bash
    bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 
@@ -147,7 +147,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1. You should see the message as it got mirrored to the destination server.
 
 
-### 6. Pause and resume
+### 6. Pause and Resume
 - You can stop mirroring temporarily by pausing the datasteam
   ```bash
   bin/brooklin-rest-client.sh -o PAUSE -u http://localhost:32311/ -n first-mirroring-stream
