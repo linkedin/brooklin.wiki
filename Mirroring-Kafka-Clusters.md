@@ -1,5 +1,5 @@
 ## Overview
-In this use case, we set up two independent Kafka brokers locally, and use Brooklin to create datastreams that mirror data between them.  
+In this use case, we set up two independent Kafka brokers locally, and use Brooklin to create a datastream that mirrors data from one of them to the other.  
 
 ## Use Case Summary
 - Source: Kafka
