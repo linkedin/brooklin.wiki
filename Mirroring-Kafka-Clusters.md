@@ -80,7 +80,6 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 1. Create a datastream to mirror only the first two Kafka topics you created, `first-topic` and `second-topic`, from the source to the destination Kafka server.
 
     > Notice how we use a regex (`-s` option in the command below) to select the topics we are interested in,
-    >
     > i.e. any topic whose name ends with `"-topic"`, which excludes `third_topic`.
 
     ```bash
