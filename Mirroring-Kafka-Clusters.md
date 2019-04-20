@@ -119,19 +119,19 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    ```
 
 ### 4. Verify Topic Mirroring
-1. Verify that only `first-topic` and `second-topic` were created in the destination Kafka server by running
+1. Verify that only `first-topic` and `second-topic` were created in the destination Kafka server by running:
    ```bash
    bin/kafka-topics.sh --bootstrap-server localhost:9093 --list
    ```
 
-2. Verify the created topics have the right contents by running
+2. Verify the created topics have the right contents by running:
    ```bash
    bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic first-topic
 
    bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic second-topic
    ```
 
-### 5. See Mirroing in Action!
+### 5. See Mirroring in Action!
 
 1. Use the Kafka console consumer to read from the Kafka topic, `first-topic`, that Brooklin created in the destination server.
    ```bash
