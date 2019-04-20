@@ -46,9 +46,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 1. Create three topics in the source Kafka server
    ```bash
    bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 
-
    bin/kafka-topics.sh --topic second-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1  
-
    bin/kafka-topics.sh --topic third-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1
    ```
 
@@ -57,9 +55,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    # We use the LICENSE and NOTICE files packaged in the Kafka tarball
 
     cat LICENSE | bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9092
-
     cat NOTICE | bin/kafka-console-producer.sh --topic second-topic --broker-list localhost:9092
-
     cat NOTICE | bin/kafka-console-producer.sh --topic third-topic --broker-list localhost:9092 
    ```
 
@@ -127,21 +123,21 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 2. Verify the created topics have the right contents by running:
    ```bash
-   bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic first-topic
+   bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9093 --from-beginning
 
-   bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic second-topic
+   bin/kafka-console-consumer.sh --topic second-topic --bootstrap-server localhost:9093 --from-beginning
    ```
 
 ### 5. See Mirroring in Action!
 
 1. Use the Kafka console consumer to read from the Kafka topic, `first-topic`, that Brooklin created in the destination server.
    ```bash
-   bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic first-topic
+   bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9093 --from-beginning
    ```
 
 2. Open another terminal window, and launch the Kafka console producer configuring it to write to `first-topic` in the source server. 
    ```bash
-   bin/kafka-console-producer.sh --broker-list localhost:9092 --topic first-topic
+   bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9092 
    ```
 
 3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1. You should see the message as it got mirrored to the destination server.
@@ -150,12 +146,12 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### 6. Pause and Resume
 - You can stop mirroring temporarily by pausing the datasteam
   ```bash
-  bin/brooklin-rest-client.sh -o PAUSE -u http://localhost:32311/ -n first-mirroring-stream
+  bin/brooklin-rest-client.sh -o PAUSE -n first-mirroring-stream -u http://localhost:32311/ 
   ```
 
 - Similarly, you can re-enable mirroring by resuming the datastream
   ```bash
-  bin/brooklin-rest-client.sh -o RESUME -u http://localhost:32311/ -n first-mirroring-stream
+  bin/brooklin-rest-client.sh -o RESUME -n first-mirroring-stream -u http://localhost:32311/ 
   ```
 
 ### 7. Stop Brooklin, Kafka, and ZooKeeper
