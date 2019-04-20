@@ -1,5 +1,5 @@
 ## Overview
-In this use case, we set up two independent Kafka brokers locally, and use Brooklin to mirror data between them.  
+In this use case, we set up two independent Kafka brokers locally, and use Brooklin to selectively mirror a subset of topics between them.  
 
 ## Use Case Summary
 - Source: Kafka
