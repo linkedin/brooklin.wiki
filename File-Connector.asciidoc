@@ -1,3 +1,9 @@
+= Contents
+:toc: macro
+:toc-title:
+
+toc::[]
+
 == Overview
 - `FileConnector` is intended for consuming text files from the file system
 - A demo that uses `FileConnector` is available in https://github.com/linkedin/brooklin/wiki/Streaming-Text-Files-to-Kafka[Streaming Text Files to Kafka].
