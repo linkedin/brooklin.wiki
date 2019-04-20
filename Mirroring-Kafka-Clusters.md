@@ -43,7 +43,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    ```
 
 ### 2. Create Kafka topics in the Source Server
-1. Create a few topics in the source Kafka server
+1. Create three topics in the source Kafka server
    > Notice how the third topic is given a slightly different name (underscore instead of dash)
    ```bash
    bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic first-topic
@@ -73,7 +73,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/server.properties > /dev/null &
+    bin/brooklin-server-start.sh config/server.properties > /dev/null 2>&1 &
     ```
 
 ### 3. Create a Datastream
