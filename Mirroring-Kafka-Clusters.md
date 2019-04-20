@@ -9,20 +9,20 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 ## Instructions
 
-### 1. Set up 2 independent Kafka servers
+### 1. Set up Two independent Kafka servers
 1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
    ```bash
    tar -xzf kafka_2.12-2.2.0.tgz
    cd kafka_2.12-2.2.0
    ```
 
-2. Create 2 different `server.properties` files for the 2 different Kafka servers.
+2. Create two different `server.properties` files for the two different Kafka servers.
    ```bash
    cp config/server.properties config/server-src.properties
    cp config/server.properties config/server-dest.properties
    ```
 
-3. Edit these 2 config files to specify different values for the `log.dirs`, `zookeeper.connect`, and `listeners` config properties. You can do this manually or use the commands below.
+3. Edit these two config files to specify different values for the `log.dirs`, `zookeeper.connect`, and `listeners` config properties. You can do this manually or use the commands below.
    ```bash
    sed -ie 's/\/tmp\/kafka-logs/\/tmp\/kafka-logs\/src/; s/localhost:2181/localhost:2181\/src/' config/server-src.properties 
    echo listeners=PLAINTEXT://:9092 >> config/server-src.properties
@@ -36,7 +36,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    bin/zookeeper-server-start.sh config/zookeeper.properties > /dev/null & 
    ```
 
-4. Start 2 Kafka servers (we'll call them `source` and `destination`)
+4. Start two Kafka servers (we'll call them `source` and `destination`)
    ```bash
    bin/kafka-server-start.sh config/server-src.properties > /dev/null  &
    bin/kafka-server-start.sh config/server-dest.properties > /dev/null &
