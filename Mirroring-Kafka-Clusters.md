@@ -1,5 +1,5 @@
 ## Overview
-In this use case, we use Brooklin to create a datastream to mirror data between two Kafka servers. We will setup a  pipeline which remotely consumes from the Kafka source and locally produce to the Kafka server in your machine.
+In this use case, we set up two independent Kafka brokers locally, and use Brooklin to create datastreams that mirror data between them.  
 
 ## Use Case Summary
 - Source: Kafka
@@ -16,14 +16,13 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
    cd kafka_2.12-2.2.0
    ```
 
-2. Create 2 different `server.properties` files for the 2 different Kafka servers you want to set up.
+2. Create 2 different `server.properties` files for the 2 different Kafka servers.
    ```bash
-   # You can use the copy command on Windows instead
    cp config/server.properties config/server-src.properties
    cp config/server.properties config/server-dest.properties
    ```
 
-3. Edit these 2 config files to specify different values for the `log.dirs`, `zookeeper.connect`, and `listeners`. You can do that manually or use the commands below.
+3. Edit these 2 config files to specify different values for the `log.dirs`, `zookeeper.connect`, and `listeners` config properties. You can do that manually or use the commands below.
    ```bash
    sed -ie 's/\/tmp\/kafka-logs/\/tmp\/kafka-logs\/src/; s/localhost:2181/localhost:2181\/src/' config/server-src.properties 
    echo listeners=PLAINTEXT://:9092 >> config/server-src.properties
@@ -34,16 +33,37 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
 
 3. Start a ZooKeeper server
    ```bash
-   bin/zookeeper-server-start.sh config/zookeeper.properties &
+   bin/zookeeper-server-start.sh config/zookeeper.properties > /dev/null & 
    ```
+
 4. Start 2 Kafka servers (we'll call them `source` and `destination`)
    ```bash
-   bin/kafka-server-start.sh config/server-src.properties &
-   bin/kafka-server-start.sh config/server-dest.properties &
+   bin/kafka-server-start.sh config/server-src.properties > /dev/null  &
+   bin/kafka-server-start.sh config/server-dest.properties > /dev/null &
+   ```
+
+### 2. Create Kafka topics in the Source Server
+1. Create a few topics in the source Kafka server
+   > Notice how the third topic name is slightly different (underscore instead of dash)
+   ```bash
+   bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic first-topic
+
+   bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic second-topic 
+
+   bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic third_topic
+   ```
+
+2. Populate the topics we created with some data
+   ```bash
+   # We use the LICENSE and NOTICE files packaged in the Kafka tarball
+
+    cat LICENSE | bin/kafka-console-producer.sh --broker-list localhost:9092 --topic first-topic
+
+    cat NOTICE | bin/kafka-console-producer.sh --broker-list localhost:9092 --topic second-topic
    ```
 
 ### 2. Set up Brooklin
-1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/) to a convenient location on your computer.
+1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/)
 2. Untar the Brooklin tarball
     ```bash
     tar -xzf brooklin-1.0.0.tgz
@@ -51,30 +71,37 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/server.properties
+    bin/brooklin-server-start.sh config/server.properties > /dev/null &
     ```
 
 ### 3. Create a Datastream
-1. Create a datastream to stream the contents of any file of your choice to Kafka.  
+1. Create a datastream to mirror the two Kafka topics you created from the source to the destination Kafka server.
+
+    > Notice how we use a regex (`-s` option in the command below) to select the topics we are interested in.
+
     ```bash
-    # Replace NOTICE below with a file path of your choice or leave it as 
-    # is if you would like to use the NOTICE file as an example text file
-      bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-BMM-stream -s kafka://${SOURCE_KAFKA}:9092/test -c kafka -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s kafka://localhost:9092/.+topic$ -c kafka -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
     ```
 
     Here are the options we used to create this datastream:
     ```
-    -o CREATE                                       The operation is datastream creation
-    -u http://localhost:32311/                      Datstream Management Service URI
-    -n first-file-datastream                        Datastream name
-    -s kafka://${SOURCE_KAFKA}:9092/test            Datastream source URI
-    -c kafka                                        Connector name ("kafka" refers to KafkaMirrorConnector)
-    -t kafka                                        Transport provider name ("kafka" refers to KafkaTransportProvider)
-    -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' Datastream metadata
+    -o CREATE                                         The operation is datastream creation
+    -u http://localhost:32311/                        Datstream Management Service URI
+    -n first-file-datastream                          Datastream name
+    -s kafka://localhost:9092/.+topic$                Datastream source URI
+    -c kafkaConnector                                 Connector name ("kafkaConnector" refers to KafkaMirrorConnector)
+    -t kafkaTransportProvider                         Transport provider name ("kafkaTransportProvider" refers to KafkaTransportProvider)
+    -m '{"owner":"test-user",
+         "system.reuseExistingDestination": "false"}' Datastream metadata
     ```
-   For source, it's required to have URI started with kafka:// or kafkassl://. The topic name or regex should be put in the URI, too. The URI format is kafka://${SOURCE}:9092/${TOPIC_REGEX}   
 
-   For Datastream metadata, specifying the owner is mandatory. It's also required to specify system.reuseExistingDestination to be false in the case for Kafka mirroring so that datastream won't dedup the datastream based on the existing destination.
+   - For the datastream source (`-s`) option in this example, it is required to specify a URI that starts with `kafka://` or `kafkassl://`. 
+
+   - For the datastream metadata (`-m`) option
+     - Specifying an `owner` is mandatory 
+     - Setting `system.reuseExistingDestination` to `false` keeps Brooklin 
+     
+       from reusing an existing Kafka topic (if any) in the destination Kafka server
 
 2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
    ```bash
@@ -86,38 +113,50 @@ In this use case, we use Brooklin to create a datastream to mirror data between 
    curl -s "http://localhost:32311/health"
    ```
 
-### 4. Verify the data transfer to Kafka
-1. Verify a Kafka topic has been created in the dest machine(your local box), hook up the Kafka console consumer
-    ```bash    
-    cd <kafka-dir>  # Replace with Kafka directory
-    bin/kafka-topics.sh --list --bootstrap-server localhost:9092
-    bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
-    ```
-2. Open another terminal, verify a Kafka topic has been created in the source Kafka server, send some messages there.
-    ```bash
-    cd <kafka-dir>  # Replace with Kafka directory
-    bin/kafka-topics.sh --list --bootstrap-server ${SOURCE_KAFKA}:9092
-    bin/kafka-console-producer.sh --broker-list ${SOURCE_KAFKA}:9092 --topic test
-    ```
-    You should be able to see Kafka events popping up in the console consumer
+### 4. Verify Topic Mirroring
+1. Verify the two Kafka topics were created in the destination Kafka server by running
+   ```bash
+   bin/kafka-topics.sh --bootstrap-server localhost:9093 --list
+   ```
 
-### 5. Pause and resume
-You can pause the datasteam if want to stop mirroring temporarily
+2. Verify the created topics have the right contents by running
+   ```bash
+   bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic first-topic
+
+   bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic second-topic
+   ```
+
+
+### 5. See Mirroing in Action!
+
+1. Use the Kafka console consumer to read from the Kafka topic, `first-topic`, that Brooklin created in the destination server.
+```bash
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic first-topic
 ```
-bin/brooklin-rest-client.sh -o PAUSE -u http://localhost:32311/ -n first-BMM-stream
+
+2. Open another terminal window, and launch the Kafka console producer configuring it to write to `first-topic` in the source server. 
+```bash
+bin/kafka-console-producer.sh --broker-list localhost:9092 --topic first-topic
+```
+
+3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1.
+
+
+### 6. Pause and resume
+You can pause the datasteam if want to stop mirroring temporarily.
+```
+bin/brooklin-rest-client.sh -o PAUSE -u http://localhost:32311/ -n first-mirroring-stream
 ```
 Similar, you can resume a paused datastream
 ```
-bin/brooklin-rest-client.sh -o RESUME -u http://localhost:32311/ -n first-BMM-stream
+bin/brooklin-rest-client.sh -o RESUME -u http://localhost:32311/ -n first-mirroring-stream
 ```
-
-### 6. Subscribe multiple topics
-To subscribe multiple topics, you can replace the topic "test" with regex in the kafka source string. Ex: kafka://${SOURCE_KAFKA}:9092/^\(.*\). 
 
 ### 7. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
 # Replace <brooklin-dir> and <kafka-dir> with Brooklin and Kafka directories, respectively
+
 <brooklin-dir>/bin/brooklin-server-stop.sh
 <kafka-dir>/bin/kafka-server-stop.sh
 <kafka-dir>/bin/zookeeper-server-stop.sh
