@@ -1,11 +1,17 @@
+# Contents
+- [Overview](#overview)
+- [Instructions](#instructions)
+  - [Set up Two Independent Kafka Servers](#set-up-two-independent-kafka-servers)
+  - [Create Kafka Topics in the Source Server](#create-kafka-topics-in-the-source-server)
+  - [Set up Brooklin](#set-up-brooklin)
+  - [Create a Datastream](#create-a-datastream)
+  - [Verify Topic Mirroring](#verify-topic-mirroring)
+  - [See Mirroring in Action!](#see-mirroring-in-action)
+  - [Pause and Resume](#pause-and-resume)
+  - [Stop Brooklin, Kafka, and ZooKeeper](#stop-brooklin-kafka-and-zookeeper)
+
 ## Overview
 In this use case, we set up two independent Kafka brokers locally, and use Brooklin to selectively mirror a subset of topics between them.  
-
-## Use Case Summary
-- Source: Kafka
-- Destination: Kafka
-- Connector: [`KafkaMirrorMakerConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/KafkaMirrorMakerConnectorTask.java)
-- Transport Provider: [`KafkaTransportProvider`](https://github.com/linkedin/brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProvider.java)
 
 ## Instructions
 
