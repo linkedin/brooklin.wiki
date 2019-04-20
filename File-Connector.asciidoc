@@ -1,0 +1,73 @@
+== Overview
+- `FileConnector` is intended for consuming text files from the file system
+- A demo that uses `FileConnector` is available in https://github.com/linkedin/brooklin/wiki/Streaming-Text-Files-to-Kafka[Streaming Text Files to Kafka].
+
+== Summary
+[cols="h,d"]
+|===
+
+|Supports Datastream Updates
+|N
+
+|Checkpoint Type
+|Line Number
+
+|Diagnostics Aware
+|Y
+
+|Metrics Aware
+|N
+|===
+
+== Source Files
+
+. https://github.com/linkedin/brooklin/blob/master/datastream-file-connector/src/main/java/com/linkedin/datastream/connectors/file/FileConnector.java[com.linkedin.datastream.connectors.file.FileConnector]
+. https://github.com/linkedin/brooklin/blob/master/datastream-file-connector/src/main/java/com/linkedin/datastream/connectors/file/FileConnectorFactory.java[com.linkedin.datastream.connectors.file.FileConnectorFactory]
+. https://github.com/linkedin/brooklin/blob/master/datastream-file-connector/src/main/java/com/linkedin/datastream/connectors/file/FileProcessor.java[com.linkedin.datastream.connectors.file.FileProcessor]
+
+== Configuration
+
+- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>`
+- `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
+
+[cols="m,d,d"]
+|===
+|Property |Description |Default
+
+|maxExecProcessors
+|
+Number of threads in the thread 
+
+pool used for reading input files
+|5
+
+|numPartitions
+|Number of input file partitions
+|1
+|===
+
+== Diagnostics
+[cols="h,d"]
+|===
+
+|URL
+a|
+Single Brooklin instance
+
+- `GET /diag?q=status&type=connector&scope=:componentScope&content=:componentInput/`
+
+All Brooklin instances
+
+- `GET /diag?q=allStatus&type=connector&scope=:componentScope&content=:componentInput/`
+
+|URL Params
+a| 
+* `componentScope`
+** Connector name in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`]
+* `componentInput`
+** Only supported value is `"position"`
+** Reports the number of lines read so far
+|===
+
+== Metrics
+None
