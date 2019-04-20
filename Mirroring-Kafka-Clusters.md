@@ -44,24 +44,23 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 ### 2. Create Kafka topics in the Source Server
 1. Create three topics in the source Kafka server
-   > Notice how the third topic is given a slightly different name (underscore instead of dash)
    ```bash
-   bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic first-topic
+   bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 
 
-   bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic second-topic 
+   bin/kafka-topics.sh --topic second-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1  
 
-   bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 --topic third_topic
+   bin/kafka-topics.sh --topic third-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1
    ```
 
 2. Populate the topics you created with some data
    ```bash
    # We use the LICENSE and NOTICE files packaged in the Kafka tarball
 
-    cat LICENSE | bin/kafka-console-producer.sh --broker-list localhost:9092 --topic first-topic
+    cat LICENSE | bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9092
 
-    cat NOTICE | bin/kafka-console-producer.sh --broker-list localhost:9092 --topic second-topic
+    cat NOTICE | bin/kafka-console-producer.sh --topic second-topic --broker-list localhost:9092
 
-    cat NOTICE | bin/kafka-console-producer.sh --broker-list localhost:9092 --topic third_topic
+    cat NOTICE | bin/kafka-console-producer.sh --topic third-topic --broker-list localhost:9092 
    ```
 
 ### 2. Set up Brooklin
@@ -79,11 +78,11 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### 3. Create a Datastream
 1. Create a datastream to mirror only the first two Kafka topics you created, `first-topic` and `second-topic`, from the source to the destination Kafka server.
 
-    > Notice how we use a regex (`-s` option in the command below) to select the topics we are interested in,
-    > i.e. any topic whose name ends with `"-topic"`, which excludes `third_topic`.
+    > Notice how we use a regex (`-s` option in the command below) to select the topics we are interested in.
+    > The pattern we specify intentionally excludes `third-topic`.
 
     ```bash
-    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s kafka://localhost:9092/.+-topic$ -c kafka -t kafka -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s "kafka://localhost:9092/^(first|second)-topic" -c kafkaConnector -t kafkaTransportProvider -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
     ```
 
     Here are the options we used to create this datastream:
@@ -112,6 +111,8 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    ```bash
    bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
    ```
+
+   > Notice the `connectionString` values under `source` and `destination`
 
 3. Additionally, you can view some more information about the different `Datastreams` and `DatastreamTasks` by querying the health monitoring REST endpoint of the Datastream Management Service.
    ```bash
