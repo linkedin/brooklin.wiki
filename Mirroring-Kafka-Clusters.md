@@ -124,7 +124,6 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 2. Verify the created topics have the right contents by running:
    ```bash
    bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9093 --from-beginning
-
    bin/kafka-console-consumer.sh --topic second-topic --bootstrap-server localhost:9093 --from-beginning
    ```
 
