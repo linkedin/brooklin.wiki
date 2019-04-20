@@ -143,7 +143,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    bin/kafka-console-producer.sh --broker-list localhost:9092 --topic first-topic
    ```
 
-3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1.
+3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1. You should see the message as it got mirrored to the destination server.
 
 
 ### 6. Pause and resume
