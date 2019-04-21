@@ -1,0 +1,154 @@
+The configuration properties below are shared across all Kafka Connectors in Brooklin.
+
+[cols="m,d,m"]
+|===
+|Property |Description |Default
+
+|defaultKeySerde
+a|
+- Name of `SerDe` (Serializer/Deserializer)
++
+to use with Kafka topic key
+- Name has to match one of the values
++
+specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
+d|(None)
+
+|defaultValueSerde
+a|
+- Name of `SerDe` (Serializer/Deserializer)
++
+to use with Kafka topic value
+- Name has to match one of the values
++
+specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
+d|(None)
+
+|commitIntervalMs
+a|
+- The time duration (in milliseconds) between successive
++
+offset commits to Kafka
+- Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
+|
+60000 
+
+(=1 min)
+
+|pollTimeoutMs
+a|
+- The timeout (in milliseconds) to spend waiting 
++
+in poll calls to Kafka if no data is available
+- Specifying a value of `0` causes the `KafkaConsumer`
++
+to return immediately if no data is available
+- Must be in the range `[0, Long.MAX_VALLUE]` (inclusive)
+|
+30000
+
+(=30 sec)
+
+|retryCount
+|
+The maximum number of times to attempt sending data 
+
+to Kafka in case of failure
+|5
+
+|retrySleepDurationMs
+a|
+The time duration (in milliseconds) to wait between
+
+successive attempts of sending data to Kafka in case
+
+of failure
+|
+5000
+
+(=5 sec)
+
+|pausePartitionOnError
+|
+A flag indicating whether to auto-pause topic partition
+
+if sending messages to Kafka fails after exhausting
+
+the max attempts specified by `retryCount`
+|false
+
+|pauseErrorPartitionDurationMs
+|
+The time duration (in milliseconds) to keep a topic partition
+
+paused after encountering send errors, before attempting to
+
+auto-resume
+|
+600000
+
+(=10 min)
+
+|daemonThreadIntervalInSeconds
+a|
+- The time duration between successive attempts to restart unhealthy `DatastreamTasks` 
+- Also used as the initial delay before checking 
++
+the `DatastreamTasks` health status for the first time
+|300 sec
+
+|nonGoodStateThresholdMs
+a|
+- The maximum time duration (in milliseconds) to allow 
++
+between successive polls from Kafka, before 
++
+a `DatastreamTask` is deemed unhealthy
+- Must be in the range `[60000, Long.MAX_VALUE]` (inclusive)
+|
+600000
+
+(=10 min)
+
+|processingDelayLogThreshold
+|
+The maximum time duration (in milliseconds) to allow between consuming data from Kafka and dispatching it for delivery to destination, before incrementing <TODO>
+|
+60000
+
+(=1 min)
+
+|enableKafkaPositionTracker
+| <TODO>
+|false
+
+|consumerFactoryClassName
+a|
+- Fully-qualified class name of Kafka consumer factory
+- Must implement https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConsumerFactory.java[`KafkaConsumerFactory<K, V>`]
+|
+https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConsumerFactoryImpl.java[KafkaConsumerFactoryImpl]
+
+|isGroupIdHashingEnabled
+a|
+* A flag indicating whether Kafka consumer group ID should be hashed
+* If `true`, the consumer group ID for a datastream is set to `<clusterName>.<groupIdMD5Hash>`, where:
+** `<clusterName>`: Brooklin cluster name
+** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`metadata.system.taskPrefix`] property of the datastream
+* If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
+** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`] of the datastream
+** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`destination.connectionString`] of the datastream
+|false
+
+|whiteListedClusters
+a|
+- A comma-separated list of Kafka brokers, e.g. `host1:port1,host2:port2`
+- Any datastream using this Connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`]
+d|(None)
+
+|consumer.*
+|Kafka consumer config properties
+a|
+- `enable.auto.commit`: `false`
+- `auto.offset.reset`: `none`
+|===
