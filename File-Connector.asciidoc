@@ -21,8 +21,6 @@ toc::[]
 |Diagnostics Aware
 |Y
 
-|Metrics Aware
-|N
 |===
 
 == Source Files
