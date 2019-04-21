@@ -1,0 +1,71 @@
+= Contents
+:toc: macro
+:toc-title:
+
+toc::[]
+
+== Overview
+- `KafkaConnector` is intended for consuming a *single* Kafka topic
+
+== Summary
+[cols="h,d"]
+|===
+
+|Supports Datastream Updates
+|
+
+|Checkpoint Type
+|
+
+|Diagnostics Aware
+|
+
+|Metrics Aware
+|
+|===
+
+== Source Files
+
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConnector.java[com.linkedin.datastream.connectors.kafka.KafkaConnector]
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java[com.linkedin.datastream.connectors.kafka.AbstractKafkaConnector]
+
+== Configuration
+
+- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>`
+- `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
+
+[cols="m,d,d"]
+|===
+|Property |Description |Default
+
+|defaultKeySerde
+a|
+- Name of `SerDe` (Serializer/Deserializer)
++
+to use with Kafka topic key
+- Name has to match one of the values
++
+specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
+|(None)
+
+|defaultValueSerde
+a|
+- Name of `SerDe` (Serializer/Deserializer)
++
+to use with Kafka topic value
+- Name has to match one of the values
++
+specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
+|(None)
+
+|commitIntervalMs
+a|
+- The time duration between successive offset commits to Kafka
+- Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
+|1 minute
+
+|===
+
+== Diagnostics
+
+== Metrics
