@@ -1,4 +1,11 @@
+== Configuration
+
 The configuration properties below are shared across all Kafka Connectors in Brooklin.
+
+Remember:
+
+- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>`
+- `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 [cols="m,d,m"]
 |===
@@ -129,25 +136,8 @@ a|
 |
 https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConsumerFactoryImpl.java[KafkaConsumerFactoryImpl]
 
-|isGroupIdHashingEnabled
-a|
-* A flag indicating whether Kafka consumer group ID should be hashed
-* If `true`, the consumer group ID for a datastream is set to `<clusterName>.<groupIdMD5Hash>`, where:
-** `<clusterName>`: Brooklin cluster name
-** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`metadata.system.taskPrefix`] property of the datastream
-* If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
-** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`] of the datastream
-** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`destination.connectionString`] of the datastream
-|false
-
-|whiteListedClusters
-a|
-- A comma-separated list of Kafka brokers, e.g. `host1:port1,host2:port2`
-- Any datastream using this Connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`]
-d|(None)
-
 |consumer.*
-|Kafka consumer config properties
+|Kafka consumer configuration properties
 a|
 - `enable.auto.commit`: `false`
 - `auto.offset.reset`: `none`
