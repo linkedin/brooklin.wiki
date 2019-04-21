@@ -1,5 +1,3 @@
-== Configuration
-
 The configuration properties below are shared across all Kafka Connectors in Brooklin.
 
 Remember:
