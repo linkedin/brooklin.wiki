@@ -50,14 +50,14 @@ a|
 ** `"DELETING"`
 
 |source
-|<<DatastreamSource>>
+|<<DatastreamSource, DatastreamSource>>
 |
 Source from which the Connector
  
 consumes 
 
 |destination
-|<<DatastreamDestination>>
+|<<DatastreamDestination, DatastreamDestination>>
 |
 Destination to which the Transport 
 
@@ -137,7 +137,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Brooklin instance name
 
 |connectors
-|array of <<ConnectorHealth>>
+|array of <<ConnectorHealth, ConnectorHealth>>
 |Connectors loaded in the Brooklin instance
 |===
 
@@ -179,7 +179,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Name of https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java[`AssignmentStrategy`] impl used by the Connector
 
 |tasks
-|array of <<TaskHealth>>
+|array of <<TaskHealth, TaskHealth>>
 |Tasks assigned to the Connector instance
 |===
 
@@ -254,7 +254,7 @@ Reference source files:
 
 |Response
 a|
-Schema:: <<Datastream>>
+Schema:: <<Datastream, Datastream>>
 Content-Type:: `application/json`
 |===
 
@@ -265,7 +265,7 @@ Content-Type:: `application/json`
 |`GET /datastream/`
 |Response
 a|
-Schema:: Array of <<Datastream,Datastreams>>
+Schema:: Array of <<Datastream, Datastreams>>
 Content-Type:: `application/json`
 |===
 
@@ -278,7 +278,7 @@ Content-Type:: `application/json`
 |Request Body
 a|   
 Content-Type:: `application/json`
-Schema:: <<Datastream>>
+Schema:: <<Datastream, Datastream>>
 Required Fields::
 - `name`
 - `connectorName`
@@ -331,7 +331,7 @@ of its Connector (and is https://github.com/linkedin/brooklin/blob/master/datast
 a|   
 Content-Type:: `application/json`
 Schema::
-Map of datastream name to <<Datastream>>
+Map of datastream name to <<Datastream, Datastream>>
 +
 as the value of a literal `entities` key
 [source,json]
@@ -569,7 +569,7 @@ to be able to respond to such queries
 |Response
 a|
 Content-Type:: `application/json`
-Schema:: Array of <<ServerComponentHealth>>
+Schema:: Array of <<ServerComponentHealth, ServerComponentHealth>>
 |=== 
 
 ==== Get server component health (all instances)
@@ -598,5 +598,5 @@ Reference source file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Response
 a|
 Content-Type:: `application/json`
-Schema:: <<ServerHealth>>
+Schema:: <<ServerHealth, ServerHealth>>
 |=== 
