@@ -12,13 +12,16 @@ toc::[]
 |===
 
 |Supports Datastream Updates
-|
+|Y
 
 |Checkpoint Type
 |
+Kafka consumer offsets are regularly committed to Kafka
+
+_(https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[`commitIntervalMs`])_
 
 |Diagnostics Aware
-|
+|Y
 |===
 
 == Source Files
@@ -31,7 +34,7 @@ toc::[]
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 === Shared Configuration
-Configuration properties shared among all Kafka Connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration[this page].
+Configuration properties shared among all Kafka Connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[this page].
 
 === Connector-Specific Configuration
 Configuration properties specific to `KafkaConnector` are listed below.
@@ -59,5 +62,104 @@ d|(None)
 |===
 
 == Diagnostics
+[cols="h,d"]
+|===
+
+|URL
+m|GET /diag?q=:query&type=:component&scope=:scope&content=:componentQuery
+
+|URL Params
+a|
+*Required*
+
+* `query`
+** Possible values are: `status` or `allStatus`
+** `status` retrieves data for a single Brooklin instance
+** `allStatus` retrieves aggregated data for all Brooklin instances in the cluster
+
+* `type`: only supported value is `connector`
+
+* `scope`: Name of the connector to query, as specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]
+
+* `content`
+** Represents a subquery to the component (connector) in question
+** Possible values are: `datastream_state` and `position`
++ 
+[cols="h,d"]
+!===
+
+!Subquery 
+m!datastream_state
+
+!Subquery Params
+a!
+*Required* 
+
+`datastreamName`: Name of datastream to query
+
+*Example* 
+
+`datastream_state?datastream=:datastreamName`
+
+*Constraints*
+
+- Datastream must exist
+
+!Response
+a!
+Content-Type:: `application/json`
+
+Schema::
+- A paged list of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#servercomponenthealth[`ServerComponentHealth`] objects,
+each with its `status` property set to a JSON-serialized https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#kafkadatastreamstatesresponse[`KafkaDatastreamStatesResponse`]
+
+- The `ServerComponentHealth` objects appear under an `elements` key as in the example below
+
+[source,json]
+----
+{
+  "elements": [
+  ],
+  "paging": {
+    "count": "[int]",
+    "start": "[int]",
+    "links": "[array]"
+  }
+}
+----
+!===
++
+[cols="h,d"]
+!===
+
+!Subquery 
+m!position
+
+!Subquery Params
+a!
+*Optional* 
+
+`offsets`
+
+- A boolean indicating whether to return time-based vs. offset-based position data for the retrieved `DatastreamTasks`
+- Default is `false`
+
+*Example* 
+
+`position?offsets=true`
+
+*Constraints*
+
+- Setting it to `true` requires https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[`enableKafkaPositionTracker`] to be `true`
+
+!Response
+a!
+Content-Type:: `application/json`
+
+Schema::
+
+!===
+
+|===
 
 == Metrics
