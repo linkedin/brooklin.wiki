@@ -7,7 +7,7 @@
 toc::[]
 
 == Data Models
-=== Datastream
+=== `Datastream`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc[`com.linkedin.datastream.common.Datastream`] 
 [cols="m,m,d"]
 |===
@@ -73,7 +73,7 @@ a|
 expiration ... etc.
 |===
 
-=== DatastreamSource
+=== `DatastreamSource`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc[`com.linkedin.datastream.common.Datastream`] 
 [cols="m,m,d"]
 |===
@@ -88,7 +88,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Number of partitions of source data
 |===
 
-=== DatastreamDestination
+=== `DatastreamDestination`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/common/Datastream.pdsc[`com.linkedin.datastream.common.Datastream`] 
 [cols="m,m,d"]
 |===
@@ -122,7 +122,7 @@ a|
 - Used with the envelope of destination data
 |===
 
-=== ServerHealth
+=== `ServerHealth`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ServerHealth.pdsc[`com.linkedin.datastream.diagnostics.ServerHealth`]
 [cols="m,m,d"]
 |===
@@ -141,7 +141,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Connectors loaded in the Brooklin instance
 |===
 
-=== ServerComponentHealth
+=== `ServerComponentHealth`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ServerComponentHealth.pdsc[`com.linkedin.datastream.diagnostics.ServerComponentHealth`]
 [cols="m,m,d"]
 |===
@@ -164,7 +164,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Error messages encountered (if any)
 |===
 
-=== ConnectorHealth
+=== `ConnectorHealth`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/ConnectorHealth.pdsc[`com.linkedin.datastream.diagnostics.ConnectorHealth`]
 [cols="m,m,d"]
 |===
@@ -183,7 +183,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Tasks assigned to the Connector instance
 |===
 
-=== TaskHealth
+=== `TaskHealth`
 Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/TaskHealth.pdsc[`com.linkedin.datastream.diagnostics.TaskHealth`]
 [cols="m,m,d"]
 |===
