@@ -19,9 +19,6 @@ toc::[]
 
 |Diagnostics Aware
 |
-
-|Metrics Aware
-|
 |===
 
 == Source Files
@@ -30,39 +27,34 @@ toc::[]
 . https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java[com.linkedin.datastream.connectors.kafka.AbstractKafkaConnector]
 
 == Configuration
-
 - All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>`
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
-[cols="m,d,d"]
+=== Shared Configuration
+Configuration properties shared among all Kafka Connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration[this page].
+
+=== Connector-Specific Configuration
+Configuration properties specific to `KafkaConnector` are listed below.
+[cols="m,d,m"]
 |===
 |Property |Description |Default
 
-|defaultKeySerde
+|isGroupIdHashingEnabled
 a|
-- Name of `SerDe` (Serializer/Deserializer)
-+
-to use with Kafka topic key
-- Name has to match one of the values
-+
-specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
-|(None)
+* A flag indicating whether Kafka consumer group ID should be hashed
+* If `true`, the consumer group ID for a datastream is set to `<clusterName>.<groupIdMD5Hash>`, where:
+** `<clusterName>`: Brooklin cluster name
+** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`metadata.system.taskPrefix`] property of the datastream
+* If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
+** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`] of the datastream
+** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`destination.connectionString`] of the datastream
+|false
 
-|defaultValueSerde
+|whiteListedClusters
 a|
-- Name of `SerDe` (Serializer/Deserializer)
-+
-to use with Kafka topic value
-- Name has to match one of the values
-+
-specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
-|(None)
-
-|commitIntervalMs
-a|
-- The time duration between successive offset commits to Kafka
-- Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
-|1 minute
+- A comma-separated list of Kafka brokers, e.g. `host1:port1,host2:port2`
+- Any datastream using this Connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`]
+d|(None)
 
 |===
 
