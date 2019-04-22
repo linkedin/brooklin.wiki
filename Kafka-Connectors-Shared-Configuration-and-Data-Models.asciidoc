@@ -1,6 +1,14 @@
+= Contents
+:toc: macro
+:toc-title:
+
+toc::[]
+
+== Configuration
+
 The configuration properties below are shared across all Kafka Connectors in Brooklin.
 
-Remember:
+*Remember*:
 
 - All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>`
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
@@ -139,4 +147,34 @@ https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/
 a|
 - `enable.auto.commit`: `false`
 - `auto.offset.reset`: `none`
+|===
+
+== Data Models
+=== `KafkaDatastreamStatesResponse`
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaDatastreamStatesResponse.java[`com.linkedin.datastream.connectors.kafka.KafkaDatastreamStatesResponse`]
+
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|datastream 
+|string
+|Datastream name
+
+|assignedTopicPartitions
+|array
+|Assigned topic partitions
+
+|autoPausedPartitions
+|map
+|Associates each auto-paused topic partition with metadata about the paused partitions
+
+|manualPausedPartitions
+|map
+|Associates each topic with a list of manually paused partitions
+
+|inFlightMessageCounts
+|map
+|Associates each topic partition with the number of in-flight messages
+
 |===
