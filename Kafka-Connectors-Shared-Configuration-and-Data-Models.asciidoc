@@ -151,7 +151,7 @@ a|
 
 == Data Models
 === `KafkaDatastreamStatesResponse`
-Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaDatastreamStatesResponse.java[`com.linkedin.datastream.connectors.kafka.KafkaDatastreamStatesResponse`]
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaDatastreamStatesResponse.java[`com.linkedin.datastream.connectors.kafka.KafkaDatastreamStatesResponse`]
 
 [cols="m,m,d"]
 |===
@@ -176,5 +176,52 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |inFlightMessageCounts
 |map
 |Associates each topic partition with the number of in-flight messages
+|===
 
+=== `DatastreamPositionResponse`
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/DatastreamPositionResponse.java[`com.linkedin.datastream.common.diag.DatastreamPositionResponse`]
+
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|datastreamToPhysicalSources 
+|map
+a|
+- Associates a datastream name with a list of topic partitions
+- Key is datastream name
+- Value is a <<PhysicalSources, `PhysicalSources`>> object
+|===
+
+=== `PhysicalSources`
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/PhysicalSources.java[`com.linkedin.datastream.common.diag.PhysicalSources`]
+
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|physicalSourceToPosition 
+|map
+a|
+* Associates a topic partition with the following position information:
+** `positionType`
++
+*** Possible values are: `eventTime`, `kafkaOffset` 
+*** Value depends on the https://github.com/linkedin/brooklin/wiki/Kafka-Connector#diagnostics[`offsets` subquery parameter specified in diagnostics URL]
+
+** `sourceQueriedTimeMs`
++
+The time (in milliseconds from the Unix epoch) data was most recently fetched from the Kafka consumer 
+
+** `sourcePosition`
++
+The latest/newest position available in the source Kafka topic
+
+** `consumerProcessedTimeMs`
++
+The time (in milliseconds from the Unix epoch) that the consumer processed data from the source Kafka topic
+
+** `consumerPosition`
++
+The position of the last message of the datastream consumer
 |===
