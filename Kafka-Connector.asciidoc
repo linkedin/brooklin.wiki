@@ -18,7 +18,7 @@ toc::[]
 |
 Kafka consumer offsets are regularly committed to Kafka
 
-_(https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[`commitIntervalMs`])_
+_(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[`commitIntervalMs`])_
 
 |Diagnostics Aware
 |Y
