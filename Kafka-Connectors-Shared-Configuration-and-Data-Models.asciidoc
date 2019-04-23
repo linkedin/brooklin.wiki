@@ -149,7 +149,22 @@ a|
 - `auto.offset.reset`: `none`
 |===
 
-== Data Models
+== Metrics
+All metric names are prefixed with the name of the connector in question as it appears in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]. 
+
+[cols="m,d"]
+|===
+|Metric Name |Description
+
+|numDatastreams
+|Number of datastreams using the connector in the entire cluster
+
+|numDatastreamTasks
+|Number of datastream tasks that belong to datastreams using the connector in the entire cluster
+
+|===
+
+== REST API Data Models
 === `KafkaDatastreamStatesResponse`
 Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaDatastreamStatesResponse.java[`com.linkedin.datastream.connectors.kafka.KafkaDatastreamStatesResponse`]
 
