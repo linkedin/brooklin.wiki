@@ -30,11 +30,11 @@ _(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configur
 . https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java[`com.linkedin.datastream.connectors.kafka.AbstractKafkaConnector`]
 
 == Configuration
-- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>.`
+- All connector config properties must be prefixed with `brooklin.server.connector.<connectorName>.`
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 === Shared Configuration
-Configuration properties shared among all Kafka Connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[this page].
+Configuration properties shared among all Kafka connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[this page].
 
 === Connector-Specific Configuration
 Configuration properties specific to `KafkaConnector` are listed below.
@@ -56,7 +56,7 @@ a|
 |whiteListedClusters
 a|
 - A comma-separated list of Kafka brokers, e.g. `host1:port1,host2:port2`
-- Any datastream using this Connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`]
+- Any datastream using this connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`]
 d|(None)
 
 |===
