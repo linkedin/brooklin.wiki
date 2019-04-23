@@ -18,7 +18,7 @@ toc::[]
 |
 Kafka consumer offsets are regularly committed to Kafka
 
-_(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[`commitIntervalMs`])_
+_(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-commitintervalms[`commitIntervalMs`])_
 
 |Diagnostics Aware
 |Y
@@ -150,7 +150,7 @@ a!
 +
 *Constraints*
 +
-Setting it to `true` requires https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[`enableKafkaPositionTracker`] to be `true`
+Setting it to `true` requires https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-enablekafkapositiontracker[`enableKafkaPositionTracker`] to be `true`
 
 * `datastream`: Name of datastream to limit results to
 +
@@ -199,3 +199,63 @@ each with its `status` property set to a JSON-serialized https://github.com/link
 |===
 
 == Metrics
+All metric names are prefixed with the connector name as it appears in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]. 
+
+=== General Metrics
+General metrics for all Brooklin connectors are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#metrics[this page].
+
+=== Aggregate Metrics
+* Aggregate metrics cover all datastreams in a *single* Brooklin instance. 
+
+* Aggregate metrics prefix: `<connectorName>.KafkaConnectorTask.aggregate.`
+
+** `connectorName` is the name of the connector as it appears in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]
+
+[cols="m,d"]
+|===
+|Metric Name |Description
+
+|clientPollOverTimeout
+|The number of times polling Kafka consumer exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-polltimeoutms[`pollTimeoutMs`] in calls to `KafkaConsumer::poll(long)` calls, by more than 1 sec
+
+|errorRate
+|The rate of errors encountered when data is dispatched for delivery to the destination system
+
+|eventsByteProcessedRate
+|The rate of bytes processed and dispatched for delivery to destination
+
+|eventsProcessedRate
+|The rate of Kafka record consumption
+
+|numAutoPausedPartitionsAwaitingDestTopic
+|The number of auto-paused topic partitions awaiting destination topic creation
+
+|numAutoPausedPartitionsOnError
+|The number of auto-paused topic partitions due to errors encountered during dispatch for delivery
+
+|numAutoPausedPartitionsOnInFlightMessages
+|The number of auto-paused topic partitions due to exceeding their maximum in-flight messages thresholds
+
+|numConfigPausedPartitions
+|The number of topic partitions paused manually
+
+|numPartitions
+|The number of Kafka topic partitions
+
+|numProcessingOverThreshold
+|The number of times dispatching records to destination exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-processingdelaylogthreshold[`processingDelayLogThreshold`]
+
+|numTopics
+|The number of Kafka topics
+
+|pollIntervalOverSessionTimeout
+|The number of polls exceeding the maximum session timeout <TODO:?>
+
+|rebalanceRate
+|The rate of rebalances seen by the Kafka consumer
+
+|stuckPartitions
+|The number of stuck topic partitions 
+|===
+
+=== Datastream-Specific Metrics
