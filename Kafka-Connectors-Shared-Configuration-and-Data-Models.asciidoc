@@ -150,7 +150,9 @@ a|
 |===
 
 == Metrics
-All metric names are prefixed with the name of the connector in question as it appears in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]. 
+Metric names prefix: `<connectorName>.`
+
+- `<connectorName>` is the name of the connector in question as it appears in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]
 
 [cols="m,d"]
 |===
