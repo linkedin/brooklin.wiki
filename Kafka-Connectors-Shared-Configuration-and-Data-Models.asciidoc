@@ -123,7 +123,7 @@ a `DatastreamTask` is deemed unhealthy
 
 (=10 min)
 
-|processingDelayLogThreshold
+|[[processingDelayLogThreshold]]processingDelayLogThreshold
 |
 The maximum time duration (in milliseconds) to allow between consuming data from Kafka and dispatching it for delivery to destination, before incrementing <TODO>
 |
