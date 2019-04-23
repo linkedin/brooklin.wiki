@@ -1,0 +1,100 @@
+= Contents
+:toc: macro
+:toc-title:
+
+toc::[]
+
+== Overview
+- `KafkaMirrorMakerConnector` is intended for consuming multiple topics in a Kafka cluster via regular expression patterns.
+- It is also capable of propagating the data to be produced into multiple topic in the destination Kafka cluster
+
+== Summary
+[cols="h,d"]
+|===
+
+|Supports Datastream Updates
+|Y
+
+|Checkpoint Type
+|
+Kafka consumer offsets are regularly committed to Kafka
+
+_(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-commitintervalms[`commitIntervalMs`])_
+
+|Diagnostics Aware
+|Y
+|===
+
+== Source Files
+
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/KafkaMirrorMakerConnector.java[`com.linkedin.datastream.connectors.kafka.mirrormaker.KafkaMirrorMakerConnector`]
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java[`com.linkedin.datastream.connectors.kafka.AbstractKafkaConnector`]
+
+== Flushless Produce
+Since `KafkaMirrorMakerConnector` consumes data from the the source Kafka cluster using a Kafka consumer, it needs to periodically commit the offsets it retrieved and processed. To guarantee it is actually safe to do so, it needs to flush all the data it consumed to the https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/DatastreamEventProducer.java[`DatastreamEventProducer`] first. In Kafka mirroring scenarios, this would cause the transport provider producing data to the destination Kafka cluster (i.e. `KafkaTransportProvider`) to flush the Kafka producer(s) it encapsulates — a synchronous operation that may have adverse effects on throughput in high load scenarios.
+
+To address this concern, `KafkaMirrorMakerConnector` features an optional flushless produce mode, where it avoids flushing the `DatastreamEventProducer` altogether, and relies on the asynchronous ack notifications it receives from the `DatastreamEventProducer` to commit the offsets that have been delivered only.
+
+== Configuration
+- All connector config properties must be prefixed with `brooklin.server.connector.<connectorName>.`
+- `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
+
+=== Shared Configuration
+Configuration properties shared among all Kafka Connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[this page].
+
+=== Connector-Specific Configuration
+Configuration properties specific to `KafkaMirrorMakerConnector` are listed below.
+
+[cols="m,d,m"]
+|===
+|Property |Description |Default
+
+|isFlushlessModeEnabled
+|Indicates whether <<flushless-produce>> mode is enabled
+|false
+
+|flowControlEnabled
+a|
+- Indicates whether flow control is enabled
+- Enabling flow control allows auto-pausing topic partitions when their in-flight messages (i.e. messages sent but not yet ack'ed) exceeds `maxInFlightMessagesThreshold`
+- Such topic partitions are auto-resumed when their in-flight message counts are less than or equal to `minInFlightMessagesThreshold`
+- Enabling flow control requires setting `isFlushlessModeEnabled` to `true`
+|false
+
+|maxInFlightMessagesThreshold
+a|
+- The maximum allowed number of in-flight messages for every topic partition, after which it is auto-paused
+- Requires `flowControlEnabled` to be set to `true`
+|5000
+
+|minInFlightMessagesThreshold
+a|
+- The minimum number of in-flight messages any auto-paused topic partition must reach in order to be auto-resumed
+- Requires `flowControlEnabled` to be set to `true`
+|1000
+
+|topicManagerFactory
+a|
+- Fully-qualified class name of a https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/TopicManagerFactory.java[`TopicManagerFactory`] implementation
+- Factory is used for creating https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/TopicManager.java[`TopicManager`] implementations, which are used for all topic management related tasks
+
+a|https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/NoOpTopicManagerFactory.java[`NoOpTopicManagerFactory`]
+
+|topicManager.*
+|`TopicManager` configuration properties
+d|(None)
+
+|===
+
+=== Datastream-Specific Configuration
+
+[cols="m,d,m"]
+|===
+|Property |Description |Default
+
+|system.destination.identityPartitioningEnabled
+a|
+- This property can be defined in https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-metadata[datastream metadata]
+- If set to `true`, it enables identity partitioning, i.e. dispatching every consumed Kafka record to the same partition in the destination topic, as the one it belonged to in the source topic
+|false
+|===
