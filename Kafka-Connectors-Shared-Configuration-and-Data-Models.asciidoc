@@ -48,7 +48,7 @@ offset commits to Kafka
 
 (=1 min)
 
-|pollTimeoutMs
+|[[pollTimeoutMs]]pollTimeoutMs
 a|
 - The timeout (in milliseconds) to spend waiting 
 +
