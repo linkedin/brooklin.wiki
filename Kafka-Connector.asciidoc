@@ -5,7 +5,7 @@
 toc::[]
 
 == Overview
-- `KafkaConnector` is intended for consuming a *single* Kafka topic
+`KafkaConnector` is intended for consuming a *single* Kafka topic
 
 == Summary
 [cols="h,d"]
@@ -26,11 +26,11 @@ _(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configur
 
 == Source Files
 
-. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConnector.java[com.linkedin.datastream.connectors.kafka.KafkaConnector]
-. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java[com.linkedin.datastream.connectors.kafka.AbstractKafkaConnector]
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConnector.java[`com.linkedin.datastream.connectors.kafka.KafkaConnector`]
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java[`com.linkedin.datastream.connectors.kafka.AbstractKafkaConnector`]
 
 == Configuration
-- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>`
+- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>.`
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 === Shared Configuration
