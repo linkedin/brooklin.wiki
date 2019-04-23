@@ -63,7 +63,7 @@ Destination to which the Transport
 
 Provider produces
 
-|metadata
+|[[metadata]]metadata
 |map
 a|
 - Generic datastream metadata
