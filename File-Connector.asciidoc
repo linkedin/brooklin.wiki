@@ -31,7 +31,7 @@ toc::[]
 
 == Configuration
 
-- All Connector config properties must be prefixed with `brooklin.server.connector.<connectorName>.`
+- All connector config properties must be prefixed with `brooklin.server.connector.<connectorName>.`
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 [cols="m,d,d"]
