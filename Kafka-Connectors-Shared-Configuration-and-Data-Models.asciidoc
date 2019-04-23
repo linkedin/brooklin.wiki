@@ -37,7 +37,7 @@ to use with Kafka topic value
 specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
 d|(None)
 
-|commitIntervalMs
+|[[commitIntervalMs]]commitIntervalMs
 a|
 - The time duration (in milliseconds) between successive
 +
