@@ -32,7 +32,7 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/dir-sync-example.properties &
+    bin/brooklin-server-start.sh config/dir-sync-example.properties >/dev/null 2>&1 &
     ```
 ### 3. Create a Datastream
 1. Create a datastream to sync changes made in a source directory to a destination directory.  
@@ -71,14 +71,12 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
 
 2. Observe the destination directory you specified when you created the datastream in step 3.
 
-3. You can also observe the log statements produced to stdout by Brooklin whenever you make changes. 
-
-4. If you wish to delete the datastream you created, you can do so by running:
+3. If you wish to delete the datastream you created, you can do so by running:
    ```bash
    bin/brooklin-rest-client.sh -o DELETE -u http://localhost:32311/ -n first-dir-datastream
    ```
 
-5. Feel free to explore the various operations you can perform on datastreams using the REST client utility.
+4. Feel free to explore the various operations you can perform on datastreams using the REST client utility.
    ```bash
    bin/brooklin-rest-client.sh --help
    ```
