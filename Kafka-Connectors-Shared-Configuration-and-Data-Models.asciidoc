@@ -131,7 +131,7 @@ The maximum time duration (in milliseconds) to allow between consuming data from
 
 (=1 min)
 
-|enableKafkaPositionTracker
+|[[enableKafkaPositionTracker]]enableKafkaPositionTracker
 | <TODO>
 |false
 
