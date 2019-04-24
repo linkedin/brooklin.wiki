@@ -19,7 +19,7 @@ toc::[]
 |
 Kafka consumer offsets are regularly committed to Kafka
 
-_(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-commitintervalms[`commitIntervalMs`])_
+_(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#user-content-commitintervalms[`commitIntervalMs`])_
 
 |Diagnostics Aware
 |Y
@@ -40,7 +40,7 @@ To address this concern, `KafkaMirrorMakerConnector` features an optional flushl
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 === Shared Configuration
-Configuration properties shared among all Kafka Connectors in Brooklin are documented on https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models[this page].
+Configuration properties shared among all Kafka Connectors in Brooklin are documented in https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic[Kafka Connectors Shared Logic].
 
 === Connector-Specific Configuration
 Configuration properties specific to `KafkaMirrorMakerConnector` are listed below.
@@ -100,7 +100,7 @@ a|
 |===
 
 == Diagnostics
-All Kafka connectors share the common diagnostic endpoints documented at https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models/#diagnostics[Kafka Connectors Shared Configuration and Data Models].
+All Kafka connectors share the common diagnostic endpoints documented at https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic/#diagnostics[Kafka Connectors Shared Logic].
 
 == Metrics
-All Kafka connectors share the common metrics documented at https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models/#metrics[Kafka Connectors Shared Configuration and Data Models].
+All Kafka connectors share the common metrics documented at https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic/#metrics[Kafka Connectors Shared Logic].
