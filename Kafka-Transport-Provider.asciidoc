@@ -1,0 +1,94 @@
+= Contents
+:toc: macro
+:toc-title:
+
+toc::[]
+
+== Overview
+`KafkaTransportProvider` is intended for producing data to Kafka.
+
+== Source Files
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProvider.java[`com.linkedin.datastream.kafka.KafkaTransportProvider`]
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProviderAdmin.java[`com.linkedin.datastream.kafka.KafkaTransportProviderAdmin`] 
+. https://github.com/linkedin/brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProviderAdminFactory.java[`com.linkedin.datastream.kafka.KafkaTransportProviderAdminFactory`]
+
+== Configuration
+- All transport provider config properties must be prefixed with `brooklin.server.transportProvider.<transportProviderName>.`
+- `transportProviderName` is an arbitrary user-supplied name specified in Brooklin configuration (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames-required[`brooklin.server.transportProviderNames`])
+
+[cols="m,d,d,m"]
+|===
+|Property |Description |Required |Default
+
+|bootstrap.servers
+|Kafka bootstrap servers
+|✓
+d|(None)
+
+|zookeeper.connect
+a|
+- ZooKeeper connection string
+- Optional because connectors may choose to manage their own destinations
+|
+d|(None)
+
+|numProducersPerConnector
+|The number of Kafka producers to create
+|
+|10
+
+|producersPerTask
+a|
+- The number of Kafka producers to use per datastream task
+- Value must lie within the range `[0, numProducersPerConnector]`
+- Can be overridden at a datastream level by specifying a different value for the same property in https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-metadata[datastream metadata]
+|
+|1
+
+|metricsNamesPrefix
+|Prefix to prepend to emitted metrics
+|
+|KafkaTransportProvider
+
+|topic.*
+|Kafka topic configuration
+|
+a|
+- `retention.ms`: `1.21e+9 (=14 days)`
+- `min.insync.replicas`: `2`
+
+|===
+
+== Metrics
+
+=== Aggregate Metrics
+- Aggregate metrics cover all datastreams in a *single* Brooklin instance
+- Aggregate metrics prefix: `KafkaTransportProvider.aggregate.`
+
+[cols="m,d"]
+|===
+|Metric Name |Description
+
+|eventByteWriteRate
+|The rate of bytes written to Kafka
+
+|eventWriteRate
+|The rate of events written to Kafka
+
+|===
+
+=== Datastream-Specific Metrics
+- Datastream-Specific metrics prefix: `KafkaTransportProvider.<datastreamName>.`
+- `datastreamName` is the datastream name
+
+[cols="m,d"]
+|===
+|Metric Name |Description
+
+|eventByteWriteRate
+|The rate of bytes written to Kafka
+
+|eventWriteRate
+|The rate of events written to Kafka
+
+|===
