@@ -292,7 +292,7 @@ each with its `status` property set to a JSON-serialized https://github.com/link
 The metrics below are shared across all Kafka connectors in Brooklin.
 
 === General Metrics
-General metric prefix: `<connectorName>.`
+General metrics prefix: `<connectorName>.`
 
 - `connectorName` is the name of the connector in question as it appears in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames-required[`brooklin.server.connectorNames`]
 
