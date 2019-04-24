@@ -388,9 +388,10 @@ a|
 
 Description:: A flag indicating whether the entire datastream group 
 +
-(i.e. all datastreams with the same `system.taskPrefix`
+(i.e. all datastreams with the same connector and `system.taskPrefix` 
 +
 metadata property value) should be paused
+
 Content-Type:: `application/json`
 Schema::
 [source,json]
@@ -427,9 +428,10 @@ a|
 
 Description:: A flag indicating whether the entire datastream group 
 +
-(i.e. all datastreams with the same `system.taskPrefix`
+(i.e. all datastreams with the same connector and `system.taskPrefix`
 +
 metadata property value) should be resumed
+
 Content-Type:: `application/json`
 Schema::
 [source,json]
