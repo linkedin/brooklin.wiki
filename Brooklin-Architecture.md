@@ -11,7 +11,7 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 ### [`Connector`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/connector/Connector.java)
 - `Connector` is the abstraction representing modules that consume data from source systems.
 - Different `Connector` implementations can be written to support consuming data from different source systems.
-- Every `Connector` is associated with an [`AssignmentStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java) that determines (a) how `Datastream`s are broken into `DatastreamTasks` and (b) how these `DatastreamTasks` are distributed among the different instances of Brooklin server app.
+- Every `Connector` is associated with an [`AssignmentStrategy`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/strategy/AssignmentStrategy.java) that determines (a) how `Datastreams` are broken into `DatastreamTasks` and (b) how these `DatastreamTasks` are distributed among the different instances of Brooklin server app.
 - An example `Connector` implementation is [`KafkaConnector`](https://github.com/linkedin/Brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConnector.java), which is intended for consuming data from Kafka.
 
 ### [`TransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProvider.java)
