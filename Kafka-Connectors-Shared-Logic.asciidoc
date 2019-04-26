@@ -312,10 +312,10 @@ General metrics prefix: `<connectorName>.`
 |Metric Name |Description
 
 |numDatastreams
-|Number of datastreams using the connector in the entire cluster
+|The number of datastreams using the connector in the entire cluster
 
 |numDatastreamTasks
-|Number of datastream tasks that belong to datastreams using the connector in the entire cluster
+|The number of datastream tasks that belong to datastreams using the connector in the entire cluster
 
 |===
 
