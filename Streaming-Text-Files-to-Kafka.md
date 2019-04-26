@@ -1,7 +1,7 @@
 ## Overview
 In this use case, we create Brooklin datastreams to publish text file contents to a locally deployed instance of Apache Kafka.
 
-## Config Summary
+## Summary
 - Source: File System
 - Destination: Kafka
 - Connector: [`FileConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-file-connector/src/main/java/com/linkedin/datastream/connectors/file/FileConnector.java)
