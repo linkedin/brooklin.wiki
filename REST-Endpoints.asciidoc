@@ -233,6 +233,67 @@ a|
 |Datastream source checkpoint
 |===
 
+=== `ConnectorPositionReport`
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/position/ConnectorPositionReport.pdsc[`com.linkedin.datastream.diagnostics.position.ConnectorPositionReport`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|succeeded 
+|string
+|True if the request to generate this report completed without errors.
+
+|failedInstances 
+|array of string
+|The list of instances that failed to return data, if any.
+
+|respondingInstance
+|string
+|The name of the instance that generated this report.
+
+|errorMessages
+|array of string
+|Error messages encountered when generating this report.
+
+|positionReports
+|array of <<InstancePositionReport, InstancePositionReport>>
+|Position reports gathered from instances.
+|===
+
+=== `InstancePositionReport`
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/position/ConnectorPositionReport.pdsc[`com.linkedin.datastream.diagnostics.position.InstancePositionReport`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|instance 
+|string
+|The instance that the positions belong to.
+
+|positions
+|array of <<PositionData, PositionData>>
+| The instance's reported positions.
+|===
+
+=== `PositionData`
+Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/pegasus/com/linkedin/datastream/diagnostics/position/ConnectorPositionReport.pdsc[`com.linkedin.datastream.diagnostics.position.PositionData`]
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|taskPrefix 
+|string
+|The task prefix of the DatastreamTask that this position is for.
+
+|key
+|string
+|The position key, which uniquely identifies the consumer and the source being consumed, serialized into a JSON string.
+
+|value
+|string
+|The position value, which describes information about the consumer's position and status reading from the source, serialized into a JSON string.
+|===
+
 == Endpoints
 === Datastream Management Service (DMS)
 Reference source files:
@@ -537,7 +598,10 @@ m|200 OK
 Reference source files:
 
 - https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerComponentHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerComponentHealthResources`]
-- https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/diagnostics/ServerComponentHealthRestClient.java[`com.linkedin.diagnostics.ServerComponentHealthRestClient.java`]
+- https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/diagnostics/ServerComponentHealthRestClient.java[`com.linkedin.diagnostics.ServerComponentHealthRestClient`]
+- https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`]
+- https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ConnectorPositionReportResource.java[`com.linkedin.datastream.server.diagnostics.ConnectorPositionReportResource`]
+- https://github.com/linkedin/brooklin/blob/master/datastream-client/src/main/java/com/linkedin/diagnostics/ConnectorPositionReportRestClient.java[`com.linkedin.diagnostics.ConnectorPositionReportRestClient`]
 
 ==== Get server component health (single instance)
 This API gets the health status of any sever component in a *single* Brooklin instance.
@@ -588,9 +652,6 @@ This API gets the health status of any sever component in *all* the instances in
 | Same as <<Get server component health (single instance)>>
 |=== 
 
-=== Health
-Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-server-restli/src/main/java/com/linkedin/datastream/server/diagnostics/ServerHealthResources.java[`com.linkedin.datastream.server.diagnostics.ServerHealthResources`]
-
 ==== Get server health
 [cols="h,d"]
 |===
@@ -602,3 +663,33 @@ a|
 Content-Type:: `application/json`
 Schema:: <<ServerHealth, ServerHealth>>
 |=== 
+
+==== Get consumption status for all connectors
+[cols="h,d"]
+|===
+|URL
+|`GET /connectorPositions?aggregate=:aggregate`
+
+|URL Params
+a|
+*Optional*
+
+- `aggregate=[boolean]`
+
+*Notes*
+
+- If `aggregate` is `true`, you will receive the status for all *all* instances in the Brooklin cluster.
+- If `aggregate` is `false`, you will receive the consumption status for just the responding instance.
+- Omitting the query param `aggregate` is the same as setting `aggregate` to `false`.
+
+|Response
+a|
+Content-Type:: `application/json`
+Schema:: <<ConnectorPositionReport, ConnectorPositionReport>>
+
+*Notes*
+
+* When processing <<PositionData, PositionData>> records within the <<ConnectorPositionReport, ConnectorPositionReport>> object returned, the documentation notes that the `key` and `value` fields are arbitrary JSON-serialized strings.
+** The data in `key` should be the JSON serialization of an object that implements the https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/PositionKey.java[`com.linkedin.datastream.common.diag.PositionKey`] interface.
+** The data in `value` should be the JSON serialization of an object that implements the https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/PositionKey.java[`com.linkedin.datastream.common.diag.PositionValue`] interface.
+** Serializing and deserializing the `key` and `value` fields should always be possible using the methods available in https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/JsonUtils.java[`com.linkedin.datastream.common.JsonUtils`].
