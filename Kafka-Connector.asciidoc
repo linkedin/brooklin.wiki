@@ -5,7 +5,8 @@
 toc::[]
 
 == Overview
-`KafkaConnector` is intended for consuming a *single* Kafka topic
+- `KafkaConnector` is intended for consuming from a *single* Kafka topic.
+- For Kafka mirroring use cases, please refer to https://github.com/linkedin/brooklin/wiki/Kafka-MirrorMaker-Connector[`KafkaMirrorMakerConnector`] instead.
 
 == Summary
 [cols="h,d"]
@@ -32,24 +33,13 @@ _(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#us
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 === Shared Configuration
-Configuration properties shared among all Kafka connectors in Brooklin are documented in https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic[Kafka Connectors Shared Logic].
+Configuration properties shared among all Kafka connectors in Brooklin are documented in https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#configuration[Kafka Connectors Shared Logic].
 
 === Connector-Specific Configuration
 Configuration properties specific to `KafkaConnector` are listed below.
 [cols="m,d,m"]
 |===
 |Property |Description |Default
-
-|isGroupIdHashingEnabled
-a|
-* A flag indicating whether Kafka consumer group ID should be hashed
-* If `true`, the consumer group ID for a datastream is set to `<clusterName>.<groupIdMD5Hash>`, where:
-** `<clusterName>`: Brooklin cluster name
-** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`metadata.system.taskPrefix`] property of the datastream
-* If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
-** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`] of the datastream
-** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`destination.connectionString`] of the datastream
-|false
 
 |whiteListedClusters
 a|
