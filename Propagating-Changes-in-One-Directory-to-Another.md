@@ -67,7 +67,9 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
    ```
 
 ### 4. Try it out
-1. Add/Delete files and/or directories in the source directory you specified when you created the datastream in step 3.
+1. Add/Modify/Delete files and/or directories in the source directory you specified when you created the datastream in step 3.
+
+> Please note that files/directories present in the source directory before datastream creation will **not** be copied to the destination directory. Only the ones you change *after* the datastream is created will be reflected in the destination.
 
 2. Observe the destination directory you specified when you created the datastream in step 3.
 
