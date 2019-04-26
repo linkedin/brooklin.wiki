@@ -18,9 +18,6 @@ toc::[]
 |Checkpoint Type
 |Line Number
 
-|Diagnostics Aware
-|Y
-
 |===
 
 == Source Files
