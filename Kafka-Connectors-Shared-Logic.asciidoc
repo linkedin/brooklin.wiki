@@ -37,6 +37,17 @@ to use with Kafka topic value
 specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
 d|(None)
 
+|isGroupIdHashingEnabled
+a|
+* A flag indicating whether Kafka consumer group ID should be hashed
+* If `true`, the consumer group ID for a datastream is set to `<clusterName>.<groupIdMD5Hash>`, where:
+** `<clusterName>`: Brooklin cluster name
+** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`metadata.system.taskPrefix`] property of the datastream
+* If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
+** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`] of the datastream
+** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`destination.connectionString`] of the datastream
+|false
+
 |[[commitIntervalMs]]commitIntervalMs
 a|
 - The time duration (in milliseconds) between successive
