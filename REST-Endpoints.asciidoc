@@ -94,7 +94,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |===
 |Field Name |Type |Description
 
-|[[connectionString]]connectionString 
+|[[destination-connectionString]]connectionString 
 |string
 |Connection string representing destination to produce to
 
