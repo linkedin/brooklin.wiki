@@ -20,8 +20,6 @@ Kafka consumer offsets are regularly committed to Kafka
 
 _(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#user-content-commitintervalms[`commitIntervalMs`])_
 
-|Diagnostics Aware
-|Y
 |===
 
 == Source Files
