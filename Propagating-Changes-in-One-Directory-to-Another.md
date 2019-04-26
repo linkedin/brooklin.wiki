@@ -1,7 +1,7 @@
 ## Overview
 In this use case, we create Brooklin datastreams to reflect changes in one file system directory to another.
 
-## Config Summary
+## Summary
 - Source: File System (Directory)
 - Destination: File System (Directory)
 - Connector: [`DirectoryConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-directory/src/main/java/com/linkedin/datastream/connectors/directory/DirectoryConnector.java)
