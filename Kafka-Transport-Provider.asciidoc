@@ -16,25 +16,26 @@ toc::[]
 - All transport provider config properties must be prefixed with `brooklin.server.transportProvider.<transportProviderName>.`
 - `transportProviderName` is an arbitrary user-supplied name specified in Brooklin configuration (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinservertransportprovidernames-required[`brooklin.server.transportProviderNames`])
 
-[cols="m,d,d,m"]
+[cols="m,d,m"]
 |===
-|Property |Description |Required |Default
+|Property |Description |Default
 
 |bootstrap.servers
-|Kafka bootstrap servers
-|✓
+a|
+* Kafka bootstrap servers
+* Required unless (in order of precedence):
+** `system.destination.KafkaBrokers` is set in https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-metadata[datastream metadata], or
+** Kafka destination URI is specified in datastream https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-destination-connectionstring[destination.connectionString]
 d|(None)
 
 |zookeeper.connect
 a|
 - ZooKeeper connection string
 - Optional because connectors may choose to manage their own destinations
-|
 d|(None)
 
 |numProducersPerConnector
 |The number of Kafka producers to create
-|
 |10
 
 |producersPerTask
@@ -42,17 +43,14 @@ a|
 - The number of Kafka producers to use per datastream task
 - Value must lie within the range `[0, numProducersPerConnector]`
 - Can be overridden at a datastream level by specifying a different value for the same property in https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-metadata[datastream metadata]
-|
 |1
 
 |metricsNamesPrefix
 |Prefix to prepend to emitted metrics
-|
 |KafkaTransportProvider
 
 |topic.*
 |Kafka topic configuration
-|
 a|
 - `retention.ms`: `1.21e+9 (=14 days)`
 - `min.insync.replicas`: `2`
@@ -90,5 +88,8 @@ a|
 
 |eventWriteRate
 |The rate of events written to Kafka
+
+|eventTransportErrorRate
+|The rate of errors encountered when data is sent to destination
 
 |===
