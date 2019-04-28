@@ -17,11 +17,11 @@ In this use case, we create Brooklin datastreams to publish text file contents t
    ```
 2. Start a ZooKeeper server
    ```bash
-   bin/zookeeper-server-start.sh config/zookeeper.properties &
+   bin/zookeeper-server-start.sh config/zookeeper.properties >/dev/null &
    ```
 3. Start a Kafka server
    ```bash
-   bin/kafka-server-start.sh config/server.properties &
+   bin/kafka-server-start.sh config/server.properties >/dev/null &
    ```
 
 ### 2. Set up Brooklin
@@ -33,14 +33,14 @@ In this use case, we create Brooklin datastreams to publish text file contents t
     ```
 3. Run Brooklin
     ```bash
-    bin/brooklin-server-start.sh config/server.properties &
+    bin/brooklin-server-start.sh config/server.properties >/dev/null 2>&1 &
     ```
 ### 3. Create a Datastream
 1. Create a datastream to stream the contents of any file of your choice to Kafka.  
     ```bash
     # Replace NOTICE below with a file path of your choice or leave it as 
     # is if you would like to use the NOTICE file as an example text file
-    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-file-datastream -s NOTICE -c file -p 1 -t kafka -m '{"owner":"test-user"}'
+    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-file-datastream -s NOTICE -c file -p 1 -t kafkaTransportProvider -m '{"owner":"test-user"}'
     ```
 
     Here are the options we used to create this datastream:
@@ -51,7 +51,7 @@ In this use case, we create Brooklin datastreams to publish text file contents t
     -s NOTICE                      Datastream source URI (source file path in this case)
     -c file                        Connector name ("file" refers to FileConnector)
     -p 1                           Number of source partitions
-    -t kafka                       Transport provider name ("kafka" refers to KafkaTransportProvider)
+    -t kafkaTransportProvider      Transport provider name
     -m '{"owner":"test-user"}'     Datastream metadata (specifying datastream owner is mandatory)
     ```
 
