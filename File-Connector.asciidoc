@@ -71,4 +71,4 @@ a|
 |===
 
 == Metrics
-`FileConnector` does not expose any connector-specific metrics. Only https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#general-metrics[general connector metrics] are provided.
+`FileConnector` does not expose any connector-specific metrics. Only https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#general-metrics[general connector metrics] are provided.
