@@ -31,10 +31,10 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 3. Edit these two config files to specify different values for the `log.dirs`, `zookeeper.connect`, and `listeners` config properties. You can do this manually or use the commands below.
    ```bash
    sed -ie 's/\/tmp\/kafka-logs/\/tmp\/kafka-logs\/src/; s/localhost:2181/localhost:2181\/src/' config/server-src.properties 
-   echo listeners=PLAINTEXT://:9092 >> config/server-src.properties
+   echo listeners=PLAINTEXT://:9093 >> config/server-src.properties
 
    sed -ie 's/\/tmp\/kafka-logs/\/tmp\/kafka-logs\/dest/; s/localhost:2181/localhost:2181\/dest/' config/server-dest.properties
-   echo listeners=PLAINTEXT://:9093 >> config/server-dest.properties
+   echo listeners=PLAINTEXT://:9092 >> config/server-dest.properties
    ```
 
 3. Start a ZooKeeper server
@@ -51,18 +51,18 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### 2. Create Kafka Topics in the Source Server
 1. Create three topics in the source Kafka server
    ```bash
-   bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1 
-   bin/kafka-topics.sh --topic second-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1  
-   bin/kafka-topics.sh --topic third-topic --bootstrap-server localhost:9092 --create --replication-factor 1 --partitions 1
+   bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9093 --create --replication-factor 1 --partitions 1 
+   bin/kafka-topics.sh --topic second-topic --bootstrap-server localhost:9093 --create --replication-factor 1 --partitions 1  
+   bin/kafka-topics.sh --topic third-topic --bootstrap-server localhost:9093 --create --replication-factor 1 --partitions 1
    ```
 
 2. Populate the topics you created with some data
    ```bash
    # We use the LICENSE and NOTICE files packaged in the Kafka tarball
 
-    cat LICENSE | bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9092
-    cat NOTICE | bin/kafka-console-producer.sh --topic second-topic --broker-list localhost:9092
-    cat NOTICE | bin/kafka-console-producer.sh --topic third-topic --broker-list localhost:9092 
+    cat LICENSE | bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9093
+    cat NOTICE | bin/kafka-console-producer.sh --topic second-topic --broker-list localhost:9093
+    cat NOTICE | bin/kafka-console-producer.sh --topic third-topic --broker-list localhost:9093
    ```
 
 ### 3. Set up Brooklin
@@ -84,7 +84,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     > The pattern we specify intentionally excludes `third-topic`.
 
     ```bash
-    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s "kafka://localhost:9092/^(first|second)-topic$" -c kafkaConnector -t kafkaTransportProvider -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s "kafka://localhost:9093/^(first|second)-topic$" -c kafkaConnector -t kafkaTransportProvider -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
     ```
 
     Here are the options we used to create this datastream:
@@ -92,7 +92,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     -o CREATE                                         The operation is datastream creation
     -u http://localhost:32311/                        Datstream Management Service URI
     -n first-file-datastream                          Datastream name
-    -s kafka://localhost:9092/^(first|second)-topic$  Datastream source URI
+    -s kafka://localhost:9093/^(first|second)-topic$  Datastream source URI
     -c kafkaConnector                                 Connector name ("kafkaConnector" refers to KafkaMirrorConnector)
     -t kafkaTransportProvider                         Transport provider name ("kafkaTransportProvider" refers to KafkaTransportProvider)
     -m '{"owner":"test-user",
@@ -127,20 +127,20 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 2. Verify the created topics have the right contents by running:
    ```bash
-   bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9093 --from-beginning
-   bin/kafka-console-consumer.sh --topic second-topic --bootstrap-server localhost:9093 --from-beginning
+   bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9092 --from-beginning
+   bin/kafka-console-consumer.sh --topic second-topic --bootstrap-server localhost:9092 --from-beginning
    ```
 
 ### 6. See Mirroring in Action!
 
 1. Use the Kafka console consumer to read from the Kafka topic, `first-topic`, that Brooklin created in the destination server.
    ```bash
-   bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9093 --from-beginning
+   bin/kafka-console-consumer.sh --topic first-topic --bootstrap-server localhost:9092 --from-beginning
    ```
 
 2. Open another terminal window, and launch the Kafka console producer configuring it to write to `first-topic` in the source server. 
    ```bash
-   bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9092 
+   bin/kafka-console-producer.sh --topic first-topic --broker-list localhost:9093 
    ```
 
 3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1. You should see the message you typed getting mirrored to the destination server.
