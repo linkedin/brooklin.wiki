@@ -41,10 +41,6 @@ Number of threads in the thread
 
 pool used for reading input files
 |5
-
-|numPartitions
-|Number of input file partitions
-|1
 |===
 
 == Diagnostics
