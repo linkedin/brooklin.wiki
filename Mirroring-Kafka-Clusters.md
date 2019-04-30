@@ -122,6 +122,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### 5. Verify Topic Mirroring
 1. Verify that only `first-topic` and `second-topic` were created in the destination Kafka server by running:
    ```bash
+   # Assuming the current directory is Kafka's root directory
    bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
    ```
 
@@ -149,6 +150,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### 7. Pause and Resume
 - You can stop mirroring temporarily by pausing the datasteam
   ```bash
+  # Assuming the current directory is Brooklin's root directory
   bin/brooklin-rest-client.sh -o PAUSE -n first-mirroring-stream -u http://localhost:32311/ 
   ```
 
