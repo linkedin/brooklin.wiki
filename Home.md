@@ -7,6 +7,6 @@ Brooklin is a distributed system for streaming data between various heterogeneou
 Some of its common use cases are:
 - Mirroring Kafka clusters
 - Streaming database change events in [Change Data Capture](https://en.wikipedia.org/wiki/Change_data_capture) scenarios
-- Moving data from between cloud and on-prem services in real time
+- Moving data between cloud and on-prem services in real time
 - Making cold data from Apache Hadoop available as adjunct data for real-time stream processing
 
