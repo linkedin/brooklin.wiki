@@ -84,7 +84,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     > The pattern we specify intentionally excludes `third-topic`.
 
     ```bash
-    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s "kafka://localhost:9093/^(first|second)-topic$" -c kafkaMirroringConnector -t kafkaTransportProvider -m '{"owner":"test-user","system.reuseExistingDestination":"false"}'
+    bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s "kafka://localhost:9093/^(first|second)-topic$" -c kafkaMirroringConnector -t kafkaTransportProvider -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' 2>/dev/null
     ```
 
     Here are the options we used to create this datastream:
@@ -109,7 +109,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 2. Verify the datastream creation by requesting all datastream metadata from Brooklin.
    ```bash
-   bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/
+   bin/brooklin-rest-client.sh -o READALL -u http://localhost:32311/ 2>/dev/null
    ```
 
    > Notice the `connectionString` values under `source` and `destination`
