@@ -122,7 +122,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### 5. Verify Topic Mirroring
 1. Verify that only `first-topic` and `second-topic` were created in the destination Kafka server by running:
    ```bash
-   bin/kafka-topics.sh --bootstrap-server localhost:9093 --list
+   bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
    ```
 
 2. Verify the created topics have the right contents by running:
