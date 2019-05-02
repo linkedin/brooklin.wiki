@@ -60,7 +60,7 @@
   - Fully-qualified `TransportProvider` factory class name
   - Factory class must implement the [`TransportProviderAdminFactory`](https://github.com/linkedin/brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProviderAdminFactory.java) interface
   - `<transportProviderName>` must match one of the names specified in [`brooklin.server.transportProviderNames`](#brooklinservertransportprovidernames)
-  - One such property is required for every `Connector` name specified in [`brooklin.server.transportProviderNames`](#brooklinservertransportprovidernames)
+  - One such property is required for every `TransportProvider` name specified in [`brooklin.server.transportProviderNames`](#brooklinservertransportprovidernames)
   - Please refer to individual `TransportProvider` wiki pages for specific config properties
 
 #### `brooklin.server.transportProviderNames` <sup>(Required)</sup>
