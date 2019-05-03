@@ -69,16 +69,12 @@ a|
 
 |retryCount
 |
-The maximum number of times to attempt sending data 
-
-to Kafka in case of failure
+The maximum number of times to attempt sending data to Kafka in case of failure
 |5
 
 |retrySleepDurationMs
 a|
-The time duration (in milliseconds) to wait between
-
-successive attempts of sending data to Kafka in case
+The time duration (in milliseconds) to wait between successive attempts of sending data to Kafka in case
 
 of failure
 |
@@ -88,18 +84,14 @@ of failure
 
 |pausePartitionOnError
 |
-A flag indicating whether to auto-pause topic partition
-
-if sending messages to Kafka fails after exhausting
+A flag indicating whether to auto-pause topic partition if sending messages to Kafka fails after exhausting
 
 the max attempts specified by `retryCount`
 |false
 
 |pauseErrorPartitionDurationMs
 |
-The time duration (in milliseconds) to keep a topic partition
-
-paused after encountering send errors, before attempting to
+The time duration (in milliseconds) to keep a topic partition paused after encountering send errors, before attempting to
 
 auto-resume
 |
