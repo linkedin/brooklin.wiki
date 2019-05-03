@@ -84,16 +84,12 @@ of failure
 
 |pausePartitionOnError
 |
-A flag indicating whether to auto-pause topic partition if sending messages to Kafka fails after exhausting
-
-the max attempts specified by `retryCount`
+A flag indicating whether to auto-pause topic partition if sending messages to Kafka fails after exhausting the max attempts specified by `retryCount`
 |false
 
 |pauseErrorPartitionDurationMs
 |
-The time duration (in milliseconds) to keep a topic partition paused after encountering send errors, before attempting to
-
-auto-resume
+The time duration (in milliseconds) to keep a topic partition paused after encountering send errors, before attempting to auto-resume
 |
 600000
 
