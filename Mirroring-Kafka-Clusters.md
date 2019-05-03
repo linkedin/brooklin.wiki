@@ -15,7 +15,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
 ## Instructions
 
-### 1. Set up Two Independent Kafka Servers
+### Set up Two Independent Kafka Servers
 1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
    ```bash
    tar -xzf kafka_2.12-2.2.0.tgz
@@ -48,7 +48,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    bin/kafka-server-start.sh config/server-dest.properties > /dev/null &
    ```
 
-### 2. Create Kafka Topics in the Source Server
+### Create Kafka Topics in the Source Server
 1. Create three topics in the source Kafka server
    ```bash
    bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9093 --create --replication-factor 1 --partitions 1 
@@ -65,7 +65,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     cat NOTICE | bin/kafka-console-producer.sh --topic third-topic --broker-list localhost:9093
    ```
 
-### 3. Set up Brooklin
+### Set up Brooklin
 1. Download the latest tarball (tgz) from [Brooklin releases](https://github.com/linkedin/brooklin/releases/)
 2. Untar the Brooklin tarball
     ```bash
@@ -77,7 +77,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
     bin/brooklin-server-start.sh config/server.properties > /dev/null 2>&1 &
     ```
 
-### 4. Create a Datastream
+### Create a Datastream
 1. Create a datastream to mirror only the first two Kafka topics you created, `first-topic` and `second-topic`, from the source to the destination Kafka server.
 
     > Notice how we use a regex (`-s` option in the command below) to select the topics we are interested in.
@@ -119,7 +119,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    curl -s "http://localhost:32311/health"
    ```
 
-### 5. Verify Topic Mirroring
+### Verify Topic Mirroring
 1. Verify that only `first-topic` and `second-topic` were created in the destination Kafka server by running:
    ```bash
    # Assuming the current directory is Kafka's root directory
@@ -132,7 +132,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
    bin/kafka-console-consumer.sh --topic second-topic --bootstrap-server localhost:9092 --from-beginning
    ```
 
-### 6. See Mirroring in Action!
+### See Mirroring in Action!
 
 1. Use the Kafka console consumer to read from the Kafka topic, `first-topic`, that Brooklin created in the destination server.
    ```bash
@@ -147,7 +147,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1. You should see the message you typed getting mirrored to the destination server.
 
 
-### 7. Pause and Resume
+### Pause and Resume
 - You can stop mirroring temporarily by pausing the datasteam
   ```bash
   # Assuming the current directory is Brooklin's root directory
@@ -159,7 +159,7 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
   bin/brooklin-rest-client.sh -o RESUME -n first-mirroring-stream -u http://localhost:32311/ 
   ```
 
-### 8. Stop Brooklin, Kafka, and ZooKeeper
+### Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
 # Replace <brooklin-dir> and <kafka-dir> with Brooklin and Kafka directories, respectively
