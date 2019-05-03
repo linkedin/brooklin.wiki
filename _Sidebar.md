@@ -1,6 +1,5 @@
 - [[Home]]
 - [[Brooklin Architecture | brooklin-architecture]]
-- [[Brooklin Configuration | brooklin-configuration]]
 - [[Production Use Cases | production-use-cases]]
   - [[Mirroring Kafka Clusters | mirroring-kafka-clusters]]
 - [[Developer Guide | developer-guide]]
@@ -12,6 +11,7 @@
     - [[KafkaMirrorMakerConnector | kafka-mirrormaker-connector]]
   - Transport Providers
     - [[KafkaTransportProvider | kafka-transport-provider]]
+- [[Brooklin Configuration | brooklin-configuration]]
 - [[Test Driving Brooklin | test-driving-brooklin]]
   - [[Streaming Text Files to Kafka | streaming-text-files-to-kafka]]
   - [[Propagating Changes in One Directory to Another | propagating-changes-in-one-directory-to-another]]
