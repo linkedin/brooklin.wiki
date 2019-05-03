@@ -110,7 +110,7 @@ a|
 
 |[[processingDelayLogThreshold]]processingDelayLogThreshold
 |
-The maximum time duration (in milliseconds) to allow between consuming data from Kafka and dispatching it for delivery to destination, before incrementing <<aggregate-numProcessingOverThreshold>>
+The maximum time duration (in milliseconds) to allow between consuming data from Kafka and dispatching it for delivery to destination, before incrementing `<<aggregate-numProcessingOverThreshold,numProcessingOverThreshold>>`
 |
 60000
 
