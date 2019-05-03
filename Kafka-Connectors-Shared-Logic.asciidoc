@@ -51,7 +51,6 @@ a|
 |[[commitIntervalMs]]commitIntervalMs
 a|
 - The time duration (in milliseconds) between successive
-+
 offset commits to Kafka
 - Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
 |
