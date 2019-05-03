@@ -342,7 +342,7 @@ General metrics prefix: `<connectorName>.`
 |The number of Kafka topics
 
 |pollIntervalOverSessionTimeout
-|The number of polls exceeding the maximum session timeout <TODO:?>
+|The number of polls exceeding the configured maximum session timeout of `KafkaConsumer`
 
 |rebalanceRate
 |The rate of rebalances seen by the Kafka consumer
@@ -401,7 +401,7 @@ General metrics prefix: `<connectorName>.`
 |The number of Kafka topics
 
 |pollIntervalOverSessionTimeout
-|The number of polls exceeding the maximum session timeout <TODO:?>
+|The number of polls exceeding the configured maximum session timeout of `KafkaConsumer`
 
 |rebalanceRate
 |The rate of rebalances seen by the Kafka consumer
