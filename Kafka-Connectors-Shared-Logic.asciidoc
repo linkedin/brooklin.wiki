@@ -19,22 +19,14 @@ The configuration properties below are shared across all Kafka connectors in Bro
 
 |defaultKeySerde
 a|
-- Name of `SerDe` (Serializer/Deserializer)
-+
-to use with Kafka topic key
-- Name has to match one of the values
-+
-specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
+- Name of `SerDe` (Serializer/Deserializer) to use with Kafka topic key
+- Name has to match one of the values specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
 d|(None)
 
 |defaultValueSerde
 a|
-- Name of `SerDe` (Serializer/Deserializer)
-+
-to use with Kafka topic value
-- Name has to match one of the values
-+
-specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
+- Name of `SerDe` (Serializer/Deserializer) to use with Kafka topic value
+- Name has to match one of the values specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverserdenames[`brooklin.server.serdeNames`]
 d|(None)
 
 |isGroupIdHashingEnabled
@@ -60,21 +52,15 @@ offset commits to Kafka
 
 |commitTimeout
 a|
-- The timeout (in milliseconds) to spend waiting 
-+
-in calls to `commitSync` on the `KafkaConsumer`
+- The timeout (in milliseconds) to spend waiting in calls to `commitSync` on the `KafkaConsumer`
 - Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
 |
 30 sec
 
 |[[pollTimeoutMs]]pollTimeoutMs
 a|
-- The timeout (in milliseconds) to spend waiting 
-+
-in poll calls to Kafka if no data is available
-- Specifying a value of `0` causes the `KafkaConsumer`
-+
-to return immediately if no data is available
+- The timeout (in milliseconds) to spend waiting in poll calls to Kafka if no data is available
+- Specifying a value of `0` causes the `KafkaConsumer` to return immediately if no data is available
 - Must be in the range `[0, Long.MAX_VALLUE]` (inclusive)
 |
 30000
@@ -124,18 +110,12 @@ auto-resume
 |daemonThreadIntervalInSeconds
 a|
 - The time duration between successive attempts to restart unhealthy `DatastreamTasks` 
-- Also used as the initial delay before checking 
-+
-the `DatastreamTasks` health status for the first time
+- Also used as the initial delay before checking the `DatastreamTasks` health status for the first time
 |300 sec
 
 |nonGoodStateThresholdMs
 a|
-- The maximum time duration (in milliseconds) to allow 
-+
-between successive polls from Kafka, before 
-+
-a `DatastreamTask` is deemed unhealthy
+- The maximum time duration (in milliseconds) to allow between successive polls from Kafka, before a `DatastreamTask` is deemed unhealthy
 - Must be in the range `[60000, Long.MAX_VALUE]` (inclusive)
 |
 600000
