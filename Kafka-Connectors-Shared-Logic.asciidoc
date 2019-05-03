@@ -59,6 +59,15 @@ offset commits to Kafka
 
 (=1 min)
 
+|commitTimeout
+a|
+- The timeout (in milliseconds) to spend waiting 
++
+in calls to `commitSync` on the `KafkaConsumer`
+- Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
+|
+30 sec
+
 |[[pollTimeoutMs]]pollTimeoutMs
 a|
 - The timeout (in milliseconds) to spend waiting 
