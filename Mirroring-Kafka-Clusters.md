@@ -114,9 +114,9 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 
    > Notice the `connectionString` values under `source` and `destination`
 
-3. Additionally, you can view some more information about the different `Datastreams` and `DatastreamTasks` by querying the health monitoring REST endpoint of the Datastream Management Service.
+3. Additionally, you can view some more information about the different `Datastreams` and `DatastreamTasks` by querying the diagnostics REST endpoint.
    ```bash
-   curl -s "http://localhost:32311/health"
+   curl -s "http://localhost:32311/diag?q=status&type=connector&scope=kafkaMirroringConnector&content=datastream_state?datastream=first-mirroring-stream"
    ```
 
 ### Verify Topic Mirroring
