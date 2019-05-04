@@ -151,12 +151,12 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 - You can stop mirroring temporarily by pausing the datasteam
   ```bash
   # Assuming the current directory is Brooklin's root directory
-  bin/brooklin-rest-client.sh -o PAUSE -n first-mirroring-stream -u http://localhost:32311/ 
+  bin/brooklin-rest-client.sh -o PAUSE -n first-mirroring-stream -u http://localhost:32311/ 2>/dev/null
   ```
 
 - Similarly, you can re-enable mirroring by resuming the datastream
   ```bash
-  bin/brooklin-rest-client.sh -o RESUME -n first-mirroring-stream -u http://localhost:32311/ 
+  bin/brooklin-rest-client.sh -o RESUME -n first-mirroring-stream -u http://localhost:32311/ 2>/dev/null
   ```
 
 ### Stop Brooklin, Kafka, and ZooKeeper
