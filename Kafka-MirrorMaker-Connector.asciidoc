@@ -6,7 +6,7 @@ toc::[]
 
 == Overview
 - `KafkaMirrorMakerConnector` is intended for consuming multiple topics in a Kafka cluster via regular expression patterns.
-- It is also capable of propagating the data to be produced into multiple topics in the destination Kafka cluster
+- `KafkaMirrorMakerConnector` is optimized for Kafka clusters mirroring scenarios
 
 == Summary
 [cols="h,d"]
