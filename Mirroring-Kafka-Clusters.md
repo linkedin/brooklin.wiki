@@ -162,9 +162,10 @@ In this use case, we set up two independent Kafka brokers locally, and use Brook
 ### Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
-# Replace <brooklin-dir> and <kafka-dir> with Brooklin and Kafka directories, respectively
+cd brooklin-1.0.0 
+bin/brooklin-server-stop.sh
 
-<brooklin-dir>/bin/brooklin-server-stop.sh
-<kafka-dir>/bin/kafka-server-stop.sh
-<kafka-dir>/bin/zookeeper-server-stop.sh
+cd kafka_2.12-2.2.0
+bin/kafka-server-stop.sh
+bin/zookeeper-server-stop.sh
 ```
