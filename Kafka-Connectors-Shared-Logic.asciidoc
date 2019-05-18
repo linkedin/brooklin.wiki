@@ -116,10 +116,6 @@ The maximum time duration (in milliseconds) to allow between consuming data from
 
 (=1 min)
 
-|[[enableKafkaPositionTracker]]enableKafkaPositionTracker
-| <TODO>
-|false
-
 |consumerFactoryClassName
 a|
 - Fully-qualified class name of Kafka consumer factory
