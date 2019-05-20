@@ -17,7 +17,7 @@ Brooklin requires Java 8+.
 
 2. Untar the ZooKeeper tarball
    ```bash
-   tar xzvf zookeeper-3.4.14.tar.gz
+   tar -xzf zookeeper-3.4.14.tar.gz
    cd zookeeper-3.4.14 
    ```
 
