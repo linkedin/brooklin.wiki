@@ -7,6 +7,9 @@ In this use case, we create Brooklin datastreams to publish text file contents t
 - Connector: [`FileConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-file-connector/src/main/java/com/linkedin/datastream/connectors/file/FileConnector.java)
 - Transport Provider: [`KafkaTransportProvider`](https://github.com/linkedin/brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProvider.java)
 
+## Prerequisites
+Brooklin requires Java 8+.
+
 ## Instructions
 
 ### 1. Set up Kafka  
