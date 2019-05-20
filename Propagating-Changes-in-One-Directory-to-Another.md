@@ -7,6 +7,9 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
 - Connector: [`DirectoryConnector`](https://github.com/linkedin/brooklin/blob/master/datastream-directory/src/main/java/com/linkedin/datastream/connectors/directory/DirectoryConnector.java)
 - Transport Provider: [`DirectoryTransportProvider`](https://github.com/linkedin/brooklin/blob/master/datastream-directory/src/main/java/com/linkedin/datastream/server/DirectoryTransportProvider.java)
 
+## Prerequisites
+Brooklin requires Java 8+.
+
 ## Instructions
 
 ### 1. Set up ZooKeeper
