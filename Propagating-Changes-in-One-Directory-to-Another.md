@@ -89,7 +89,9 @@ Brooklin requires Java 8+.
 ### 5. Stop Brooklin and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
-# Replace <brooklin-dir> and <zookeeper-dir> with Brooklin and ZooKeeper directories, respectively
-<brooklin-dir>/bin/brooklin-server-stop.sh
-<zookeeper-dir>/bin/zkServer.sh stop conf/zoo_sample.cfg
+cd brooklin-1.0.0
+bin/brooklin-server-stop.sh
+
+cd zookeeper-3.4.14
+bin/zkServer.sh stop conf/zoo_sample.cfg
 ```
