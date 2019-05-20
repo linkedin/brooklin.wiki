@@ -76,7 +76,7 @@ Brooklin requires Java 8+.
 ### 4. Verify the Data Transfer to Kafka
 1. Verify a Kafka topic has been created to hold the data of your newly created datastream. The topic name will have the datastream name (i.e. `first-file-datastream`) as a prefix.
     ```bash
-    cd <kafka-dir>  # Replace with Kafka directory
+    cd kafka_2.12-2.2.0
     bin/kafka-topics.sh --list --bootstrap-server localhost:9092
     ```
 
@@ -102,8 +102,10 @@ Feel free to create more datastreams to publish more files to Kafka.
 ### 6. Stop Brooklin, Kafka, and ZooKeeper
 When you are done, run the following commands to stop all running apps.
 ```bash
-# Replace <brooklin-dir> and <kafka-dir> with Brooklin and Kafka directories, respectively
-<brooklin-dir>/bin/brooklin-server-stop.sh
-<kafka-dir>/bin/kafka-server-stop.sh
-<kafka-dir>/bin/zookeeper-server-stop.sh
+cd brooklin-1.0.0
+bin/brooklin-server-stop.sh
+
+cd kafka_2.12-2.2.0
+bin/kafka-server-stop.sh
+bin/zookeeper-server-stop.sh
 ```
