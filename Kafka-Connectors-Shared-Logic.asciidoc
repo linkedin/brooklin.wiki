@@ -123,6 +123,18 @@ a|
 |
 https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConsumerFactoryImpl.java[KafkaConsumerFactoryImpl]
 
+|enablePositionTracker
+a|
+- If set to true, will utilize an instance of the https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaPositionTracker.java[KafkaPositionTracker] class per connector task to keep track of the consumer's position when reading each topic partition.
+- If enabled, this data can be queried using the <<Diagnostics, Diagnostics>> endpoints.
+|true
+
+|enableBrokerOffsetFetcher
+a|
+- Used only if `enablePositionTracker` is also set to `true`.
+- If set to true, the https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaPositionTracker.java[KafkaPositionTracker] instances created for this connector will periodically query brokers whenever their offset data is stale.
+|true
+
 |consumer.*
 |Kafka consumer configuration properties
 a|
@@ -206,52 +218,14 @@ each with its `status` property set to a JSON-serialized https://github.com/link
 !Subquery 
 m!position
 
-!Subquery Params
-a!
-*Optional* 
-
-* `offsets`
-
-** A boolean indicating whether to return time-based vs. offset-based position data for the retrieved `DatastreamTasks`
-** Default is `false` (time-based)
-+
-*Example* 
-+
-`position?offsets=true`
-+
-*Constraints*
-+
-Setting it to `true` requires https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-enablekafkapositiontracker[`enableKafkaPositionTracker`] to be `true`
-
-* `datastream`: Name of datastream to limit results to
-+
-*Example*
-+
-`position?datastream=:datastreamName`
-+
-*Constraints*
-+
-Datastream must exist
-
-* `topic`: Name of Kafka topic to limit results to
-+
-*Example*
-+
-`position?topic=:topicName`
-+
-*Constraints*
-+
-Topic must exist
-
 !Response
 a!
 Content-Type:: `application/json`
 
 Schema::
-- A paged list of one or more https://github.com/linkedin/brooklin/wiki/REST-Endpoints#servercomponenthealth[`ServerComponentHealth`] objects,
-each with its `status` property set to a JSON-serialized https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#datastreampositionresponse[`DatastreamPositionResponse`]
+* A paged list of one or more https://github.com/linkedin/brooklin/wiki/REST-Endpoints#servercomponenthealth[`ServerComponentHealth`] objects. 
 
-- The `ServerComponentHealth` objects appear under an `elements` key as in the example below
+* The `ServerComponentHealth` objects appear under an `elements` key as in the example below
 
 [source,json]
 ----
@@ -265,6 +239,36 @@ each with its `status` property set to a JSON-serialized https://github.com/link
   }
 }
 ----
+
+* If `query` was set to `status`: each `ServerComponentHealth` object will contain a JSON-serialized string in its `status` field. This string is the serialization of a list of position data tuples.
+
+[source,json]
+----
+[
+  {
+    "key": {},
+    "value": {}
+  },
+]
+----
+
+* If `query` was set to `allStatus`: each `ServerComponentHealth` object will contain a JSON-serialized string in its `status` field. This string is `Map` of hostnames to a list of position data tuples.
+
+[source,json]
+----
+{
+  "[string]": [
+    {
+      "key": {},
+      "value": {}
+    }
+  ]
+}
+----
+
+* A position data tuple is a Map with two fields: `key` and `value`
+** The value for the `key` field in the tuple will be a <<KafkaPositionKey, KafkaPositionKey>> object.
+** The value for the `value` field in the tuple will be a <<KafkaPositionValue, KafkaPositionValue>> object.
 !===
 
 |===
@@ -439,50 +443,63 @@ Reference source file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Associates each topic partition with the number of in-flight messages
 |===
 
-=== `DatastreamPositionResponse`
-Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/DatastreamPositionResponse.java[`com.linkedin.datastream.common.diag.DatastreamPositionResponse`]
+=== `KafkaPositionKey`
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/KafkaPositionKey.java[`com.linkedin.datastream.common.diag.KafkaPositionKey`]
 
 [cols="m,m,d"]
 |===
 |Field Name |Type |Description
 
-|datastreamToPhysicalSources 
-|map
-a|
-- Associates a datastream name with a list of topic partitions
-- Key is datastream name
-- Value is a <<PhysicalSources, `PhysicalSources`>> object
+|topic 
+|String
+|The Kafka topic we are consuming from
+
+|partition
+|int
+|The Kafka partition we are consuming from
+
+
+|datastreamTaskPrefix
+|String
+|The task prefix of the DatastreamTask the connector has been assigned (which is causing this topic partition to be consumed)
+
+|datastreamTaskName
+|String
+|The task name of the DatastreamTask the connector has been assigned (which is causing this topic partition to be consumed)
+
+|connectorTaskStartTime
+|Long
+|The time (in milliseconds since the Unix epoch) at which consumption of this topic partition started.
 |===
 
-=== `PhysicalSources`
-Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/PhysicalSources.java[`com.linkedin.datastream.common.diag.PhysicalSources`]
+=== `KafkaPositionValue`
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/KafkaPositionValue.java[`com.linkedin.datastream.common.diag.KafkaPositionValue`]
 
 [cols="m,m,d"]
 |===
 |Field Name |Type |Description
 
-|physicalSourceToPosition 
-|map
-a|
-* Associates a topic partition with the following position information:
-** `positionType`
-+
-*** Possible values are: `eventTime`, `kafkaOffset` 
-*** Value depends on the https://github.com/linkedin/brooklin/wiki/Kafka-Connector#diagnostics[`offsets` subquery parameter specified in diagnostics URL]
+|brokerOffset
+|Long
+|The latest offset (the offset of the last produced message) on the Kafka broker for this topic partition. If the consumer is also at this position, then it is completely caught up and has no more messages to process.
 
-** `sourceQueriedTimeMs`
-+
-The time (in milliseconds from the Unix epoch) data was most recently fetched from the Kafka consumer 
+|consumerOffset
+|Long
+|The current offset that the Kafka consumer has for this topic partition. When the consumer receives new messages for this topic partition, the received messages will have an offset greater than or equal to this value.
 
-** `sourcePosition`
-+
-The latest/newest position available in the source Kafka topic
+|assignmentTime
+|Long
+|The time (in milliseconds since the Unix epoch) that we were assigned this topic partition.
 
-** `consumerProcessedTimeMs`
-+
-The time (in milliseconds from the Unix epoch) that the consumer processed data from the source Kafka topic
+|lastRecordReceivedTimestamp
+|Long
+|The timestamp (in milliseconds since the Unix epoch) of the last record that we received from this topic partition.
 
-** `consumerPosition`
-+
-The position of the last message of the datastream consumer
+|lastBrokerQueriedTime
+|Long
+|The last time (in milliseconds since the Unix epoch) that we queried a broker for its latest offset data -- either by reading metrics data provided by the consumer, or by querying the broker for its latest offset data directly.
+
+|lastNonEmptyPollTime
+|Long
+|The last time that the consumer received messages for this topic partition.
 |===
