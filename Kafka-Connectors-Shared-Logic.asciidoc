@@ -34,17 +34,17 @@ a|
 * A flag indicating whether Kafka consumer group ID should be hashed
 * If `true`, the consumer group ID for a datastream is set to `<clusterName>.<groupIdMD5Hash>`, where:
 ** `<clusterName>`: Brooklin cluster name
-** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`metadata.system.taskPrefix`] property of the datastream
+** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-metadata[`metadata.system.taskPrefix`] property of the datastream
 * If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
-** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`] of the datastream
-** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`destination.connectionString`] of the datastream
+** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-source-connectionstring[`source.connectionString`] of the datastream
+** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-destination-connectionstring[`destination.connectionString`] of the datastream
 |false
 
 |[[commitIntervalMs]]commitIntervalMs
 a|
 - The time duration (in milliseconds) between successive
 offset commits to Kafka
-- Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
+- Must be in the range `[0, Long.MAX_VALUE]` (inclusive)
 |
 60000 
 
@@ -53,9 +53,11 @@ offset commits to Kafka
 |[[commitTimeout]]commitTimeout
 a|
 - The timeout (in milliseconds) to spend waiting in calls to `commitSync` on the `KafkaConsumer`
-- Must be in the range `[0, Log.MAX_VALUE]` (inclusive)
+- Must be in the range `[0, Long.MAX_VALUE]` (inclusive)
 |
-30 sec
+30000
+
+(=30 sec)
 
 |[[pollTimeoutMs]]pollTimeoutMs
 a|
@@ -69,12 +71,12 @@ a|
 
 |retryCount
 |
-The maximum number of times to attempt sending data to Kafka in case of failure
+The maximum number of poll attempts to Kafka in case of failure
 |5
 
 |retrySleepDurationMs
 a|
-The time duration (in milliseconds) to wait between successive attempts of sending data to Kafka in case of failure
+The time duration (in milliseconds) to wait between successive poll attempts to Kafka in case of failure
 |
 5000
 
@@ -82,7 +84,7 @@ The time duration (in milliseconds) to wait between successive attempts of sendi
 
 |pausePartitionOnError
 |
-A flag indicating whether to auto-pause topic partition if sending messages to Kafka fails after exhausting the max attempts specified by `retryCount`
+A flag indicating whether to auto-pause topic partition if dispatching data for delivery to the destination system fails
 |false
 
 |pauseErrorPartitionDurationMs
@@ -137,9 +139,7 @@ a|
 
 |consumer.*
 |Kafka consumer configuration properties
-a|
-- `enable.auto.commit`: `false`
-- `auto.offset.reset`: `none`
+d|(None)
 |===
 
 == Diagnostics
@@ -194,7 +194,7 @@ Content-Type:: `application/json`
 
 Schema::
 - A paged list of one or more https://github.com/linkedin/brooklin/wiki/REST-Endpoints#servercomponenthealth[`ServerComponentHealth`] objects,
-each with its `status` property set to a JSON-serialized https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#kafkadatastreamstatesresponse[`KafkaDatastreamStatesResponse`]
+each with its `status` property set to a JSON-serialized https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#kafkadatastreamstatesresponse[`KafkaDatastreamStatesResponse`]
 
 - The `ServerComponentHealth` objects appear under an `elements` key as in the example below
 
