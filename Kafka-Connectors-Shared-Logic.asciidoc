@@ -84,7 +84,7 @@ The time duration (in milliseconds) to wait between successive poll attempts to 
 
 |pausePartitionOnError
 |
-A flag indicating whether to auto-pause topic partition if dispatching data for delivery to the destination system fails
+A flag indicating whether to auto-pause a topic partition if dispatching its data for delivery to the destination system fails
 |false
 
 |pauseErrorPartitionDurationMs
