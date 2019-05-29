@@ -48,9 +48,7 @@ a|
 - `security.protocol`: `SSL` OR `PLAINTEXT` 
 +
 depending on Kafka connection string 
-specified in 
-+
-datastream's https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`] property
+specified in datastream's https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`] property
 |===
 
 === Connector-Specific Configuration
