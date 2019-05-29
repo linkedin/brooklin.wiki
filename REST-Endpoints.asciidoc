@@ -49,14 +49,14 @@ a|
 ** `"PAUSED"`
 ** `"DELETING"`
 
-|source
+|[[datastream-source]]source
 |<<DatastreamSource, DatastreamSource>>
 |
 Source from which the Connector
  
 consumes 
 
-|destination
+|[[datastream-destination]]destination
 |<<DatastreamDestination, DatastreamDestination>>
 |
 Destination to which the Transport 
