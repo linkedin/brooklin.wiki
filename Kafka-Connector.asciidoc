@@ -33,7 +33,26 @@ _(see https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#us
 - `connectorName` is an arbitrary user-supplied name specified in https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[Brooklin configuration] (https://github.com/linkedin/brooklin/wiki/Brooklin-Configuration#brooklinserverconnectornames[`brooklin.server.connectorNames`])
 
 === Shared Configuration
-Configuration properties shared among all Kafka connectors in Brooklin are documented in https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#configuration[Kafka Connectors Shared Logic].
+- Configuration properties shared among all Kafka connectors in Brooklin are documented in https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#configuration[Kafka Connectors Shared Logic].
+- This connector has the following defaults for the configuration property(ies) listed below.
++
+[cols="m,d,m"]
+|===
+|Property |Description |Default
+
+|consumer.*
+|Kafka consumer configuration properties
+a|
+- `enable.auto.commit`: `false`
+- `auto.offset.reset`: `none`
+- `security.protocol`: `SSL` OR `PLAINTEXT` 
++
+depending on Kafka connection string 
+specified in 
++
+datastream's
+ https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`] property
+|===
 
 === Connector-Specific Configuration
 Configuration properties specific to `KafkaConnector` are listed below.
@@ -44,7 +63,7 @@ Configuration properties specific to `KafkaConnector` are listed below.
 |whiteListedClusters
 a|
 - A comma-separated list of Kafka brokers, e.g. `host1:port1,host2:port2`
-- Any datastream using this connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#datastream[`source.connectionString`]
+- Any datastream using this connector must specify one of these Kafka brokers in its https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`]
 d|(None)
 
 |===
