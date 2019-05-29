@@ -50,8 +50,7 @@ a|
 depending on Kafka connection string 
 specified in 
 +
-datastream's
- https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`] property
+datastream's https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`] property
 |===
 
 === Connector-Specific Configuration
