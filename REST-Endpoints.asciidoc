@@ -79,7 +79,7 @@ Reference schema file: https://github.com/linkedin/brooklin/blob/master/datastre
 |===
 |Field Name |Type |Description
 
-|connectionString 
+|[[source-connectionString]]connectionString 
 |string
 |Connection string representing source to consume from
 
