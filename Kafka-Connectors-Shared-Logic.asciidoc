@@ -36,8 +36,8 @@ a|
 ** `<clusterName>`: Brooklin cluster name
 ** `<groupIdMD5Hash>`: The MD5 hash of https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-metadata[`metadata.system.taskPrefix`] property of the datastream
 * If `false`, the consumer group ID for a datastream is set to `<sourceConnectionString>-to-<destConnectionString>`, where:
-** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-source-connectionstring[`source.connectionString`] of the datastream
-** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-destination-connectionstring[`destination.connectionString`] of the datastream
+** `<sourceConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-source[`source.connectionString`] of the datastream
+** `<destConnectionString>`: https://github.com/linkedin/brooklin/wiki/REST-Endpoints#user-content-datastream-destination[`destination.connectionString`] of the datastream
 |false
 
 |[[commitIntervalMs]]commitIntervalMs
