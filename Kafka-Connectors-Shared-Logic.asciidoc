@@ -309,7 +309,7 @@ General metrics prefix: `<connectorName>.`
 |Metric Name |Description
 
 |clientPollOverTimeout
-|The number of times polling Kafka consumer exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-polltimeoutms[`pollTimeoutMs`] in calls to `KafkaConsumer::poll(long)` calls, by more than 1 sec
+|The number of times polling Kafka consumer exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#user-content-polltimeoutms[`pollTimeoutMs`] in calls to `KafkaConsumer::poll(long)`, by more than 1 sec
 
 |errorRate
 |The rate of errors encountered when data is dispatched for delivery to the destination system
@@ -318,7 +318,7 @@ General metrics prefix: `<connectorName>.`
 |The rate of bytes processed and dispatched for delivery to destination
 
 |eventsProcessedRate
-|The rate of Kafka record consumption
+|The rate of Kafka records processed and dispatched for delivery to destination
 
 |numAutoPausedPartitionsAwaitingDestTopic
 |The number of auto-paused topic partitions awaiting destination topic creation
@@ -336,7 +336,7 @@ General metrics prefix: `<connectorName>.`
 |The number of Kafka topic partitions
 
 |[[aggregate-numProcessingOverThreshold]]numProcessingOverThreshold
-|The number of times dispatching records to destination exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-processingdelaylogthreshold[`processingDelayLogThreshold`]
+|The number of times dispatching records to destination exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#user-content-processingdelaylogthreshold[`processingDelayLogThreshold`]
 
 |numTopics
 |The number of Kafka topics
@@ -374,7 +374,7 @@ General metrics prefix: `<connectorName>.`
 |The rate of bytes processed and dispatched for delivery to destination
 
 |eventsProcessedRate
-|The rate of Kafka record consumption
+|The rate of Kafka records processed and dispatched for delivery to destination
 
 |numAutoPausedPartitionsAwaitingDestTopic
 |The number of auto-paused topic partitions awaiting destination topic creation
@@ -395,13 +395,10 @@ General metrics prefix: `<connectorName>.`
 |The rate of polls performed using the Kafka consumer
 
 |numProcessingOverThreshold
-|The number of times dispatching records to destination exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Configuration-and-Data-Models#user-content-processingdelaylogthreshold[`processingDelayLogThreshold`]
+|The number of times dispatching records to destination exceeds https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#user-content-processingdelaylogthreshold[`processingDelayLogThreshold`]
 
 |numTopics
 |The number of Kafka topics
-
-|pollIntervalOverSessionTimeout
-|The number of polls exceeding the configured maximum session timeout for `KafkaConsumer`
 
 |rebalanceRate
 |The rate of rebalances seen by the Kafka consumer
