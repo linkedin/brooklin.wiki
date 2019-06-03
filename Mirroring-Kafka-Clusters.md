@@ -1,5 +1,6 @@
 # Contents
 - [Overview](#overview)
+- [Prerequisites](#prerequisites)
 - [Instructions](#instructions)
   - [Set up Two Independent Kafka Servers](#set-up-two-independent-kafka-servers)
   - [Create Kafka Topics in the Source Server](#create-kafka-topics-in-the-source-server)
@@ -11,7 +12,13 @@
   - [Stop Brooklin, Kafka, and ZooKeeper](#stop-brooklin-kafka-and-zookeeper)
 
 ## Overview
-In this use case, we set up two independent Kafka brokers locally, and use Brooklin to selectively mirror a subset of topics between them.  
+In this use case, we set up two independent Kafka brokers locally, and use Brooklin to selectively mirror a subset of topics between them.
+
+## Prerequisites
+Install Java Development Kit 8 or higher if you do not already have it. Here are some options:
+- [OpenJDK](https://openjdk.java.net/install/)
+- [Azul's Zulu](https://www.azul.com/downloads/zulu/)
+- [Oracle Java SE Development Kit 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) 
 
 ## Instructions
 
