@@ -8,7 +8,10 @@ In this use case, we create Brooklin datastreams to reflect changes in one file 
 - Transport Provider: [`DirectoryTransportProvider`](https://github.com/linkedin/brooklin/blob/master/datastream-directory/src/main/java/com/linkedin/datastream/server/DirectoryTransportProvider.java)
 
 ## Prerequisites
-Brooklin requires Java 8+.
+Brooklin requires Java Development Kit 8+. Here are some options:
+- [OpenJDK](https://openjdk.java.net/install/)
+- [Azul's Zulu](https://www.azul.com/downloads/zulu/)
+- [Oracle Java SE Development Kit 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
 ## Instructions
 
