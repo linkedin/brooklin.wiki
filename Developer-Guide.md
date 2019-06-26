@@ -11,7 +11,7 @@ To develop Brooklin, you need to have the following dependencies installed:
 ### IDE
 If you do not have a Java IDE set up, you can download and install the latest version of IntelliJ IDEA Community Edition for your platform at https://www.jetbrains.com/idea/download/.
 
-## Building, Testing, and Publishing Brooklin
+## Building and Testing Brooklin
 
 - To clone the Brooklin repository, run the following command from termina/command line:
    ```bash
@@ -50,6 +50,55 @@ If you do not have a Java IDE set up, you can download and install the latest ve
    ```bash
    ./gradlew eclipse
    ```
+
+## Publishing a New Version of Brooklin
+
+### Decide the Next Version
+Brooklin adheres to [Semantic Versioning](https://semver.org/), i.e.
+
+> Given a version number MAJOR.MINOR.PATCH, increment the:
+>
+> MAJOR version when you make incompatible API changes,
+>
+> MINOR version when you add functionality in a backwards-compatible manner, and
+>
+> PATCH version when you make backwards-compatible bug fixes.
+
+### Build New Tarball
+1. Decide which commit to publish as the new version (in the master branch)
+
+2. Make sure your HEAD points at the selected commit. If it isn't, you can do so by running:
+```bash
+# replace <commit> with commit SHA-1
+git checkout <commit>
+```
+
+3. Run the following command to produce a tarball for the new version
+```bash
+# replace <new-version> with new version
+./gradlew releaseTarGz -DprojectVersion=<new-version>
+```
+
+### Publish Artifacts to JFrog Bintray
+
+1. Sign in to Bintray at at https://bintray.com/linkedin/maven/brooklin, preferably using your GitHub account.
+
+3. After signing in successfully, retrieve an API key that you can use to publish Brooklin artifacts:
+   - Click your account name on the upper right corner
+   - Click Edit Profile
+   - Click API Key on the left navigation menu
+
+4. Run the following commands in Brooklin's root directory to specify your publishing credentials:
+```bash
+export BINTRAY_USER=<your-bintray-username>
+export BINTRAY_KEY=<your-API-key>
+```
+
+5. Publish the new version by running:
+```bash
+# replace <new-version> with new version
+./gradlew bintrayUpload -DprojectVersion=<new-version>
+```
 
 ## Contributing to Brooklin
 
