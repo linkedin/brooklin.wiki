@@ -1,6 +1,6 @@
 The examples in this section are primarily intended to demonstrate the fundamental aspects of using Brooklin, such as setting it up, creating datastreams, retrieving datastream metadata, monitoring operation ... etc.
 
-Here is a brief overview of the 2 examples included at the moment:
+Here is a brief overview of the two examples included at the moment:
 1. [Streaming Text Files to Kafka](https://github.com/linkedin/brooklin/wiki/Streaming-Text-Files-to-Kafka)  
    In this example, we create Brooklin datastreams that stream text files from the local file system to a locally deployed Kafka broker.
 
