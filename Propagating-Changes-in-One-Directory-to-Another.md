@@ -40,7 +40,7 @@ Brooklin requires Java Development Kit 8+. Here are some options:
     ```bash
     bin/brooklin-server-start.sh config/dir-sync-example.properties >/dev/null 2>&1 &
     ```
-### 3. Create a Datastream
+### 3. Create a datastream
 1. Create a datastream to sync changes made in a source directory to a destination directory.  
     ```bash
     # Replace <src-dir> and <dest-dir> below with file paths of source and destination 
