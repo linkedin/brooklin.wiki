@@ -2,13 +2,13 @@
 - [Overview](#overview)
 - [Prerequisites](#prerequisites)
 - [Instructions](#instructions)
-  - [Set up Two Independent Kafka Servers](#set-up-two-independent-kafka-servers)
-  - [Create Kafka Topics in the Source Server](#create-kafka-topics-in-the-source-server)
+  - [Set up two independent Kafka servers](#set-up-two-independent-kafka-servers)
+  - [Create Kafka topics in the source server](#create-kafka-topics-in-the-source-server)
   - [Set up Brooklin](#set-up-brooklin)
-  - [Create a Datastream](#create-a-datastream)
-  - [Verify Topic Mirroring](#verify-topic-mirroring)
-  - [See Mirroring in Action!](#see-mirroring-in-action)
-  - [Pause and Resume](#pause-and-resume)
+  - [Create a datastream](#create-a-datastream)
+  - [Verify topic mirroring](#verify-topic-mirroring)
+  - [See mirroring in action!](#see-mirroring-in-action)
+  - [Pause and resume](#pause-and-resume)
   - [Stop Brooklin, Kafka, and ZooKeeper](#stop-brooklin-kafka-and-zookeeper)
 
 ## Overview
@@ -22,7 +22,20 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
 
 ## Instructions
 
-### Set up Two Independent Kafka Servers
+> Instead of carrying out the setup steps below manually, you can use the [Vagrant file](https://github.com/linkedin/brooklin/blob/master/Vagrantfile) we authored to automate setting up Brooklin and Kafka for this demo. Please, refer to https://www.vagrantup.com/intro/getting-started/ for instructions on how 
+> to install and use Vagrant with one of its virtualization provider (e.g. VirtualBox).
+>
+> After completing the steps in the guide above, you may run the commands below to set up Brooklin and Kafka:
+> ```bash
+> git clone https://github.com/linkedin/brooklin.git
+> cd brooklin
+> vagrant up
+> ```
+>
+> After the Vagrant image is successfully set up, you can skip to the "Create a datastream" step below.
+>
+
+### Set up two independent Kafka servers
 1. Download the latest [Kafka tarball](https://www.apache.org/dyn/closer.cgi?path=/kafka/2.2.0/kafka_2.12-2.2.0.tgz) and untar it.
    ```bash
    tar -xzf kafka_2.12-2.2.0.tgz
@@ -55,7 +68,7 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
    bin/kafka-server-start.sh config/server-dest.properties > /dev/null &
    ```
 
-### Create Kafka Topics in the Source Server
+### Create Kafka topics in the source server
 1. Create three topics in the source Kafka server
    ```bash
    bin/kafka-topics.sh --topic first-topic --bootstrap-server localhost:9093 --create --replication-factor 1 --partitions 1 
@@ -84,7 +97,7 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
     bin/brooklin-server-start.sh config/server.properties > /dev/null 2>&1 &
     ```
 
-### Create a Datastream
+### Create a datastream
 1. Create a datastream to mirror only the first two Kafka topics you created, `first-topic` and `second-topic`, from the source to the destination Kafka server.
 
     > Notice how we use a regex (`-s` option in the command below) to select the topics we are interested in.
@@ -126,7 +139,12 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
    curl -s "http://localhost:32311/diag?q=status&type=connector&scope=kafkaMirroringConnector&content=datastream_state?datastream=first-mirroring-stream"
    ```
 
-### Verify Topic Mirroring
+4. If you're using our Vagrant file, you may pipe the output of the above command to `jq` for better JSON formatting:
+   ```bash
+   curl -s "http://localhost:32311/diag?q=status&type=connector&scope=kafkaMirroringConnector&content=datastream_state?datastream=first-mirroring-stream" | jq .
+   ```
+
+### Verify topic mirroring
 1. Verify that only `first-topic` and `second-topic` were created in the destination Kafka server by running:
    ```bash
    cd kafka_2.12-2.2.0
@@ -139,7 +157,7 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
    bin/kafka-console-consumer.sh --topic second-topic --bootstrap-server localhost:9092 --from-beginning
    ```
 
-### See Mirroring in Action!
+### See mirroring in action!
 
 1. Use the Kafka console consumer to read from the Kafka topic, `first-topic`, that Brooklin created in the destination server.
    ```bash
@@ -154,7 +172,7 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
 3. Start typing text in the Kafka producer terminal. Hit enter then observe the Kafka consumer terminal you launched in step 1. You should see the message you typed getting mirrored to the destination server.
 
 
-### Pause and Resume
+### Pause and resume
 - You can stop mirroring temporarily by pausing the datasteam
   ```bash
   cd brooklin-1.0.0
