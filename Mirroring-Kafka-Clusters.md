@@ -22,17 +22,20 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
 
 ## Instructions
 
-> Instead of carrying out the setup steps below manually, you can use the [Vagrant file](https://github.com/linkedin/brooklin/blob/master/Vagrantfile) we authored to automate setting up Brooklin and Kafka for this demo. Please, refer to https://www.vagrantup.com/intro/getting-started/ for instructions on how 
-> to install and use Vagrant with one of its virtualization provider (e.g. VirtualBox).
+> You can skip the initial setup steps if you use the Vagrant file we authored to automate setting up Brooklin 
+> and Kafka for this demo. 
 >
-> After completing the steps in the guide above, you may run the commands below to set up Brooklin and Kafka:
-> ```bash
-> git clone https://github.com/linkedin/brooklin.git
-> cd brooklin
-> vagrant up
-> ```
+> If you would like to do so:
 >
-> After the Vagrant image is successfully set up, you can skip to the "Create a datastream" step below.
+> 1. Please, refer to https://www.vagrantup.com/intro/getting-started/ for instructions on how 
+> to install and use Vagrant with one of its virtualization providers (e.g. VirtualBox).
+>
+> 2. Download [this Vagrant file](https://github.com/linkedin/brooklin/blob/master/Vagrantfile) to a convenient location on your computer and run the command below to set up Brooklin and Kafka:
+>    ```bash
+>    vagrant up
+>    ```
+>
+> 3. After the Vagrant image is successfully set up, you can skip to "Create a datastream" below.
 >
 
 ### Set up two independent Kafka servers
