@@ -70,7 +70,7 @@ Brooklin adheres to [Semantic Versioning](https://semver.org/), i.e.
 >
 > PATCH version when you make backwards-compatible bug fixes.
 
-### Create new release on GitHub
+### Create a new release on GitHub
 1. Decide which commit to publish as the new version (in the master branch)
 
 2. On your local machine, open at terminal window at the root directory of your Brooklin clone. Make sure your HEAD points at the commit you chose in the previous step.
