@@ -9,10 +9,10 @@
 ### Prerequisites
 
 To develop Brooklin, you need to have the following dependencies installed:  
-1. Gradle (https://docs.gradle.org/4.10.3/userguide/installation.html)
-2. JDK 8+ (https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
-3. Git (https://git-scm.com/downloads)
-4. Python 2.3+ (https://www.python.org/downloads/)
+1. Gradle: https://docs.gradle.org/4.10.3/userguide/installation.html
+2. JDK 8+: https://openjdk.java.net/install/
+3. Git: https://git-scm.com/downloads
+4. Python 2.3+: https://www.python.org/downloads/
 
 ### IDE
 If you do not have a Java IDE set up, you can download and install the latest version of IntelliJ IDEA Community Edition for your platform at https://www.jetbrains.com/idea/download/.
