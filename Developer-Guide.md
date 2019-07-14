@@ -6,7 +6,7 @@
 
 ## Development Environment Setup
 
-### Dependencies
+### Prerequisites
 
 To develop Brooklin, you need to have the following dependencies installed:  
 1. Gradle (https://docs.gradle.org/4.10.3/userguide/installation.html)
