@@ -4,4 +4,4 @@ It currently features a single use case: [Mirroring Kafka Clusters](https://gith
 
 Another use case that is currently under active development is propagating change events from MySQL. 
 
-If you are looking for more lightweight examples where you can just test drive Brooklin, please refer to the [Test Driving Brooklin](https://github.com/linkedin/brooklin/wiki/Test-Driving-Brooklin) section.
+If you are looking for more lightweight examples where you can just test drive Brooklin, please refer to the [Test Driving Brooklin](https://github.com/linkedin/brooklin/wiki/Test-Driving-Brooklin) page.
