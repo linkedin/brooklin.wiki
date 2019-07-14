@@ -47,16 +47,6 @@ If you do not have a Java IDE set up, you can download and install the latest ve
    ./gradlew releaseTarGz
    ```
 
-- To generate IntelliJ project (ipr) files:
-   ```bash
-   ./gradlew idea
-   ```
-
-- To generate Eclipse project files:
-   ```bash
-   ./gradlew eclipse
-   ```
-
 ## Publishing a New Version of Brooklin
 
 ### Decide the Next Version
