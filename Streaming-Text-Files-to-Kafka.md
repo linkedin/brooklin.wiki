@@ -41,7 +41,7 @@ Brooklin requires Java Development Kit 8+. Here are some options:
     ```bash
     bin/brooklin-server-start.sh config/server.properties >/dev/null 2>&1 &
     ```
-### 3. Create a Datastream
+### 3. Create a datastream
 1. Create a datastream to stream the contents of any file of your choice to Kafka.  
     ```bash
     # Replace NOTICE below with a file path of your choice or leave it as 
@@ -76,7 +76,7 @@ Brooklin requires Java Development Kit 8+. Here are some options:
    curl -s "http://localhost:32311/health"
    ```
 
-### 4. Verify the Data Transfer to Kafka
+### 4. Verify the data transfer to Kafka
 1. Verify a Kafka topic has been created to hold the data of your newly created datastream. The topic name will have the datastream name (i.e. `first-file-datastream`) as a prefix.
     ```bash
     cd kafka_2.12-2.2.0
@@ -89,7 +89,7 @@ Brooklin requires Java Development Kit 8+. Here are some options:
     bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic <topic-name> --from-beginning
     ```
 
-### 5. Create More datastreams
+### 5. Create more datastreams
 Feel free to create more datastreams to publish more files to Kafka.
 
 - If you wish to delete the datastream you created, you can do so by running:
