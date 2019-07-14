@@ -1,3 +1,9 @@
+# Table of Contents
+* [Development Environment Setup](#Development-Environment-Setup)
+* [Building and Testing Brooklin](#Building-and-Testing-Brooklin)
+* [Publishing a New Version of Brooklin](#Publishing-a-New-Version-of-Brooklin)
+* [Contributing to Brooklin](#Contributing-to-Brooklin)
+
 ## Development Environment Setup
 
 ### Dependencies
@@ -64,20 +70,29 @@ Brooklin adheres to [Semantic Versioning](https://semver.org/), i.e.
 >
 > PATCH version when you make backwards-compatible bug fixes.
 
-### Build New Tarball
+### Create new release on GitHub
 1. Decide which commit to publish as the new version (in the master branch)
 
-2. Make sure your HEAD points at the selected commit. If it isn't, you can do so by running:
-```bash
-# replace <commit> with commit SHA-1
-git checkout <commit>
-```
+2. On your local machine, open at terminal window at the root directory of your Brooklin clone. Make sure your HEAD points at the commit you chose in the previous step.
 
-3. Run the following command to produce a tarball for the new version
+3. Run the following command to produce the new version's tarball
 ```bash
 # replace <new-version> with new version
 ./gradlew releaseTarGz -DprojectVersion=<new-version>
 ```
+
+4. Go to https://github.com/linkedin/brooklin/releases/ and click "Draft a new release".
+
+5. Type the new version in both the "Tag version" and "Release title" text boxes.
+
+6. Set the "Target" select box to the commit you chose in step 1.
+
+7. Upload the new release tarball located under the `./datastream-tools/build/distributions/` directory, to the new GitHub release.
+
+8. Publish the new release.
+
+### Add a new entry to Change Log
+Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/master/CHANGELOG.md) documenting the new version, release date, and all noteworthy changes.
 
 ### Publish Artifacts to JFrog Bintray
 
