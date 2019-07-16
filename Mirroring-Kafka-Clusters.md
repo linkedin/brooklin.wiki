@@ -107,6 +107,7 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
     > The pattern we specify intentionally excludes `third-topic`.
 
     ```bash
+    cd brooklin-1.0.0
     bin/brooklin-rest-client.sh -o CREATE -u http://localhost:32311/ -n first-mirroring-stream -s "kafka://localhost:9093/^(first|second)-topic$" -c kafkaMirroringConnector -t kafkaTransportProvider -m '{"owner":"test-user","system.reuseExistingDestination":"false"}' 2>/dev/null
     ```
 
