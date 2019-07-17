@@ -105,6 +105,9 @@ export BINTRAY_KEY=<your-API-key>
 ./gradlew bintrayUpload -DprojectVersion=<new-version>
 ```
 
+### Update the version shield on the README
+Update the [version shield](https://github.com/linkedin/brooklin/blame/master/README.asciidoc#L4) on the README page. Ideally, we should have been able to use [Shields.io's version badge](https://shields.io/category/version) to reflect the new version automatically, but it is [flaky](https://github.com/badges/shields/issues/658).
+
 ## Contributing to Brooklin
 
 - Contributions are accepted in the form of [Pull Requests](https://help.github.com/articles/using-pull-requests/). 
