@@ -65,21 +65,22 @@ Brooklin adheres to [Semantic Versioning](https://semver.org/), i.e.
 
 2. On your local machine, open at terminal window at the root directory of your Brooklin clone. Make sure your HEAD points at the commit you chose in the previous step.
 
-3. Run the following command to produce the new version's tarball
+3. Edit [gradle/maven.gradle](https://github.com/linkedin/brooklin/blob/master/gradle/maven.gradle#L2) by setting `allprojects.version` to the new version.
+
+4. Run the following command to produce the new tarball
 ```bash
-# replace <new-version> with new version
-./gradlew releaseTarGz -DprojectVersion=<new-version>
+./gradlew releaseTarGz
 ```
 
-4. Go to https://github.com/linkedin/brooklin/releases/ and click "Draft a new release".
+5. Go to https://github.com/linkedin/brooklin/releases/ and click "Draft a new release".
 
-5. Type the new version in both the "Tag version" and "Release title" text boxes.
+6. Type the new version in both the "Tag version" and "Release title" text boxes.
 
-6. Set the "Target" select box to the commit you chose in step 1.
+7. Set the "Target" select box to the commit you chose in step 1.
 
-7. Upload the new release tarball located under the `./datastream-tools/build/distributions/` directory, to the new GitHub release.
+8. Upload the new release tarball located under the `./datastream-tools/build/distributions/` directory, to the new GitHub release.
 
-8. Publish the new release.
+9. Publish the new release.
 
 ### Add a new entry to Change Log
 Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/master/CHANGELOG.md) documenting the new version, release date, and all noteworthy changes.
@@ -101,8 +102,7 @@ export BINTRAY_KEY=<your-API-key>
 
 5. Publish the new version by running:
 ```bash
-# replace <new-version> with new version
-./gradlew bintrayUpload -DprojectVersion=<new-version>
+./gradlew bintrayUpload
 ```
 
 6. Go to [Brooklin's page on Bintray](https://bintray.com/linkedin/maven/brooklin), check out the uploaded files, and publish the new version (look for an inline notification message prompting you to publish or discard the new files).
