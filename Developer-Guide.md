@@ -83,7 +83,7 @@ Brooklin adheres to [Semantic Versioning](https://semver.org/), i.e.
 9. Publish the new release.
 
 ### Update maven.gradle
-Send a PR to update `allprojects.version` in [gradle/maven.gradle](https://github.com/linkedin/brooklin/blob/master/gradle/maven.gradle) to point to a future SNAPSHOT version. For instance, if you just released version `1.0.0`, set `allprojects.version` to `1.0.1-SNAPSHOT`.
+Send a PR with an update to `allprojects.version` in [gradle/maven.gradle](https://github.com/linkedin/brooklin/blob/master/gradle/maven.gradle) setting it to a future SNAPSHOT version. For instance, if you just released version `1.0.0`, set `allprojects.version` to `1.0.1-SNAPSHOT`.
 
 ### Add a new entry to Change Log
 Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/master/CHANGELOG.md) documenting the new version, release date, and all noteworthy changes.
