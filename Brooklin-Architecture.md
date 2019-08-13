@@ -68,7 +68,7 @@ The figure below illustrates the overall structure of the data Brooklin maintain
 
 ### Structure
 - Each Brooklin cluster is mapped to **one** top-level znode.
-- `/dms` is where the definitions of individual `Datastreams` are presisted (in JSON)
+- `/dms` is where the definitions of individual `Datastreams` are persisted (in JSON)
 - `/connectors`
   - A sub-znode for every registered `Connector` type in this cluster is created under this znode.
   - `/connectors/<connector-type>/` is where the definitions of all the `DatastreamTasks` handled by this `Connector` type are located, one znode per `DatastreamTask`.
