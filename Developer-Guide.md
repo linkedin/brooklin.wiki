@@ -47,6 +47,8 @@ If you do not have a Java IDE set up, you can download and install the latest ve
    ./gradlew releaseTarGz
    ```
 
+  You can find the generated tarball at `datastream-tools/build/distributions/brooklin.tgz`
+
 ## Publishing a New Version of Brooklin
 
 ### Decide the Next Version
