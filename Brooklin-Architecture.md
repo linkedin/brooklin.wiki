@@ -16,7 +16,7 @@ Brooklin is a Java server application that is typically deployed to a cluster of
 
 ### [`TransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-server-api/src/main/java/com/linkedin/datastream/server/api/transport/TransportProvider.java)
 - `TransportProvider` is the abstraction representing modules that produce data to destination systems.
-- Different `TransportProvider` implementations can be written to support producing data to different source systems.
+- Different `TransportProvider` implementations can be written to support producing data to different destination systems.
 - An example `TransportProvider` implementation is [`KafkaTransportProvider`](https://github.com/linkedin/Brooklin/blob/master/datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaTransportProvider.java), which is intended for producing data to Kafka.
 
 ### [`Coordinator`](https://github.com/linkedin/Brooklin/blob/master/datastream-server/src/main/java/com/linkedin/datastream/server/Coordinator.java)
