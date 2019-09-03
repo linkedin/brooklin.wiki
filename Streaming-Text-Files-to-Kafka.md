@@ -1,5 +1,5 @@
 ## Overview
-In this use case, we create Brooklin datastreams to publish text file contents to a locally deployed instance of Apache Kafka.
+In this use case, we create Brooklin datastreams to publish text file contents to a locally deployed instance of Kafka.
 
 ## Summary
 - Source: File System
