@@ -35,7 +35,7 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
 >    vagrant up
 >    ```
 >
-> 3. After the Vagrant image is successfully set up, you can skip to "Create a datastream" below.
+> 3. After the Vagrant image is successfully set up, you can skip to the "Create a datastream" step below.
 >
 
 ### Set up two independent Kafka servers
