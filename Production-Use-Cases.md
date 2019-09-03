@@ -1,4 +1,4 @@
-In this section, we present all production use cases of Brooklin with references to all the connectors and transport providers involved as well as detailed step-by-step setup instructions. 
+In this section, we present all production use cases of Brooklin along with references to all the connectors and transport providers involved as well as detailed step-by-step setup instructions. 
 
 It currently features a single use case: [Mirroring Kafka Clusters](https://github.com/linkedin/brooklin/wiki/Mirroring-Kafka-Clusters), where we explain how Brooklin can be used to selectively mirror topics from a source to a destination Kafka cluster.
 
