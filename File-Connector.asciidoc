@@ -13,7 +13,7 @@ toc::[]
 |===
 
 |Supports Datastream Updates
-|N
+|No
 
 |Checkpoint Type
 |Line Number
