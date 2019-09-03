@@ -2,7 +2,7 @@
 = Contents
 :toc: macro
 :toc-title:
-:toclevels: 3
+:toclevels: 4
 
 toc::[]
 
