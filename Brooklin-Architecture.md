@@ -90,7 +90,7 @@ The figure below illustrates the overall structure of the data Brooklin maintain
 - The leader `Coordinator` assigns `DatastreamTasks` to individual Brooklin instances by changing the `assignment` znode under `/instances/<instance-name>`.
 
 ## REST Endpoints
-Brooklin uses [Rest.li](https://github.com/linkedin/rest.li) to expose 3 REST endpoints:
+Brooklin uses [Rest.li](https://github.com/linkedin/rest.li) to expose three REST endpoints:
 
 1. `Datastream Management Service` (DMS) 
 
