@@ -61,7 +61,7 @@ Configuration properties specific to `KafkaMirrorMakerConnector` are listed belo
 |===
 |Property |Description |Default
 
-|isFlushlessModeEnabled
+|[[isFlushlessModeEnabled]]isFlushlessModeEnabled
 |Indicates whether <<flushless-produce>> mode is enabled
 |false
 
