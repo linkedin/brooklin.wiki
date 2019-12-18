@@ -94,7 +94,7 @@ Feel free to create more datastreams to publish more files to Kafka.
 
 - If you wish to delete the datastream you created, you can do so by running:
    ```bash
-   bin/brooklin-rest-client.sh -o DELETE -u http://localhost:32311/ -n first-dir-datastream
+   bin/brooklin-rest-client.sh -o DELETE -u http://localhost:32311/ -n first-file-datastream
    ```
 
 - You can also explore the various operations you can perform on datastreams using the REST client utility.
