@@ -1,6 +1,7 @@
 # Table of Contents
 * [Development Environment Setup](#Development-Environment-Setup)
 * [Building and Testing Brooklin](#Building-and-Testing-Brooklin)
+* [Attaching a debugger to a running instance of Brooklin](#Debugging-Brooklin)
 * [Publishing a New Version of Brooklin](#Publishing-a-New-Version-of-Brooklin)
 * [Contributing to Brooklin](#Contributing-to-Brooklin)
 
