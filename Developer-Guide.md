@@ -1,11 +1,11 @@
 # Table of Contents
-* [Development Environment Setup](#Development-Environment-Setup)
-* [Building and Testing Brooklin](#Building-and-Testing-Brooklin)
-* [Attaching a debugger to a running instance of Brooklin](#Debugging-Brooklin)
-* [Publishing a New Version of Brooklin](#Publishing-a-New-Version-of-Brooklin)
+* [Development environment setup](#Development-Environment-Setup)
+* [Building and testing Brooklin](#Building-and-Testing-Brooklin)
+* [Attaching a debugger to Brooklin](#Attaching-a-debugger-to-Brooklin)
+* [Publishing a new version of Brooklin](#Publishing-a-New-Version-of-Brooklin)
 * [Contributing to Brooklin](#Contributing-to-Brooklin)
 
-## Development Environment Setup
+## Development environment setup
 
 ### Prerequisites
 
@@ -18,7 +18,7 @@ To develop Brooklin, you need to have the following dependencies installed:
 ### IDE
 If you do not have a Java IDE set up, you can download and install the latest version of IntelliJ IDEA Community Edition for your platform at https://www.jetbrains.com/idea/download/.
 
-## Building and Testing Brooklin
+## Building and testing Brooklin
 
 - To clone the Brooklin repository, run the following command from termina/command line:
    ```bash
@@ -50,7 +50,7 @@ If you do not have a Java IDE set up, you can download and install the latest ve
 
   You can find the generated tarball at `datastream-tools/build/distributions/brooklin.tgz`
 
-## Debugging Brooklin
+## Attaching a debugger to Brooklin
 
 You can always debug any of Brooklin's end-to-end tests (those extending [BaseKafkaZkTest](https://github.com/linkedin/brooklin/blob/master/datastream-testcommon/src/main/java/com/linkedin/datastream/testutil/BaseKafkaZkTest.java)) in an IDE. However, if you ever need to attach a debugger to a deployed instance of Brooklin, here is how to do so:
 
@@ -77,9 +77,9 @@ cd brooklin-1.0.0
 5. Configure your IDE to attach a debugger to a running Java process. Make sure to specify the hostname Brooklin is running on (`localhost` if running locally) as well as the port you used in step 3. 
 > Here is a SO answer explaining how to do this for IntelliJ IDEA: https://stackoverflow.com/a/30793101
  
-## Publishing a New Version of Brooklin
+## Publishing a new version of Brooklin
 
-### Decide the Next Version
+### Decide the next version
 Brooklin adheres to [Semantic Versioning](https://semver.org/), i.e.
 
 > Given a version number MAJOR.MINOR.PATCH, increment the:
@@ -118,7 +118,7 @@ Send a PR with an update to `allprojects.version` in [gradle/maven.gradle](https
 ### Add a new entry to Change Log
 Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/master/CHANGELOG.md) documenting the new version, release date, and all noteworthy changes.
 
-### Publish Artifacts to JFrog Bintray
+### Publish artifacts to JFrog Bintray
 
 1. Sign in to Bintray at at https://bintray.com/linkedin/maven/brooklin, preferably using your GitHub account.
 
