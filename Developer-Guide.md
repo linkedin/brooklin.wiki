@@ -55,27 +55,27 @@ If you do not have a Java IDE set up, you can download and install the latest ve
 You can always debug any of Brooklin's end-to-end tests (those extending [BaseKafkaZkTest](https://github.com/linkedin/brooklin/blob/master/datastream-testcommon/src/main/java/com/linkedin/datastream/testutil/BaseKafkaZkTest.java)) in an IDE. However, if you ever need to attach a debugger to a deployed instance of Brooklin, here is how to do so:
 
 1. If you made any code changes to Brooklin, you can run the following command to generate a new Brooklin tarball:
-```bash
-./gradlew releaseTarGz
-```
+    ```bash
+    ./gradlew releaseTarGz
+    ```
 
 2. Copy the tarball from `datastream-tools/build/distributions/brooklin*.tgz` to a convenient location then untar it.
-```bash
-# You may have a different version of Brooklin
-tar -xzf brooklin-1.0.0.tgz
-cd brooklin-1.0.0 
-```
+    ```bash
+    # You may have a different version of Brooklin
+    tar -xzf brooklin-1.0.0.tgz
+    cd brooklin-1.0.0 
+    ```
 
 3. Modify the script in `bin/brooklin-server-start.sh` to append the following JVM debugging parameters to the `EXTRA_ARGS` variable. 
-```
-# You can set suspend=n if you don't want Brooklin to pause on startup until a debugger is attached
--agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005
-```
+    ```
+    # You can set suspend=n if you don't want Brooklin to pause on startup until a debugger is attached
+    -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005
+    ```
 
 4. When you are ready to run Brooklin, run `bin/brooklin-server-start.sh`.
 
 5. Configure your IDE to attach a debugger to a running Java process. Make sure to specify the hostname Brooklin is running on (`localhost` if running locally) as well as the port you used in step 3. 
-> Here is a SO answer explaining how to do this for IntelliJ IDEA: https://stackoverflow.com/a/30793101
+    > Here is a SO answer explaining how to do this for IntelliJ IDEA: https://stackoverflow.com/a/30793101
  
 ## Publishing a new version of Brooklin
 
