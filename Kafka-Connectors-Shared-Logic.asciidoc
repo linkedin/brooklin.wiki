@@ -125,18 +125,6 @@ a|
 |
 https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaConsumerFactoryImpl.java[KafkaConsumerFactoryImpl]
 
-|enablePositionTracker
-a|
-- If set to true, will utilize an instance of the https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaPositionTracker.java[KafkaPositionTracker] class per connector task to keep track of the consumer's position when reading each topic partition.
-- If enabled, this data can be queried using the <<Diagnostics, Diagnostics>> endpoints.
-|true
-
-|enableBrokerOffsetFetcher
-a|
-- Used only if `enablePositionTracker` is also set to `true`.
-- If set to true, the https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaPositionTracker.java[KafkaPositionTracker] instances created for this connector will periodically query brokers whenever their offset data is stale.
-|true
-
 |consumer.*
 |Kafka consumer configuration properties
 d|(None)
@@ -214,63 +202,6 @@ each with its `status` property set to a JSON-serialized https://github.com/link
 +
 [cols="h,d"]
 !===
-
-!Subquery 
-m!position
-
-!Response
-a!
-Content-Type:: `application/json`
-
-Schema::
-* A paged list of one or more https://github.com/linkedin/brooklin/wiki/REST-Endpoints#servercomponenthealth[`ServerComponentHealth`] objects. 
-
-* The `ServerComponentHealth` objects appear under an `elements` key as in the example below
-
-[source,json]
-----
-{
-  "elements": [
-  ],
-  "paging": {
-    "count": "[int]",
-    "start": "[int]",
-    "links": "[array]"
-  }
-}
-----
-
-* If `query` was set to `status`: each `ServerComponentHealth` object will contain a JSON-serialized string in its `status` field. This string is the serialization of a list of position data tuples.
-
-[source,json]
-----
-[
-  {
-    "key": {},
-    "value": {}
-  },
-]
-----
-
-* If `query` was set to `allStatus`: each `ServerComponentHealth` object will contain a JSON-serialized string in its `status` field. This string is `Map` of hostnames to a list of position data tuples.
-
-[source,json]
-----
-{
-  "[string]": [
-    {
-      "key": {},
-      "value": {}
-    }
-  ]
-}
-----
-
-* A position data tuple is a Map with two fields: `key` and `value`
-** The value for the `key` field in the tuple will be a <<KafkaPositionKey, KafkaPositionKey>> object.
-** The value for the `value` field in the tuple will be a <<KafkaPositionValue, KafkaPositionValue>> object.
-!===
-
 |===
 
 == Metrics
@@ -438,65 +369,4 @@ Reference source file: https://github.com/linkedin/brooklin/blob/master/datastre
 |inFlightMessageCounts
 |map
 |Associates each topic partition with the number of in-flight messages
-|===
-
-=== `KafkaPositionKey`
-Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/KafkaPositionKey.java[`com.linkedin.datastream.common.diag.KafkaPositionKey`]
-
-[cols="m,m,d"]
-|===
-|Field Name |Type |Description
-
-|topic 
-|String
-|The Kafka topic we are consuming from
-
-|partition
-|int
-|The Kafka partition we are consuming from
-
-
-|datastreamTaskPrefix
-|String
-|The task prefix of the DatastreamTask the connector has been assigned (which is causing this topic partition to be consumed)
-
-|datastreamTaskName
-|String
-|The task name of the DatastreamTask the connector has been assigned (which is causing this topic partition to be consumed)
-
-|connectorTaskStartTime
-|Long
-|The time (in milliseconds since the Unix epoch) at which consumption of this topic partition started.
-|===
-
-=== `KafkaPositionValue`
-Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-common/src/main/java/com/linkedin/datastream/common/diag/KafkaPositionValue.java[`com.linkedin.datastream.common.diag.KafkaPositionValue`]
-
-[cols="m,m,d"]
-|===
-|Field Name |Type |Description
-
-|brokerOffset
-|Long
-|The latest offset (the offset of the last produced message) on the Kafka broker for this topic partition. If the consumer is also at this position, then it is completely caught up and has no more messages to process.
-
-|consumerOffset
-|Long
-|The current offset that the Kafka consumer has for this topic partition. When the consumer receives new messages for this topic partition, the received messages will have an offset greater than or equal to this value.
-
-|assignmentTime
-|Long
-|The time (in milliseconds since the Unix epoch) that we were assigned this topic partition.
-
-|lastRecordReceivedTimestamp
-|Long
-|The timestamp (in milliseconds since the Unix epoch) of the last record that we received from this topic partition.
-
-|lastBrokerQueriedTime
-|Long
-|The last time (in milliseconds since the Unix epoch) that we queried a broker for its latest offset data -- either by reading metrics data provided by the consumer, or by querying the broker for its latest offset data directly.
-
-|lastNonEmptyPollTime
-|Long
-|The last time that the consumer received messages for this topic partition.
 |===
