@@ -423,11 +423,11 @@ Reference source file: https://github.com/linkedin/brooklin/blob/master/datastre
 |Kafka consumer group identifier
 
 |topicPartitions
-|Map
+|map
 |Associates each topic with a set of assigned partitions
 
 |datastreams
-|Set
+|set
 |Names of the Datastreams assigned to the Kafka consumer group
 |===
 
