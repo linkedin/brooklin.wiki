@@ -202,6 +202,47 @@ each with its `status` property set to a JSON-serialized https://github.com/link
 +
 [cols="h,d"]
 !===
+!Subquery 
+m!partitions
+
+!Response
+a!
+Content-Type:: `application/json`
+
+Schema::
+* A paged list of one or more https://github.com/linkedin/brooklin/wiki/REST-Endpoints#servercomponenthealth[`ServerComponentHealth`] objects,
+each with its `status` property set to a JSON-serialized https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#kafkatopicpartitionstatsresponse[`KafkaTopicPartitionStatsResponse`]
+
+* The `ServerComponentHealth` objects appear under an `elements` key as in the example below
+
+[source,json]
+----
+{
+  "elements": [
+  ],
+  "paging": {
+    "count": "[int]",
+    "start": "[int]",
+    "links": "[array]"
+  }
+}
+----
+
+* If `query` was set to `status` or `allStatus`: each `ServerComponentHealth` object will contain a JSON-serialized string in its `status` field. This string is the serialization of a list of https://github.com/linkedin/brooklin/wiki/Kafka-Connectors-Shared-Logic#kafkatopicpartitionstatsresponse[`KafkaTopicPartitionStatsResponse`]
+
+[source,json]
+----
+[
+  {
+    "consumerGroupId": {},
+    "topicPartitions": {
+       "topicName": "[array of partitions]",
+    },
+    "datastreams": [],
+  },
+]
+----
+!===
 |===
 
 == Metrics
@@ -370,3 +411,23 @@ Reference source file: https://github.com/linkedin/brooklin/blob/master/datastre
 |map
 |Associates each topic partition with the number of in-flight messages
 |===
+=== `KafkaTopicPartitionStatsResponse`
+Reference source file: https://github.com/linkedin/brooklin/blob/master/datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/KafkaTopicPartitionStatsResponse.java[`com.linkedin.datastream.connectors.kafka.KafkaTopicPartitionStatsResponse`]
+
+[cols="m,m,d"]
+|===
+|Field Name |Type |Description
+
+|consumerGroupId 
+|string
+|Kafka consumer group identifier
+
+|topicPartitions
+|Map
+|Associates each topic with a set of assigned partitions
+
+|datastreams
+|Set
+|Names of the Datastreams assigned to the Kafka consumer group
+|===
+
