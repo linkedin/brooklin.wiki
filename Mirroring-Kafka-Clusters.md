@@ -30,12 +30,17 @@ Install Java Development Kit 8 or higher if you do not already have it. Here are
 > 1. Please, refer to https://www.vagrantup.com/intro/getting-started/ for instructions on how 
 > to install and use Vagrant with one of its virtualization providers (e.g. VirtualBox).
 >
-> 2. Download [this Vagrant file](https://github.com/linkedin/brooklin/blob/master/Vagrantfile) to a convenient location on your computer and run the command below to set up Brooklin and Kafka:
+> 2. Download [this Vagrant file](https://github.com/linkedin/brooklin/blob/master/Vagrantfile) to a convenient location on your computer and run the command below to provision a local image with Brooklin and Kafka up and running:
 >    ```bash
 >    vagrant up
 >    ```
+> 
+> 3. SSH into the provisioned host:
+>    ```bash
+>    vagrant ssh
+>    ```
 >
-> 3. After the Vagrant image is successfully set up, you can skip to the "Create a datastream" step below.
+> 4. After the Vagrant image is successfully set up, you can skip to the "Create a datastream" step below.
 >
 
 ### Set up two independent Kafka servers
