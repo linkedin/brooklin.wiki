@@ -118,9 +118,9 @@ Send a PR with an update to `allprojects.version` in [gradle/maven.gradle](https
 ### Add a new entry to Change Log
 Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/master/CHANGELOG.md) documenting the new version, release date, and all noteworthy changes.
 
-### Publish artifacts to JFrog Bintray
+### Publish artifacts to JFrog Artifactory
 
-1. Sign in to Bintray at at https://bintray.com/linkedin/maven/brooklin, preferably using your GitHub account.
+1. Sign in to Artifactory at at https://linkedin.jfrog.io/ui/repos/tree/General/brooklin, preferably using your GitHub account.
 
 3. After signing in successfully, retrieve an API key that you can use to publish Brooklin artifacts:
    - Click your account name on the upper right corner
@@ -129,13 +129,13 @@ Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/mast
 
 4. Run the following commands in Brooklin's root directory to specify your publishing credentials:
 ```bash
-export BINTRAY_USER=<your-bintray-username>
-export BINTRAY_KEY=<your-API-key>
+export ARTIFACTORY_USER=<your-bintray-username>
+export ARTIFACTORY_API_KEY=<your-API-key>
 ```
 
 5. Publish the new version by running:
 ```bash
-./gradlew bintrayUpload
+./gradlew artifactoryPublish
 ```
 
 6. Go to [Brooklin's page on Bintray](https://bintray.com/linkedin/maven/brooklin), check out the uploaded files, and publish the new version (look for an inline notification message prompting you to publish or discard the new files).
