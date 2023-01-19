@@ -120,7 +120,7 @@ Add a new entry to [CHANGELOG.md](https://github.com/linkedin/brooklin/blob/mast
 
 ### Publish artifacts to JFrog Artifactory
 
-1. Sign in to Artifactory at at https://linkedin.jfrog.io/ui/repos/tree/General/brooklin, preferably using your GitHub account.
+1. Sign in to Artifactory at at https://linkedin.jfrog.io/ui/login/, or use Okta application JFrog.
 
 3. After signing in successfully, retrieve an API key that you can use to publish Brooklin artifacts:
    - Click your account name on the upper right corner
@@ -138,7 +138,7 @@ export ARTIFACTORY_API_KEY=<your-API-key>
 ./gradlew artifactoryPublish
 ```
 
-6. Go to [Brooklin's page on Bintray](https://bintray.com/linkedin/maven/brooklin), check out the uploaded files, and publish the new version (look for an inline notification message prompting you to publish or discard the new files).
+6. Go to [Brooklin's page on Artifactory](https://linkedin.jfrog.io/ui/repos/tree/General/brooklin), check out the uploaded files, and publish the new version (look for an inline notification message prompting you to publish or discard the new files).
 
 ### Update the version shield
 Update the [version shield](https://github.com/linkedin/brooklin/blame/master/README.asciidoc#L4) on the README page. Ideally, we should have been able to use [Shields.io's version badge](https://shields.io/category/version) to reflect the new version automatically, but it is [flaky](https://github.com/badges/shields/issues/658).
